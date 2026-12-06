@@ -40,6 +40,13 @@ import { feedforwardNetwork } from "./chapters/m8-03-feedforward-network";
 import { backpropagation } from "./chapters/m8-04-backpropagation";
 import { trainingAndOptimizers } from "./chapters/m8-05-training-and-optimizers";
 import { pytorchMnistWalkthrough } from "./chapters/m8-06-pytorch-mnist-walkthrough";
+import { landscapesAndSchedules } from "./chapters/m8-07-landscapes-and-schedules";
+import { regularisingNetworks } from "./chapters/m8-08-regularising-networks";
+import { whyConvolution } from "./chapters/m9-01-why-convolution";
+import { theConvolutionLayer } from "./chapters/m9-02-the-convolution-layer";
+import { poolingAndBlocks } from "./chapters/m9-03-pooling-and-blocks";
+import { trainingACnn } from "./chapters/m9-04-training-a-cnn";
+import { comparingArchitectures } from "./chapters/m9-05-comparing-architectures";
 
 /**
  * The module registry.
@@ -157,7 +164,7 @@ export const modules: ModuleDefinition[] = [
     number: "8",
     title: "Neural networks and backpropagation",
     tagline:
-      "Derivatives from zero, why hidden layers beat a straight line, backprop by hand, optimisers, and the PyTorch MNIST notebook cell by cell.",
+      "Derivatives from zero, why hidden layers beat a straight line, backprop by hand, optimisers and schedules, regularisation, and the PyTorch MNIST notebook cell by cell.",
     date: "Module 2",
     who: "Course Module 2 · PyTorch lab",
     icon: "⧉",
@@ -169,6 +176,26 @@ export const modules: ModuleDefinition[] = [
       backpropagation,
       trainingAndOptimizers,
       pytorchMnistWalkthrough,
+      landscapesAndSchedules,
+      regularisingNetworks,
+    ],
+  },
+  {
+    id: "m9",
+    number: "9",
+    title: "Convolutional neural networks",
+    tagline:
+      "Why a dense layer wastes an image, what a kernel really computes, pooling and batch norm, and three architectures raced on CIFAR-10.",
+    date: "29 Nov",
+    who: "Course Module 2 · CNN lab",
+    icon: "▦",
+    motif: "conv",
+    chapters: [
+      whyConvolution,
+      theConvolutionLayer,
+      poolingAndBlocks,
+      trainingACnn,
+      comparingArchitectures,
     ],
   },
 ];
