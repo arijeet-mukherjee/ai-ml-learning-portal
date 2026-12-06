@@ -11,7 +11,16 @@ export const genaiBridge: Chapter = {
   estimatedMinutes: 16,
   prerequisites: ["model-and-metric-selection"],
   sourceRefs: ["Module 1 ML Notebook.html § m7-genai, m7-formulas"],
-  islpChapters: ["Ch 2", "Ch 3", "Ch 4", "Ch 5", "Ch 6", "Ch 8", "Ch 9", "Ch 12"],
+  islpChapters: [
+    "Ch 2",
+    "Ch 3",
+    "Ch 4",
+    "Ch 5",
+    "Ch 6",
+    "Ch 8",
+    "Ch 9",
+    "Ch 12",
+  ],
   sections: [
     {
       id: "why",
@@ -33,18 +42,30 @@ export const genaiBridge: Chapter = {
           type: "table",
           headers: ["Module 1 idea", "Inside a Gen AI / agentic system"],
           rows: [
-            ["Vectors, embeddings", "Every token, document and user is a vector"],
+            [
+              "Vectors, embeddings",
+              "Every token, document and user is a vector",
+            ],
             [
               "Cosine similarity",
               "RAG retrieval, semantic search, picking which tool an agent should call",
             ],
-            ["Dot product, ÷ scale", "Attention: query·key, divided by √d to keep numbers stable"],
+            [
+              "Dot product, ÷ scale",
+              "Attention: query·key, divided by √d to keep numbers stable",
+            ],
             ["Vector addition", "Residual stream, token + position embeddings"],
             ["Softmax + cross-entropy", "Next-token prediction training"],
             ["Gradient descent, learning rate", "Pre-training and fine-tuning"],
             ["L2 regularisation", "Weight decay"],
-            ["Temperature (scaling scores)", "Logits ÷ T before sampling: low T sharper, high T more random"],
-            ["PCA / dimensionality reduction", "Compressing embeddings for vector stores"],
+            [
+              "Temperature (scaling scores)",
+              "Logits ÷ T before sampling: low T sharper, high T more random",
+            ],
+            [
+              "PCA / dimensionality reduction",
+              "Compressing embeddings for vector stores",
+            ],
             [
               "Ensembles and voting",
               "Self-consistency (sample several answers, majority vote), model routing",
@@ -53,10 +74,17 @@ export const genaiBridge: Chapter = {
               "Class imbalance, precision/recall",
               "Evaluating guardrails, rare-incident detection, hallucination flags",
             ],
-            ["Bias–variance, overfitting", "Fine-tuning on tiny datasets memorises; hold out an eval set"],
+            [
+              "Bias–variance, overfitting",
+              "Fine-tuning on tiny datasets memorises; hold out an eval set",
+            ],
           ],
         },
-        { type: "heading", level: 3, content: "Three worth following through properly" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Three worth following through properly",
+        },
         {
           type: "prose",
           html: "<b>Attention is a dot product with a scale.</b> A token's query vector is dotted with every other token's key vector, giving one similarity score per pair — exactly the weighted-score reading from Module 2. The division by √d is there because the dot product of two d-dimensional vectors grows with d, and without the division the scores would be large enough to saturate the softmax. That is the \"scale\" operation from the vectors chapter, used to keep numbers in a workable range.",

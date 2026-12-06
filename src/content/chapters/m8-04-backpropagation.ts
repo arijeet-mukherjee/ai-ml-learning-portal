@@ -55,7 +55,11 @@ hidden 2      z₂ = w₂₁x₁ + w₂₂x₂ + b₂    w₂₁ = −0.4  w₂�
 output        z  = v₁h₁ + v₂h₂ + c       v₁ = 0.7    v₂ = −0.5    c = −0.1     ŷ = σ(z)
 loss          L  = −[ y·ln ŷ + (1 − y)·ln(1 − ŷ) ]          learning rate η = 0.5`,
         },
-        { type: "heading", level: 3, content: "Step 1 · Forward pass (left → right)" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Step 1 · Forward pass (left → right)",
+        },
         {
           type: "formula",
           title: "Compute and remember every intermediate value",
@@ -69,7 +73,11 @@ L  = −ln(0.5769) = 0.5501`,
           type: "prose",
           html: "The network says 57.7% for a sample whose true label is 1. Not terrible, not good. We now want ∂L/∂(every parameter) — nine numbers.",
         },
-        { type: "heading", level: 3, content: "Step 2 · Backward pass (right → left)" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Step 2 · Backward pass (right → left)",
+        },
         {
           type: "prose",
           html: "Rule for every node: <b>gradient arriving from the right × the node's own local slope</b>. Start at the loss, where ∂L/∂L = 1.",
@@ -110,7 +118,11 @@ through ReLU: slope is 1 where z > 0, else 0   (both z₁ = 0.8 and z₂ = 0.3 a
           type: "prose",
           html: "Read the signs as blame. ∂L/∂v₁ is negative: increasing v₁ would <i>lower</i> the loss, so the update will raise v₁. Neuron 2's path goes through v₂ = −0.5, which is pushing the prediction down, so its incoming weights get positive gradients and will be <i>lowered</i> — the network learns to quieten a neuron that is hurting this prediction.",
         },
-        { type: "heading", level: 3, content: "Step 3 · Update every parameter" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Step 3 · Update every parameter",
+        },
         {
           type: "formula",
           title: "p ← p − η · ∂L/∂p with η = 0.5",
@@ -132,11 +144,16 @@ re-run the forward pass:  ŷ = 0.8291,  L = 0.1874     (was 0.5769 and 0.5501)`,
         },
         {
           type: "memoryHook",
-          content: "Forward: compute and remember. Backward: arriving gradient × local slope. Update: subtract η × gradient.",
+          content:
+            "Forward: compute and remember. Backward: arriving gradient × local slope. Update: subtract η × gradient.",
           detail:
             "Each node only needs its own small derivative (x for a weight, v for a hidden value, 1-or-0 for ReLU). The chain rule glues them together.",
         },
-        { type: "heading", level: 3, content: "The same thing, for whole layers" },
+        {
+          type: "heading",
+          level: 3,
+          content: "The same thing, for whole layers",
+        },
         {
           type: "prose",
           html: "With layers of hundreds of neurons, the same three steps become matrix operations. If δ is the vector of ∂L/∂z for a layer, then the weight gradient is an outer product and the gradient passed back is a multiply by the transposed weights:",
@@ -216,7 +233,8 @@ L.backward()
 print(L.item())       # 0.5501
 print(W1.grad)        # [[-0.5924, -0.2962], [ 0.4231,  0.2116]]
 print(v.grad, c.grad) # [-0.3385, -0.1269]  -0.4231`,
-            caption: "Every gradient matches the hand calculation to four decimals.",
+            caption:
+              "Every gradient matches the hand calculation to four decimals.",
           },
         },
         {
@@ -232,6 +250,18 @@ with torch.no_grad():
         p -= learning_rate * p.grad    # update
         p.grad.zero_()                 # reset for the next batch`,
           },
+        },
+        {
+          type: "notebookRef",
+          slug: "feedforward-and-backprop",
+          cells: "the autograd and training cells",
+          note: "loss.backward() and the manual parameter update, which is backprop with the bookkeeping shown.",
+        },
+        {
+          type: "notebookCells",
+          slug: "feedforward-and-backprop",
+          cells: [12],
+          note: "loss.backward() in miniature — the same mechanism, with two variables instead of 101,970.",
         },
       ],
     },

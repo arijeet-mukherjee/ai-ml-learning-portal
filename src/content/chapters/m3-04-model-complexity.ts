@@ -20,7 +20,7 @@ export const modelComplexity: Chapter = {
       blocks: [
         {
           type: "prose",
-          html: "Von Neumann teased Fermi: \"With four parameters I can fit an elephant, and with five I can make him wiggle his trunk.\" Physicists later did exactly that, with four complex parameters. The joke is the whole lesson: a model with enough knobs can fit anything, including the noise.<br><br>Which means fitting the data you have is not evidence of anything. The only question that matters is how the model behaves on data it has never seen — and the only way to find out is to deliberately refuse to look at some of your data until the very end.",
+          html: 'Von Neumann teased Fermi: "With four parameters I can fit an elephant, and with five I can make him wiggle his trunk." Physicists later did exactly that, with four complex parameters. The joke is the whole lesson: a model with enough knobs can fit anything, including the noise.<br><br>Which means fitting the data you have is not evidence of anything. The only question that matters is how the model behaves on data it has never seen — and the only way to find out is to deliberately refuse to look at some of your data until the very end.',
         },
         {
           type: "prose",
@@ -53,7 +53,7 @@ export const modelComplexity: Chapter = {
         },
         {
           type: "prose",
-          html: "Three sets because there are three different jobs, and using one set for two of them corrupts it.<br><br><b>Training</b> fits the weights. <b>Validation</b> chooses between models — which degree, which α, which C. <b>Test</b> estimates how the chosen model will behave in the world. The moment you use the test set to make a choice, it has become a validation set and your estimate is optimistic. Every \"we tried a few thresholds on the test set\" is this mistake.",
+          html: 'Three sets because there are three different jobs, and using one set for two of them corrupts it.<br><br><b>Training</b> fits the weights. <b>Validation</b> chooses between models — which degree, which α, which C. <b>Test</b> estimates how the chosen model will behave in the world. The moment you use the test set to make a choice, it has become a validation set and your estimate is optimistic. Every "we tried a few thresholds on the test set" is this mistake.',
         },
         { type: "heading", level: 3, content: "K-fold cross-validation" },
         {

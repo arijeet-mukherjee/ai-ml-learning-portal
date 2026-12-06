@@ -10,7 +10,9 @@ export const perceptron: Chapter = {
   moduleId: "m5",
   estimatedMinutes: 20,
   prerequisites: ["the-artificial-neuron"],
-  sourceRefs: ["Module 1 ML Notebook.html § m5-frame, m5-linear, m5-perceptron"],
+  sourceRefs: [
+    "Module 1 ML Notebook.html § m5-frame, m5-linear, m5-perceptron",
+  ],
   islpChapters: ["Ch 9"],
   sections: [
     {
@@ -37,7 +39,7 @@ export const perceptron: Chapter = {
         { type: "heading", level: 3, content: "Supervised learning, framed" },
         {
           type: "prose",
-          html: "<b>Features</b>: any measurable attribute (numeric, categorical, ordinal). <b>Model</b>: an <i>imagined</i> relation between features and label, with parameters. There is no \"true model\" hiding in the data, only better and worse descriptions. <b>Learning algorithm</b>: anything that estimates those parameters by minimising a loss.",
+          html: '<b>Features</b>: any measurable attribute (numeric, categorical, ordinal). <b>Model</b>: an <i>imagined</i> relation between features and label, with parameters. There is no "true model" hiding in the data, only better and worse descriptions. <b>Learning algorithm</b>: anything that estimates those parameters by minimising a loss.',
         },
         {
           type: "prose",
@@ -53,7 +55,11 @@ export const perceptron: Chapter = {
             ["Logistic regression", "P(Y=1|X) = 1 / (1 + exp(−w·X))"],
           ],
         },
-        { type: "heading", level: 3, content: "A line in 2D, a hyperplane in D dimensions" },
+        {
+          type: "heading",
+          level: 3,
+          content: "A line in 2D, a hyperplane in D dimensions",
+        },
         {
           type: "formula",
           title: "The compact form",
@@ -93,7 +99,8 @@ stop when every point is correct (or after max_iter)`,
         },
         {
           type: "memoryHook",
-          content: "The perceptron is a student who only studies the questions they got wrong.",
+          content:
+            "The perceptron is a student who only studies the questions they got wrong.",
           detail:
             "Correct points contribute nothing to the update. All the learning comes from mistakes — which is also why it stops the instant there are none.",
         },

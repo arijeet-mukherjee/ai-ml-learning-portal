@@ -58,10 +58,18 @@ the kernel K computes the high-dimensional dot product without ever building φ`
           rows: [
             ["Linear", "a·b", "Many features, text, already separable"],
             ["Polynomial", "(a·b + c)^d", "Interactions between features"],
-            ["RBF / Gaussian", "exp(−γ‖a − b‖²)", "Default for curved boundaries"],
+            [
+              "RBF / Gaussian",
+              "exp(−γ‖a − b‖²)",
+              "Default for curved boundaries",
+            ],
           ],
         },
-        { type: "heading", level: 3, content: "The trick, verified with real numbers (polynomial kernel)" },
+        {
+          type: "heading",
+          level: 3,
+          content: "The trick, verified with real numbers (polynomial kernel)",
+        },
         {
           type: "prose",
           html: "Take a = (1, 2) and b = (3, 1) and the degree-2 kernel K(a, b) = (a · b)².<br>• <b>The shortcut:</b> a · b = 1·3 + 2·1 = 5, so K = 5² = <b>25</b>. One dot product and one square.<br>• <b>The long way:</b> the lift for this kernel is φ(x) = (x₁², √2·x₁x₂, x₂²). So φ(a) = (1, 2√2, 4) and φ(b) = (9, 3√2, 1). Their dot product: 1·9 + (2√2)(3√2) + 4·1 = 9 + 12 + 4 = <b>25</b>.<br>Same answer, without ever building the 3-D vectors. For degree 3 on 25 features the lift has thousands of dimensions; the shortcut is still one dot product and one power.",
@@ -214,7 +222,7 @@ for g in [0.01, 0.1, 1, 10, 100]:
           type: "list",
           items: [
             "Verify the kernel identity numerically: compute <code>(a·b + 1)²</code> and compare it with the explicit dot product of the degree-2 polynomial feature maps of a and b. They should agree exactly — that equality <i>is</i> the trick.",
-            "Grid-search C and γ together on churn with <code>scoring=\"f1\"</code> and plot the result as a heatmap. The diagonal ridge you see is the C–γ interaction.",
+            'Grid-search C and γ together on churn with <code>scoring="f1"</code> and plot the result as a heatmap. The diagonal ridge you see is the C–γ interaction.',
             "Compare an RBF SVM against <code>Nystroem</code> + <code>LinearSVC</code> on the full 7,043-row churn data and compare both accuracy and fit time.",
           ],
         },

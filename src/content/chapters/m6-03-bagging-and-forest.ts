@@ -82,7 +82,11 @@ a free validation set`,
           rows: [
             ["Single deep tree", "nothing", "(high variance)"],
             ["Bagging", "rows", "variance"],
-            ["Random forest", "rows + features at every split", "variance, more strongly"],
+            [
+              "Random forest",
+              "rows + features at every split",
+              "variance, more strongly",
+            ],
             [
               "Boosting (next: AdaBoost, Gradient Boosting, XGBoost)",
               "focuses on previous mistakes, trains sequentially",
@@ -143,12 +147,12 @@ rf = report("Random forest", RandomForestClassifier(
 imp = pd.Series(rf.feature_importances_, index=X_train.columns).nlargest(10)
 imp.plot(kind="barh"); plt.title("Top 10 features"); plt.show()`,
             caption:
-              "`max_features=\"sqrt\"` is the feature bagging. Remove it and a RandomForestClassifier becomes plain bagging — which is a one-line experiment worth running.",
+              '`max_features="sqrt"` is the feature bagging. Remove it and a RandomForestClassifier becomes plain bagging — which is a one-line experiment worth running.',
           },
         },
         {
           type: "prose",
-          html: "<code>class_weight=\"balanced\"</code> inside a tree does something concrete to the split criterion. In an 8-stay / 2-churn node, the weights are 10/(2×8) = 0.625 and 10/(2×2) = 2.5, so the effective counts become 5 and 5 and the node's Gini rises from 0.32 to 0.50. The tree now has a reason to separate the churners.",
+          html: '<code>class_weight="balanced"</code> inside a tree does something concrete to the split criterion. In an 8-stay / 2-churn node, the weights are 10/(2×8) = 0.625 and 10/(2×2) = 2.5, so the effective counts become 5 and 5 and the node\'s Gini rises from 0.32 to 0.50. The tree now has a reason to separate the churners.',
         },
       ],
     },
@@ -184,7 +188,7 @@ imp.plot(kind="barh"); plt.title("Top 10 features"); plt.show()`,
         },
         {
           type: "gradedDetail",
-          html: "Assignment-1 Part 4 (Q16–Q21) graded details: write <code>get_random_indices</code> with <code>rng.choice(n, size=n, replace=True)</code> and the test set is <b>never</b> resampled. Average the <b>predictions</b> and then compute MSE once — that is different from averaging the individual MSEs, and the solution notebook prints both for Q21 to cover either reading. Each model and each loop iteration needs <b>new</b> random indices (the rubric says \"new models trained\" per iteration). Q21 loops <code>range(2, 31, 2)</code> and plots train and test MSE against n.",
+          html: 'Assignment-1 Part 4 (Q16–Q21) graded details: write <code>get_random_indices</code> with <code>rng.choice(n, size=n, replace=True)</code> and the test set is <b>never</b> resampled. Average the <b>predictions</b> and then compute MSE once — that is different from averaging the individual MSEs, and the solution notebook prints both for Q21 to cover either reading. Each model and each loop iteration needs <b>new</b> random indices (the rubric says "new models trained" per iteration). Q21 loops <code>range(2, 31, 2)</code> and plots train and test MSE against n.',
         },
         {
           type: "list",
@@ -201,6 +205,12 @@ imp.plot(kind="barh"); plt.title("Top 10 features"); plt.show()`,
           source: "ISLP Ch 8",
           detail:
             "ISLP chapter 8 covers bagging, random forests, out-of-bag error and boosting in sequence, with the same √p default for classification and the same explanation of why decorrelating the trees matters more than averaging more of them.",
+        },
+        {
+          type: "notebookCells",
+          slug: "assignment-1-solution",
+          cells: [24, 29],
+          note: "get_random_indices, then the loop over n = 2..30 that produces the flat MSE curve.",
         },
       ],
     },

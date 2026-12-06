@@ -52,12 +52,17 @@ export const projectPipeline: Chapter = {
         {
           type: "memoryHook",
           content: '"Fresh Lemons Excite Sour People But Make Excellent Tea"',
-          detail: "Frame, Load, EDA, Split, Preprocess, Baseline, Model, Evaluate, Threshold.",
+          detail:
+            "Frame, Load, EDA, Split, Preprocess, Baseline, Model, Evaluate, Threshold.",
         },
-        { type: "heading", level: 3, content: "Why each step sits where it does" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Why each step sits where it does",
+        },
         {
           type: "prose",
-          html: "<b>Frame first, because the metric decides what \"better\" means.</b> If you choose the metric after seeing results you will choose the one that flatters them. Deciding that a missed tumour is worse than a false alarm takes one sentence and must happen before any code.",
+          html: '<b>Frame first, because the metric decides what "better" means.</b> If you choose the metric after seeing results you will choose the one that flatters them. Deciding that a missed tumour is worse than a false alarm takes one sentence and must happen before any code.',
         },
         {
           type: "prose",
@@ -79,15 +84,43 @@ export const projectPipeline: Chapter = {
           type: "table",
           headers: ["Step", "Where it was taught", "The mistake it prevents"],
           rows: [
-            ["Frame", "Grading a classifier (M3)", "Choosing the metric that flatters the result"],
-            ["Load &amp; inspect", "Pandas tables (M0)", "Modelling a column that is secretly text"],
-            ["EDA", "Plotting (M0), Describing data (M1)", "Assuming a shape the data does not have"],
+            [
+              "Frame",
+              "Grading a classifier (M3)",
+              "Choosing the metric that flatters the result",
+            ],
+            [
+              "Load &amp; inspect",
+              "Pandas tables (M0)",
+              "Modelling a column that is secretly text",
+            ],
+            [
+              "EDA",
+              "Plotting (M0), Describing data (M1)",
+              "Assuming a shape the data does not have",
+            ],
             ["Split", "The cancer pipeline (M3)", "Leakage — the big one"],
-            ["Preprocess on train only", "Data challenges (M3)", "Leakage through a median or a scaler"],
-            ["Baseline", "Class imbalance (M5)", "Celebrating a score the majority class already gets"],
-            ["Model + tune in a Pipeline", "Model complexity (M3), Imbalance (M5)", "Leakage inside the cross-validation fold"],
+            [
+              "Preprocess on train only",
+              "Data challenges (M3)",
+              "Leakage through a median or a scaler",
+            ],
+            [
+              "Baseline",
+              "Class imbalance (M5)",
+              "Celebrating a score the majority class already gets",
+            ],
+            [
+              "Model + tune in a Pipeline",
+              "Model complexity (M3), Imbalance (M5)",
+              "Leakage inside the cross-validation fold",
+            ],
             ["Evaluate once", "Model complexity (M3)", "Tuning on test"],
-            ["Threshold &amp; explain", "Logistic regression (M4)", "Shipping 0.5 because it was the default"],
+            [
+              "Threshold &amp; explain",
+              "Logistic regression (M4)",
+              "Shipping 0.5 because it was the default",
+            ],
           ],
         },
       ],

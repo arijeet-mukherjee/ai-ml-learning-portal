@@ -24,11 +24,11 @@ export const pandasTables: Chapter = {
       blocks: [
         {
           type: "prose",
-          html: "A DataFrame is a NumPy grid with row labels and column names attached. Same maths, but the labels travel with the data.<br><br>That sounds like a convenience. It is actually the difference between code you can read in six months and code you cannot. Compare <code>X[:, 4]</code> with <code>df[\"salary\"]</code>. Both fetch the same numbers. Only one of them survives a colleague inserting a column.",
+          html: 'A DataFrame is a NumPy grid with row labels and column names attached. Same maths, but the labels travel with the data.<br><br>That sounds like a convenience. It is actually the difference between code you can read in six months and code you cannot. Compare <code>X[:, 4]</code> with <code>df["salary"]</code>. Both fetch the same numbers. Only one of them survives a colleague inserting a column.',
         },
         {
           type: "world",
-          html: "Every data role runs on this. \"Average salary per department\", \"tickets closed per agent\", \"revenue per region\" — every dashboard KPI you have ever seen is a <code>groupby</code> plus an aggregation underneath, and somebody wrote it in about four lines.",
+          html: 'Every data role runs on this. "Average salary per department", "tickets closed per agent", "revenue per region" — every dashboard KPI you have ever seen is a <code>groupby</code> plus an aggregation underneath, and somebody wrote it in about four lines.',
         },
         {
           type: "prose",
@@ -41,13 +41,23 @@ export const pandasTables: Chapter = {
       kind: "how",
       title: "How it works",
       blocks: [
-        { type: "heading", level: 3, content: "The first five calls on any dataset" },
+        {
+          type: "heading",
+          level: 3,
+          content: "The first five calls on any dataset",
+        },
         {
           type: "table",
           headers: ["Call", "Answers"],
           rows: [
-            ["<code>df.head()</code> / <code>df.tail()</code>", "What do the rows look like?"],
-            ["<code>df.shape</code>", "How many rows and columns? (no brackets — it's an attribute)"],
+            [
+              "<code>df.head()</code> / <code>df.tail()</code>",
+              "What do the rows look like?",
+            ],
+            [
+              "<code>df.shape</code>",
+              "How many rows and columns? (no brackets — it's an attribute)",
+            ],
             [
               "<code>df.dtypes</code>",
               "Is every column the type I expect? (numbers stored as text is a classic)",
@@ -95,7 +105,7 @@ df.query("department == 'Sales' and salary > 60000")   # same, readable`,
         },
         {
           type: "prose",
-          html: "Two details in there are worth slowing down for.<br><br><b>One bracket or two.</b> <code>df[\"salary\"]</code> gives a Series (1D); <code>df[[\"salary\"]]</code> gives a DataFrame (2D). This looks like trivia until Module 3, where scikit-learn demands <code>X</code> as 2D <code>(n_samples, n_features)</code> and <code>y</code> as 1D <code>(n_samples,)</code>. The double bracket is how you produce the 2D one. It is the single most common beginner error in the whole course.<br><br><b>Masks are arrays, not conditions.</b> <code>df[\"salary\"] > 90000</code> evaluates to a Series of True/False, one per row. Putting that inside <code>df[...]</code> keeps the True rows. Nothing clever is happening — you are indexing with a boolean array, exactly as in NumPy.",
+          html: 'Two details in there are worth slowing down for.<br><br><b>One bracket or two.</b> <code>df["salary"]</code> gives a Series (1D); <code>df[["salary"]]</code> gives a DataFrame (2D). This looks like trivia until Module 3, where scikit-learn demands <code>X</code> as 2D <code>(n_samples, n_features)</code> and <code>y</code> as 1D <code>(n_samples,)</code>. The double bracket is how you produce the 2D one. It is the single most common beginner error in the whole course.<br><br><b>Masks are arrays, not conditions.</b> <code>df["salary"] > 90000</code> evaluates to a Series of True/False, one per row. Putting that inside <code>df[...]</code> keeps the True rows. Nothing clever is happening — you are indexing with a boolean array, exactly as in NumPy.',
         },
         {
           type: "memoryHook",
@@ -105,7 +115,7 @@ df.query("department == 'Sales' and salary > 60000")   # same, readable`,
         },
         {
           type: "trap",
-          html: "Combine conditions with <code>&</code>, <code>|</code>, <code>~</code> and wrap <b>each</b> condition in brackets. Python's <code>and</code>/<code>or</code> raise <i>\"truth value of a Series is ambiguous\"</i> — they want a single True or False, and you handed them 240 of them.",
+          html: 'Combine conditions with <code>&</code>, <code>|</code>, <code>~</code> and wrap <b>each</b> condition in brackets. Python\'s <code>and</code>/<code>or</code> raise <i>"truth value of a Series is ambiguous"</i> — they want a single True or False, and you handed them 240 of them.',
         },
         { type: "heading", level: 3, content: "Missing values" },
         {
@@ -159,6 +169,12 @@ df["department"].value_counts(normalize=True)    # proportions`,
           detail:
             "Split–Apply–Combine is the actual name of the pattern, and it is the same idea as SQL's GROUP BY and a spreadsheet pivot table.",
         },
+        {
+          type: "notebookCells",
+          slug: "python-toolkit",
+          cells: [10, 13, 17, 22, 25],
+          note: "The first calls on a new file, label versus position selection, the missing-value audit and a groupby.",
+        },
       ],
     },
     {
@@ -182,8 +198,8 @@ df["department"].value_counts(normalize=True)    # proportions`,
           type: "list",
           items: [
             "<b>SettingWithCopyWarning.</b> You sliced a DataFrame and then assigned into the slice. Pandas cannot tell whether you meant to edit the original. Fix it by slicing with <code>.loc</code> in one statement, or by taking an explicit <code>.copy()</code> first — the same view-versus-copy issue as NumPy slices.",
-            "<b>Numbers stored as text.</b> <code>df.dtypes</code> says <code>object</code> where you expected <code>float64</code>. One stray space or currency symbol does it. <code>pd.to_numeric(col, errors=\"coerce\")</code> converts what it can and turns the rest into NaN, which you can then count.",
-            "<b>Chained indexing.</b> <code>df[\"a\"][0] = 5</code> may or may not stick. <code>df.loc[0, \"a\"] = 5</code> always does.",
+            '<b>Numbers stored as text.</b> <code>df.dtypes</code> says <code>object</code> where you expected <code>float64</code>. One stray space or currency symbol does it. <code>pd.to_numeric(col, errors="coerce")</code> converts what it can and turns the rest into NaN, which you can then count.',
+            '<b>Chained indexing.</b> <code>df["a"][0] = 5</code> may or may not stick. <code>df.loc[0, "a"] = 5</code> always does.',
             "<b>Dropping too much.</b> <code>df.dropna()</code> with no arguments removes a row if <i>any</i> column is missing. On a wide table that can delete most of your data. Always check <code>.shape</code> before and after.",
           ],
         },
@@ -229,6 +245,12 @@ df.groupby("department").agg(
         {
           type: "prose",
           html: "Notice what the per-department fill buys you. The global median ignores that departments pay differently, so filling an Engineering gap with the company-wide median pulls that row towards Support. Grouping first keeps the structure you already know is there.",
+        },
+        {
+          type: "notebookRef",
+          slug: "python-toolkit",
+          cells: "the Pandas cells",
+          note: "head/shape/dtypes/info/describe, selection, missing values and groupby on the employee table.",
         },
       ],
     },

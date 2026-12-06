@@ -25,15 +25,27 @@ export const vectors: Chapter = {
         },
         {
           type: "prose",
-          html: "Running example, and it is worth holding onto for the whole module: a support desk counts two words in each ticket, \"password\" and \"billing\". Those counts <i>are</i> the ticket's vector.",
+          html: 'Running example, and it is worth holding onto for the whole module: a support desk counts two words in each ticket, "password" and "billing". Those counts <i>are</i> the ticket\'s vector.',
         },
         {
           type: "table",
           headers: ["Ticket", "Text gist", "Vector [password, billing]"],
           rows: [
-            ["T1", "reset link never arrives, password page times out", "[2, 0]"],
-            ["T2", "billing page shows one charge, statement shows two", "[0, 2]"],
-            ["T3", "password change failed, billing page rejects address", "[2, 2]"],
+            [
+              "T1",
+              "reset link never arrives, password page times out",
+              "[2, 0]",
+            ],
+            [
+              "T2",
+              "billing page shows one charge, statement shows two",
+              "[0, 2]",
+            ],
+            [
+              "T3",
+              "password change failed, billing page rejects address",
+              "[2, 2]",
+            ],
           ],
         },
         {
@@ -82,7 +94,7 @@ w − ℓ = [6, 2] − [2, 3] = [4, −1]      (the trip from ℓ to w)`,
           type: "list",
           items: [
             "<b>Physics:</b> a plane flying east at 500 km/h in a 60 km/h north wind actually travels 504 km/h, about 7° off course.",
-            "<b>Recommender:</b> profile [1, 4] (years of camping gear) + query [4, 1] (just typed \"cookware\") = blend [5, 5]. Scale the query by 2 to say \"trust the search box more\".",
+            '<b>Recommender:</b> profile [1, 4] (years of camping gear) + query [4, 1] (just typed "cookware") = blend [5, 5]. Scale the query by 2 to say "trust the search box more".',
             "<b>Normalising:</b> divide a vector by its own length and it becomes length 1. [2,1] and [6,3] both land on [0.89, 0.45]: same subject, size removed.",
             "<b>Drift:</b> December [4,1] − June [1,4] = [3, −3]: tickets up 3, logins down 3. Churn monitors watch this difference arrow, not either endpoint.",
           ],
@@ -144,7 +156,7 @@ big_a, big_b = np.random.randn(1536), np.random.randn(1536)
           type: "list",
           items: [
             "<b>Adding vectors whose slots mean different things.</b> [years of service, salary] + [age, bonus] is arithmetic on nonsense. The slot order is the meaning; two vectors must share it.",
-            "<b>Forgetting that length carries information.</b> Normalising throws away magnitude. For \"same subject, different length\" that is exactly right; for \"how strongly\" it destroys the signal.",
+            '<b>Forgetting that length carries information.</b> Normalising throws away magnitude. For "same subject, different length" that is exactly right; for "how strongly" it destroys the signal.',
             "<b>Subtracting in the wrong order.</b> target − prediction and prediction − target differ by a sign, and that sign is the direction gradient descent will step in.",
             "<b>Mixing shapes.</b> In NumPy a <code>(3,)</code> and a <code>(3, 1)</code> look alike and broadcast into a <code>(3, 3)</code>. Print the shape.",
           ],
@@ -211,7 +223,7 @@ df.describe().loc[["min", "max"]].T.head(8)`,
           type: "list",
           items: [
             "Compute the mean malignant vector and the mean benign vector, then the arrow between them. Which slots have the largest components? Keep the answer — Module 4's logistic weights should agree with it.",
-            "Repeat the difference exercise after dividing every column by its own standard deviation, and watch the \"most important feature\" answer change completely.",
+            'Repeat the difference exercise after dividing every column by its own standard deviation, and watch the "most important feature" answer change completely.',
           ],
         },
       ],

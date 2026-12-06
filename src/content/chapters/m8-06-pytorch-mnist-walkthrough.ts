@@ -45,7 +45,11 @@ export const pytorchMnistWalkthrough: Chapter = {
           rows: [
             ["indexing", "tensor[0, 1] on [[1,2,3],[4,5,6],[7,8,9]]", "2"],
             ["slicing", "tensor[:2, 1:]", "[[2,3],[5,6]]"],
-            ["reshape", "tensor.view(1, 9)", "[[1,…,9]] — same data, new shape"],
+            [
+              "reshape",
+              "tensor.view(1, 9)",
+              "[[1,…,9]] — same data, new shape",
+            ],
             ["transpose", "tensor.t() or permute(1, 0)", "rows ↔ columns"],
             ["element-wise", "[1,2,3] * [4,5,6]", "[4, 10, 18]"],
           ],
@@ -55,7 +59,11 @@ export const pytorchMnistWalkthrough: Chapter = {
           type: "prose",
           html: "<code>requires_grad=True</code> tells PyTorch to record every operation on that tensor. <code>z.backward()</code> runs the chain rule backwards and stores ∂z/∂x in <code>x.grad</code>: the notebook's 15.0, 3.0 and 8.0 (worked by hand in the calculus chapter). <code>.zero_()</code> clears gradients; <code>.detach()</code> gives a copy that is no longer tracked.",
         },
-        { type: "heading", level: 3, content: "3 · Data: Dataset, transform, DataLoader" },
+        {
+          type: "heading",
+          level: 3,
+          content: "3 · Data: Dataset, transform, DataLoader",
+        },
         {
           type: "list",
           items: [
@@ -85,7 +93,8 @@ export const pytorchMnistWalkthrough: Chapter = {
         x = x.flatten(start_dim=1)           # [B, 1, 28, 28] → [B, 784]
         x = self.relu(self.d1(x))
         return self.d2(x)                    # raw logits, no softmax`,
-            caption: "The notebook's version adds a 10→10→10 Sequential tail to demonstrate nn.Sequential.",
+            caption:
+              "The notebook's version adds a 10→10→10 Sequential tail to demonstrate nn.Sequential.",
           },
         },
         { type: "heading", level: 3, content: "5 · Loss, loop and evaluation" },
@@ -93,7 +102,11 @@ export const pytorchMnistWalkthrough: Chapter = {
           type: "prose",
           html: "<code>nn.CrossEntropyLoss()</code> = log-softmax + negative log-likelihood (chapter 3). The loop is forward → loss → <code>backward()</code> → manual update in <code>torch.no_grad()</code> → zero the gradients (chapters 4 and 5). Evaluation uses <code>model.eval()</code> and <code>torch.no_grad()</code>, takes the <code>argmax</code> of the logits as the predicted digit, and scores it with sklearn.",
         },
-        { type: "heading", level: 3, content: "6 · Reading the confusion matrix" },
+        {
+          type: "heading",
+          level: 3,
+          content: "6 · Reading the confusion matrix",
+        },
         {
           type: "prose",
           html: "Rows are the true digit, columns the predicted digit, the diagonal is correct. The off-diagonal cells show <i>which</i> mistakes the model makes, and they are the ones a human would make too:",
@@ -109,13 +122,18 @@ export const pytorchMnistWalkthrough: Chapter = {
             ["7 → 9", "22", "a crossed 7 or a closed top"],
             ["1 → 1", "<b>1,117 of 1,135</b>", "the easiest class: one stroke"],
           ],
-          caption: "From the test-set confusion matrix in the notebook (10,000 images).",
+          caption:
+            "From the test-set confusion matrix in the notebook (10,000 images).",
         },
         {
           type: "prose",
           html: "One more subtle fact: the notebook's accuracy, weighted precision and weighted recall are all 0.9386. That isn't a coincidence — <b>weighted recall always equals accuracy</b>, because weighting each class's recall by its size just counts correct predictions over all predictions.",
         },
-        { type: "heading", level: 3, content: "7 · The depth × width experiment" },
+        {
+          type: "heading",
+          level: 3,
+          content: "7 · The depth × width experiment",
+        },
         {
           type: "prose",
           html: "The final cells train nine networks (2/3/4 Linear layers × 4/8/12 neurons, 10 epochs each) and draw heatmaps of the metrics. The pattern: <b>width helps at every depth, depth hurts when layers are narrow</b>. 4 layers × 4 neurons is the worst at 54.5%: the data is forced through a 4-number bottleneck three times, and plain SGD with lr 0.01 struggles to train deep narrow stacks in 10 epochs.",
@@ -126,7 +144,11 @@ export const pytorchMnistWalkthrough: Chapter = {
           caption:
             "Recreate the experiment in miniature on the spiral: 1 hidden layer × 4 neurons stalls near 70%, while 2 hidden layers × 8 neurons reaches 100%. Then try 2 layers × 2 neurons — a narrow pipe again.",
         },
-        { type: "heading", level: 3, content: "Quirks worth spotting (good practice for your eye)" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Quirks worth spotting (good practice for your eye)",
+        },
         {
           type: "list",
           items: [
@@ -135,6 +157,12 @@ export const pytorchMnistWalkthrough: Chapter = {
             "The test loop inside <code>train_model</code> runs without <code>torch.no_grad()</code> or <code>model.eval()</code> — results are correct, memory use is higher.",
             "Training uses the manual update <code>p -= lr * p.grad</code>; production code uses <code>torch.optim</code>.",
           ],
+        },
+        {
+          type: "notebookCells",
+          slug: "feedforward-and-backprop",
+          cells: [13, 18, 26, 27],
+          note: "The DataLoader, the model, the training loop and the test metrics — the four cells that matter.",
         },
       ],
     },
@@ -162,7 +190,8 @@ export const pytorchMnistWalkthrough: Chapter = {
         {
           type: "citation",
           source: "ISLP Ch 10.9 (lab)",
-          detail: "ISLP's deep-learning lab builds and trains an MNIST network in PyTorch with the same Dataset → DataLoader → nn.Module → loop structure.",
+          detail:
+            "ISLP's deep-learning lab builds and trains an MNIST network in PyTorch with the same Dataset → DataLoader → nn.Module → loop structure.",
         },
       ],
     },
@@ -181,7 +210,14 @@ export const pytorchMnistWalkthrough: Chapter = {
             ["Correct 1s", "1,117 / 1,135"],
             ["Most-confused pair", "4 → 9 (38 images)"],
           ],
-          caption: "feedforward_nn_and_backprop_demo.ipynb, Classifier after 25 epochs.",
+          caption:
+            "feedforward_nn_and_backprop_demo.ipynb, Classifier after 25 epochs.",
+        },
+        {
+          type: "notebookRef",
+          slug: "feedforward-and-backprop",
+          cells: "the whole notebook",
+          note: "Every cell this chapter walks through, with its real output.",
         },
       ],
     },
@@ -190,7 +226,11 @@ export const pytorchMnistWalkthrough: Chapter = {
       kind: "practice",
       title: "A roadmap from novice to expert",
       blocks: [
-        { type: "heading", level: 3, content: "Stage 1 · Understand (this module)" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Stage 1 · Understand (this module)",
+        },
         {
           type: "list",
           ordered: true,
@@ -200,7 +240,11 @@ export const pytorchMnistWalkthrough: Chapter = {
             "Build a tiny autograd engine (a Value class with +, ×, ReLU and backward). <b>Success:</b> its gradients match PyTorch on the 2-2-1 example.",
           ],
         },
-        { type: "heading", level: 3, content: "Stage 2 · Experiment (predict first, then run)" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Stage 2 · Experiment (predict first, then run)",
+        },
         {
           type: "list",
           ordered: true,

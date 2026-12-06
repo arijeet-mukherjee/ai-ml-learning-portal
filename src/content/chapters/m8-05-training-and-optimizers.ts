@@ -2,7 +2,8 @@ import type { Chapter } from "@/types/content";
 
 export const trainingAndOptimizers: Chapter = {
   slug: "training-and-optimizers",
-  title: "Training a network: mini-batches, epochs, learning rate, Momentum and Adam",
+  title:
+    "Training a network: mini-batches, epochs, learning rate, Momentum and Adam",
   description:
     "Batch vs stochastic vs mini-batch gradient descent, what an epoch is (375 steps here), why the notebook's loss sat at 2.30 for three epochs, and how Momentum and Adam fix plain SGD.",
   icon: "⤓",
@@ -40,14 +41,38 @@ export const trainingAndOptimizers: Chapter = {
       kind: "how",
       title: "How it works",
       blocks: [
-        { type: "heading", level: 3, content: "Three ways to compute the gradient" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Three ways to compute the gradient",
+        },
         {
           type: "table",
-          headers: ["Variant", "Examples per update", "Notebook equivalent", "Trade-off"],
+          headers: [
+            "Variant",
+            "Examples per update",
+            "Notebook equivalent",
+            "Trade-off",
+          ],
           rows: [
-            ["Batch GD", "all 48,000", "1 update per epoch", "exact direction, very slow, needs all data in memory"],
-            ["Stochastic GD (SGD)", "1", "48,000 updates per epoch", "fast and cheap but very noisy, zig-zags"],
-            ["<b>Mini-batch GD</b>", "<b>128</b>", "<b>375 updates per epoch</b>", "the standard: GPU-friendly, mild useful noise"],
+            [
+              "Batch GD",
+              "all 48,000",
+              "1 update per epoch",
+              "exact direction, very slow, needs all data in memory",
+            ],
+            [
+              "Stochastic GD (SGD)",
+              "1",
+              "48,000 updates per epoch",
+              "fast and cheap but very noisy, zig-zags",
+            ],
+            [
+              "<b>Mini-batch GD</b>",
+              "<b>128</b>",
+              "<b>375 updates per epoch</b>",
+              "the standard: GPU-friendly, mild useful noise",
+            ],
           ],
           caption:
             "The notebook splits MNIST's 60,000 training images 80/20 into 48,000 train and 12,000 validation; 48,000 / 128 = 375.",
@@ -64,7 +89,11 @@ iteration / step     one forward + backward + update on one batch
 epoch                one full pass over the training set  (375 steps here)
 25 epochs            25 × 375 = 9,375 weight updates in the notebook's first run`,
         },
-        { type: "heading", level: 3, content: "The learning rate: the most important knob" },
+        {
+          type: "heading",
+          level: 3,
+          content: "The learning rate: the most important knob",
+        },
         {
           type: "table",
           headers: ["Learning rate", "What you see"],
@@ -78,7 +107,11 @@ epoch                one full pass over the training set  (375 steps here)
           type: "prose",
           html: "The notebook shows the too-small case clearly. With lr = 0.01 and plain SGD the loss was <b>2.3009, 2.2447, 2.0212</b> over the first three epochs — still near the random-guess value of 2.30 — before dropping to 1.4069 and then steadily to <b>0.2170</b> by epoch 25. A larger learning rate, or Adam, typically gets past that plateau inside the first epoch.",
         },
-        { type: "heading", level: 3, content: "Momentum: remember where you were going" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Momentum: remember where you were going",
+        },
         {
           type: "prose",
           html: "On a long narrow valley, the gradient points mostly across the valley (the steep walls), not along it (the gentle floor). Plain GD zig-zags from wall to wall and crawls along the floor. Momentum keeps a running <b>velocity</b> v: an exponentially-weighted sum of past gradients. The cross-valley components alternate in sign and cancel; the along-valley components agree and add up.",
@@ -91,7 +124,11 @@ w ← w − η·v
 
 with β = 0.9, a constant gradient g builds up to a velocity of g / (1 − β) = 10·g`,
         },
-        { type: "heading", level: 3, content: "Adam: a separate step size for every weight" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Adam: a separate step size for every weight",
+        },
         {
           type: "prose",
           html: "Adam keeps two running averages per weight: <b>m</b>, the average gradient (like momentum), and <b>s</b>, the average <i>squared</i> gradient (how big this weight's gradients usually are). It then divides by √s. A weight whose gradients are always huge gets its steps shrunk; one with tiny gradients gets its steps enlarged. Every coordinate moves at a sensible speed, so Adam works well with its default learning rate (0.001) on most problems.",
@@ -116,14 +153,33 @@ w ← w − η · m̂ / (√ŝ + ε)`,
           detail:
             "Plain SGD: w −= η·g. Momentum: average the direction. Adam: average the direction and divide by each weight's typical gradient size.",
         },
-        { type: "heading", level: 3, content: "Train, validation, test: three different jobs" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Train, validation, test: three different jobs",
+        },
         {
           type: "table",
           headers: ["Split", "Notebook size", "Used for", "Mode"],
           rows: [
-            ["train", "48,000", "computing gradients and updating weights", "<code>model.train()</code>"],
-            ["validation", "12,000", "watching for overfitting, choosing hyperparameters", "<code>model.eval()</code> + <code>torch.no_grad()</code>"],
-            ["test", "10,000", "the final exam, touched once at the end", "eval, no grad"],
+            [
+              "train",
+              "48,000",
+              "computing gradients and updating weights",
+              "<code>model.train()</code>",
+            ],
+            [
+              "validation",
+              "12,000",
+              "watching for overfitting, choosing hyperparameters",
+              "<code>model.eval()</code> + <code>torch.no_grad()</code>",
+            ],
+            [
+              "test",
+              "10,000",
+              "the final exam, touched once at the end",
+              "eval, no grad",
+            ],
           ],
         },
         {
@@ -177,7 +233,8 @@ w ← w − η · m̂ / (√ŝ + ε)`,
             ["20", "0.2744", "0.2796", "91.8%"],
             ["25", "<b>0.2170</b>", "<b>0.2241</b>", "<b>93.4%</b>"],
           ],
-          caption: "784 → 128 → 10 → 10 → 10, plain SGD, lr = 0.01, batch 128. Test accuracy afterwards: 93.86%.",
+          caption:
+            "784 → 128 → 10 → 10 → 10, plain SGD, lr = 0.01, batch 128. Test accuracy afterwards: 93.86%.",
         },
         {
           type: "code",
@@ -208,6 +265,18 @@ for epoch in range(10):
             caption:
               "Four lines inside the batch loop — zero_grad, forward, backward, step — are the heartbeat of every network ever trained.",
           },
+        },
+        {
+          type: "notebookRef",
+          slug: "feedforward-and-backprop",
+          cells: "the training loop",
+          note: "The hand-written update loop, 25 epochs on MNIST, ending at 93.86% test accuracy.",
+        },
+        {
+          type: "notebookCells",
+          slug: "feedforward-and-backprop",
+          cells: [26],
+          note: "The hand-written update loop over 25 epochs, with the loss sitting at 2.30 for the first three.",
         },
       ],
     },

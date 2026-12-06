@@ -44,7 +44,11 @@ export const eigenvectorsAndPca: Chapter = {
           lines: `row 1 · v = 3×2 + 1×1 = 7
 row 2 · v = 1×2 + 3×1 = 5      → Av = [7, 5]   (it grew AND turned)`,
         },
-        { type: "heading", level: 3, content: "Eigenvectors: the directions it refuses to turn" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Eigenvectors: the directions it refuses to turn",
+        },
         {
           type: "prose",
           html: "Most inputs get turned. A few special directions only get stretched:",
@@ -71,7 +75,14 @@ A[1, −1] = [2, −2] = 2 × [1, −1]    → λ = 2`,
         },
         {
           type: "table",
-          headers: ["Account", "Sessions S", "Features F", "S−6", "F−8", "(S−6)(F−8)"],
+          headers: [
+            "Account",
+            "Sessions S",
+            "Features F",
+            "S−6",
+            "F−8",
+            "(S−6)(F−8)",
+          ],
           rows: [
             ["A1", "2", "6", "−4", "−2", "8"],
             ["A2", "4", "4", "−2", "−4", "8"],
@@ -107,7 +118,8 @@ PC1 = 86%   PC2 = 9%   PC3 = 5%      → keep 2, hold 95%`,
         {
           type: "memoryHook",
           content: 'PCA in five: "Can Cats Eat Raw Pizza?"',
-          detail: "Centre → Covariance → Eigen-decompose → Rank by λ → Project.",
+          detail:
+            "Centre → Covariance → Eigen-decompose → Rank by λ → Project.",
         },
         {
           type: "prose",
@@ -157,7 +169,7 @@ print(pca.explained_variance_ratio_)`,
           items: [
             "<b>Forgetting to standardise.</b> The most common PCA mistake by a wide margin. If one column is in rupees, PC1 is that column.",
             "<b>Fitting PCA on all the data.</b> PCA learns the components from the data, so it must be fitted on the training split only and applied to test. Same leakage rule as imputation and scaling.",
-            "<b>Expecting interpretable axes.</b> PC1 is a blend of every original feature. If a stakeholder needs \"which feature drove this\", PCA is the wrong tool.",
+            '<b>Expecting interpretable axes.</b> PC1 is a blend of every original feature. If a stakeholder needs "which feature drove this", PCA is the wrong tool.',
             "<b>Non-linear structure.</b> Concentric rings or a spiral have no dominant straight direction; PCA will report that honestly and uselessly.",
             "<b>Reading a sign.</b> Eigenvector signs are arbitrary — PC1 and −PC1 are the same component. Do not interpret the direction of the arrow.",
           ],
@@ -233,7 +245,7 @@ print("components for 95%:", np.searchsorted(np.cumsum(full.explained_variance_r
           type: "list",
           items: [
             "Plot the full scree curve (eigenvalue against component number) and mark both the elbow and the 95% crossing. Decide which you would defend.",
-            "Reconstruct the data from k components and measure the reconstruction error as k rises. That curve is exactly what \"how much did we throw away\" means.",
+            'Reconstruct the data from k components and measure the reconstruction error as k rises. That curve is exactly what "how much did we throw away" means.',
           ],
         },
         {

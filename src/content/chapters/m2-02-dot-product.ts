@@ -43,7 +43,7 @@ t · p = 4×2 + 3×4 = 8 + 12 = 20      ← a single number`,
           type: "memoryHook",
           content: '"Zip, multiply, sum."',
           detail:
-            "It's a weighted score: each feature × how much it matters, added up. Days waiting 4×2 + tier 3×5 + \"urgent\" words 2×1 = priority 25.",
+            'It\'s a weighted score: each feature × how much it matters, added up. Days waiting 4×2 + tier 3×5 + "urgent" words 2×1 = priority 25.',
         },
         {
           type: "prose",
@@ -72,12 +72,12 @@ t · p = 4×2 + 3×4 = 8 + 12 = 20      ← a single number`,
         },
         {
           type: "prose",
-          html: "The division is doing exactly one thing: cancelling both lengths out of the dot product, so what is left is purely about direction. That is the whole difference between \"dot product\" and \"cosine similarity\" — one is a score that grows with size, the other is a score that ignores it.",
+          html: 'The division is doing exactly one thing: cancelling both lengths out of the dot product, so what is left is purely about direction. That is the whole difference between "dot product" and "cosine similarity" — one is a score that grows with size, the other is a score that ignores it.',
         },
         { type: "widget", lab: "vectors" },
         {
           type: "genai",
-          html: "This is semantic search and the retrieval step of RAG. The ticket \"I can't log in, my password expired\" becomes 1,536 numbers; so does every help article. Cosine 0.91 → \"Resetting an expired password\" is sent; 0.64 → offered second; 0.12 and 0.03 → discarded. Where you put the cut-off is a product decision, not maths.",
+          html: 'This is semantic search and the retrieval step of RAG. The ticket "I can\'t log in, my password expired" becomes 1,536 numbers; so does every help article. Cosine 0.91 → "Resetting an expired password" is sent; 0.64 → offered second; 0.12 and 0.03 → discarded. Where you put the cut-off is a product decision, not maths.',
         },
         {
           type: "code",
@@ -110,7 +110,7 @@ cosine_similarity([t], [p])          # same, for whole matrices of vectors`,
             "<b>Comparing dot products across differently-sized vectors.</b> A long document scores higher against everything simply because it is long. If size is not part of what you mean by similar, use cosine.",
             "<b>Using cosine when magnitude is the signal.</b> Two users with identical taste but wildly different activity levels have cosine 1.0. If you are predicting spend, that is the wrong answer.",
             "<b>Unscaled features.</b> A dot product on [salary in rupees, years of service] is a measure of salary. This is the same trap as distance, and the fix is the same: standardise first.",
-            "<b>Reading cos θ = 0 as \"opposite\".</b> Zero is perpendicular — nothing shared. Opposite is −1.",
+            '<b>Reading cos θ = 0 as "opposite".</b> Zero is perpendicular — nothing shared. Opposite is −1.',
           ],
         },
         {

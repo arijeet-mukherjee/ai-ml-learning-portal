@@ -24,7 +24,7 @@ export const classImbalance: Chapter = {
         },
         {
           type: "world",
-          html: "Telco churn: ~27% leave. A model that says \"nobody leaves\" is 73% accurate and useless. Judge on recall and F1 for the churn class, and train with balanced weights.",
+          html: 'Telco churn: ~27% leave. A model that says "nobody leaves" is 73% accurate and useless. Judge on recall and F1 for the churn class, and train with balanced weights.',
         },
         {
           type: "prose",
@@ -64,7 +64,8 @@ export const classImbalance: Chapter = {
         },
         {
           type: "memoryHook",
-          content: "Balanced weights do not change the data — they change the price of each mistake.",
+          content:
+            "Balanced weights do not change the data — they change the price of each mistake.",
           detail:
             "Which is why they are usually the first thing to try: no rows invented, no rows discarded, one argument.",
         },
@@ -81,7 +82,7 @@ export const classImbalance: Chapter = {
           type: "list",
           ordered: true,
           items: [
-            "Load 7,043 customers; <code>TotalCharges</code> is text → <code>pd.to_numeric(errors=\"coerce\")</code>; the 11 NaNs are tenure-0 customers, so drop them.",
+            'Load 7,043 customers; <code>TotalCharges</code> is text → <code>pd.to_numeric(errors="coerce")</code>; the 11 NaNs are tenure-0 customers, so drop them.',
             "EDA: churners are new, pay more per month, sit on month-to-month contracts, fibre internet, electronic cheque.",
             "Drop <code>customerID</code>, target Yes→1, <code>pd.get_dummies(drop_first=True)</code>, stratified split.",
             "<b>Scale numeric columns</b>: w·x adds features, so TotalCharges (thousands) would drown tenure (tens).",
@@ -151,7 +152,7 @@ print(res.sort_values("gap", ascending=False).round(3))`,
         {
           type: "list",
           items: [
-            "<b>Reporting accuracy.</b> On 27% churn, \"nobody leaves\" scores 73%. Always print the majority baseline beside your number.",
+            '<b>Reporting accuracy.</b> On 27% churn, "nobody leaves" scores 73%. Always print the majority baseline beside your number.',
             "<b>Resampling outside the fold.</b> SMOTE or oversampling applied before cross-validation leaks: synthetic points built from a validation row train the model that is then validated on it. Use <code>imblearn</code>'s Pipeline, which resamples per fold.",
             "<b>Scaling outside the Pipeline.</b> Same class of error, and the one the lecture flags explicitly.",
             "<b>One-hot encoding before splitting.</b> Usually harmless, but if a category appears only in test you get a column mismatch. Encode inside the Pipeline or align the columns explicitly.",
@@ -205,8 +206,8 @@ print(res.sort_values("gap", ascending=False).round(3))`,
             "Load the churn data, fix <code>TotalCharges</code>, drop the tenure-0 rows, and confirm the churn rate. <b>Success:</b> ~26–27%, and you can explain what the 11 NaNs were.",
             "Build the majority-class baseline and report its accuracy and its churn-class recall. <b>Success:</b> ~73% accuracy and 0.0 recall — the number that proves accuracy is the wrong metric.",
             "Fit the four settings in the table and reproduce the gaps. <b>Success:</b> your hard-margin RBF shows a gap above 0.3.",
-            "Run the GridSearchCV over C and γ with <code>scoring=\"f1\"</code> inside a Pipeline, then print the grid sorted by train-minus-test gap. <b>Success:</b> the largest gaps sit at large C and large γ, as the theory predicts.",
-            "Compare <code>class_weight=\"balanced\"</code> against the default on the same settings. <b>Success:</b> you can state what it did to recall and to precision.",
+            'Run the GridSearchCV over C and γ with <code>scoring="f1"</code> inside a Pipeline, then print the grid sorted by train-minus-test gap. <b>Success:</b> the largest gaps sit at large C and large γ, as the theory predicts.',
+            'Compare <code>class_weight="balanced"</code> against the default on the same settings. <b>Success:</b> you can state what it did to recall and to precision.',
           ],
         },
         { type: "heading", level: 3, content: "Stretch goals" },

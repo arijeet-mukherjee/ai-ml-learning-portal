@@ -40,10 +40,18 @@ export const correlation: Chapter = {
           type: "table",
           headers: ["", "Pearson r", "Spearman ρ"],
           rows: [
-            ["Measures", "Straight-line relationship", "Monotonic (always up or always down) relationship"],
+            [
+              "Measures",
+              "Straight-line relationship",
+              "Monotonic (always up or always down) relationship",
+            ],
             ["Computed on", "Raw values", "Ranks of the values"],
             ["Outliers", "Sensitive", "Robust"],
-            ["Pandas", "<code>.corr()</code> (default)", '<code>.corr(method="spearman")</code>'],
+            [
+              "Pandas",
+              "<code>.corr()</code> (default)",
+              '<code>.corr(method="spearman")</code>',
+            ],
           ],
         },
         {
@@ -64,7 +72,7 @@ range −1 … +1`,
         },
         {
           type: "prose",
-          html: "Range is −1 to +1. +1 perfect rise together, −1 one rises as the other falls, 0 no <i>linear</i> relation (a perfect U-shape can still have r ≈ 0). That parenthetical is the whole lesson: r = 0 means \"no straight line fits\", not \"no relationship\".",
+          html: 'Range is −1 to +1. +1 perfect rise together, −1 one rises as the other falls, 0 no <i>linear</i> relation (a perfect U-shape can still have r ≈ 0). That parenthetical is the whole lesson: r = 0 means "no straight line fits", not "no relationship".',
         },
         {
           type: "prose",
@@ -87,6 +95,12 @@ sns.heatmap(num.corr(), annot=True, cmap="coolwarm", vmin=-1, vmax=1); plt.show(
             caption:
               "Dropping student_id matters: an ID is a number but not a measurement, and leaving it in puts a meaningless row and column in every heatmap you draw.",
           },
+        },
+        {
+          type: "notebookCells",
+          slug: "probability-and-statistics",
+          cells: [22, 23, 24],
+          note: "Pearson and Spearman on the survey, then the full numeric heatmap.",
         },
       ],
     },
@@ -152,6 +166,12 @@ for a, b in pairs:
             caption:
               "Sort by that last column. The pair with the biggest gap is the one where Pearson is being pulled by outliers or by a bend, and the one whose scatter plot you should open first.",
           },
+        },
+        {
+          type: "notebookRef",
+          slug: "probability-and-statistics",
+          cells: "the correlation cells",
+          note: "Pearson and Spearman side by side, and the full numeric heatmap.",
         },
       ],
     },

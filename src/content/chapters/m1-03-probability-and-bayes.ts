@@ -27,7 +27,7 @@ export const probabilityAndBayes: Chapter = {
         },
         {
           type: "world",
-          html: "Bank fraud alerts, cancer screening, spam filters (Naive Bayes is literally this formula applied word by word), and incident triage that flags \"probable outage\": all of them fight the low-base-rate problem. Every one of them has a team arguing about where to put the threshold.",
+          html: 'Bank fraud alerts, cancer screening, spam filters (Naive Bayes is literally this formula applied word by word), and incident triage that flags "probable outage": all of them fight the low-base-rate problem. Every one of them has a team arguing about where to put the threshold.',
         },
       ],
     },
@@ -74,9 +74,17 @@ evidence P(B) = P(B|A)P(A) + P(B|not A)P(not A)`,
           headers: ["Word", "Symbol", "Plain meaning"],
           rows: [
             ["Prior", "P(A)", "What you believed before the evidence"],
-            ["Likelihood", "P(B | A)", "How likely the evidence is if A were true"],
+            [
+              "Likelihood",
+              "P(B | A)",
+              "How likely the evidence is if A were true",
+            ],
             ["Evidence", "P(B)", "How likely the evidence is overall"],
-            ["Posterior", "P(A | B)", "Updated belief after seeing the evidence"],
+            [
+              "Posterior",
+              "P(A | B)",
+              "Updated belief after seeing the evidence",
+            ],
           ],
         },
         {
@@ -98,7 +106,8 @@ evidence P(B) = P(B|A)P(A) + P(B|not A)P(not A)`,
         { type: "widget", lab: "bayes" },
         {
           type: "memoryHook",
-          content: "When the thing is rare, a positive test is mostly false alarms.",
+          content:
+            "When the thing is rare, a positive test is mostly false alarms.",
           detail:
             "Always imagine 1,000 people. 20 are at-risk, 18 get flagged. 980 are fine, 147 still get flagged. 18 out of 165 ≈ 11%.",
         },
@@ -127,6 +136,12 @@ print(round(bayes, 4), round(direct, 4))       # identical`,
               "The last line is the point of the exercise: Bayes and the direct lookup print the same number, because they are the same division written two ways.",
           },
         },
+        {
+          type: "notebookCells",
+          slug: "probability-and-statistics",
+          cells: [13, 16, 19, 20],
+          note: "The joint table, the conditional, P(group C | passed) by Bayes, and the screening example.",
+        },
       ],
     },
     {
@@ -136,14 +151,14 @@ print(round(bayes, 4), round(direct, 4))       # identical`,
       blocks: [
         {
           type: "trap",
-          html: "<b>The prosecutor's fallacy.</b> \"The test is 90% accurate, so there is a 90% chance you have it\" swaps the conditional. The 90% is P(flagged | at risk). What the patient wants is P(at risk | flagged), and without the prior you cannot get there.",
+          html: '<b>The prosecutor\'s fallacy.</b> "The test is 90% accurate, so there is a 90% chance you have it" swaps the conditional. The 90% is P(flagged | at risk). What the patient wants is P(at risk | flagged), and without the prior you cannot get there.',
         },
         {
           type: "list",
           items: [
             "<b>Forgetting the evidence term.</b> P(B) is not 1 and it is not the false-alarm rate — it is the <i>total</i> probability of being flagged, from both groups. Half the arithmetic errors live here.",
             "<b>Assuming independence to make the maths work.</b> Naive Bayes does exactly this on purpose and says so in its name. Doing it silently is different.",
-            "<b>A prior pulled from nowhere.</b> The posterior is only as good as the prior. In the screening example, the entire conclusion rests on \"2% at risk\" being right.",
+            '<b>A prior pulled from nowhere.</b> The posterior is only as good as the prior. In the screening example, the entire conclusion rests on "2% at risk" being right.',
             "<b>Rounding mid-calculation.</b> With small probabilities, rounding the numerator and denominator separately can move the answer by several percentage points.",
           ],
         },
@@ -168,6 +183,12 @@ print(round(bayes, 4), round(direct, 4))       # identical`,
         {
           type: "prose",
           html: "Then test independence: is P(passed | group C) equal to P(passed)? If the groups genuinely differ, it is not — and the size of the gap is the size of the group effect.",
+        },
+        {
+          type: "notebookRef",
+          slug: "probability-and-statistics",
+          cells: "the crosstab and Bayes cells",
+          note: "Joint and marginal tables, the conditional, and P(group C | passed) computed two ways.",
         },
       ],
     },

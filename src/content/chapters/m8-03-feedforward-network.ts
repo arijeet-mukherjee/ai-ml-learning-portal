@@ -9,7 +9,11 @@ export const feedforwardNetwork: Chapter = {
   order: 3,
   moduleId: "m8",
   estimatedMinutes: 30,
-  prerequisites: ["why-neural-networks", "dot-product-and-cosine", "logistic-regression"],
+  prerequisites: [
+    "why-neural-networks",
+    "dot-product-and-cosine",
+    "logistic-regression",
+  ],
   sourceRefs: [
     "MODULE_2/feedforward_nn_and_backprop_demo.ipynb § Tensors, Networks, Loss modules",
   ],
@@ -41,7 +45,11 @@ export const feedforwardNetwork: Chapter = {
           type: "prose",
           html: "From Module 4: a neuron takes inputs x₁…xₙ, multiplies each by a weight, adds a bias and applies an activation: <code>h = ReLU(w₁x₁ + … + wₙxₙ + b)</code>, which is the same as <code>ReLU(w · x + b)</code>. The w · x part is the dot product from Module 2 — a single number measuring how well the input matches the neuron's preferred pattern w.<br><br>Worked example: x = (0.0, 0.8, 1.0), w = (0.5, −1.0, 2.0), b = −0.5. Then w·x + b = 0 − 0.8 + 2.0 − 0.5 = 0.7, and ReLU(0.7) = <b>0.7</b>. If the bias were −1.5 the sum would be −0.3 and ReLU would output <b>0</b>: the neuron stays silent.",
         },
-        { type: "heading", level: 3, content: "A layer = many neurons = one matrix multiply" },
+        {
+          type: "heading",
+          level: 3,
+          content: "A layer = many neurons = one matrix multiply",
+        },
         {
           type: "prose",
           html: "A layer with 128 neurons has 128 weight vectors. Stack them as the 128 rows of a matrix W (shape 128 × 784) and the whole layer is one line: <code>h = ReLU(W x + b)</code>. Row i of W dotted with x gives neuron i's score. That is exactly what <code>nn.Linear(784, 128)</code> stores: <code>weight</code> of shape [128, 784] and <code>bias</code> of shape [128] — the notebook printed both.",
@@ -55,21 +63,50 @@ export const feedforwardNetwork: Chapter = {
 for a batch of B inputs stacked as rows of X : [B, in]
 H = ReLU( X · Wᵀ + b )    →   [B, out]`,
         },
-        { type: "heading", level: 3, content: "Tracing a batch through the notebook's model" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Tracing a batch through the notebook's model",
+        },
         {
           type: "table",
           headers: ["Line in forward()", "Shape after it", "What happened"],
           rows: [
-            ["images from DataLoader", "[128, 1, 28, 28]", "128 images, 1 colour channel, 28 × 28 pixels, values 0–1"],
-            ["x.flatten(start_dim=1)", "[128, 784]", "each image unrolled into a row of 784 numbers"],
-            ["self.d1 = Linear(784, 128)", "[128, 128]", "128 pattern-detector scores per image"],
+            [
+              "images from DataLoader",
+              "[128, 1, 28, 28]",
+              "128 images, 1 colour channel, 28 × 28 pixels, values 0–1",
+            ],
+            [
+              "x.flatten(start_dim=1)",
+              "[128, 784]",
+              "each image unrolled into a row of 784 numbers",
+            ],
+            [
+              "self.d1 = Linear(784, 128)",
+              "[128, 128]",
+              "128 pattern-detector scores per image",
+            ],
             ["ReLU", "[128, 128]", "negative scores set to 0"],
-            ["self.d2 = Linear(128, 10, bias=False)", "[128, 10]", "squeezed to 10 numbers"],
+            [
+              "self.d2 = Linear(128, 10, bias=False)",
+              "[128, 10]",
+              "squeezed to 10 numbers",
+            ],
             ["ReLU", "[128, 10]", ""],
-            ["seq_container: Linear(10,10) → ReLU → Linear(10,10)", "[128, 10]", "two more small layers"],
-            ["output (logits)", "<b>[128, 10]</b>", "10 raw scores per image, one per digit"],
+            [
+              "seq_container: Linear(10,10) → ReLU → Linear(10,10)",
+              "[128, 10]",
+              "two more small layers",
+            ],
+            [
+              "output (logits)",
+              "<b>[128, 10]</b>",
+              "10 raw scores per image, one per digit",
+            ],
           ],
-          caption: "The notebook printed exactly these: input [128, 1, 28, 28], output [128, 10].",
+          caption:
+            "The notebook printed exactly these: input [128, 1, 28, 28], output [128, 10].",
         },
         { type: "heading", level: 3, content: "Counting the parameters" },
         {
@@ -86,7 +123,11 @@ seq2 Linear(10 → 10)              10 × 10 + 10    =     110
           type: "prose",
           html: "ReLU layers have <b>zero</b> parameters — they are fixed functions. The first layer holds almost everything because it connects to all 784 pixels. This is one reason convolutional networks (next module) exist: they reuse the same small set of weights across the image instead of one weight per pixel per neuron.",
         },
-        { type: "heading", level: 3, content: "From 10 scores to 10 probabilities: softmax" },
+        {
+          type: "heading",
+          level: 3,
+          content: "From 10 scores to 10 probabilities: softmax",
+        },
         {
           type: "prose",
           html: "The final layer outputs raw scores called <b>logits</b> — any real numbers, positive or negative. To read them as probabilities, apply <b>softmax</b>: exponentiate each (making them all positive, and exaggerating the gaps) and divide by the total (making them sum to 1).",
@@ -100,25 +141,38 @@ worked example, 3 classes, scores (2.0, 1.0, 0.1):
 e² = 7.39   e¹ = 2.72   e⁰·¹ = 1.11     total = 11.21
 p  = (0.659, 0.242, 0.099)               sums to 1, biggest score → biggest probability`,
         },
-        { type: "heading", level: 3, content: "Cross-entropy: measuring surprise" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Cross-entropy: measuring surprise",
+        },
         {
           type: "prose",
           html: "Now we need one number that says how wrong the prediction is. Cross-entropy looks only at the probability the model gave to the <b>correct</b> class and takes −ln of it. Confident and right → tiny loss. Confident and wrong → huge loss. It is the multi-class version of the log-loss you met with logistic regression.",
         },
         {
           type: "table",
-          headers: ["Probability on the correct digit", "Loss = −ln p", "Meaning"],
+          headers: [
+            "Probability on the correct digit",
+            "Loss = −ln p",
+            "Meaning",
+          ],
           rows: [
             ["0.99", "0.010", "confident and right"],
             ["0.90", "0.105", "right"],
             ["0.50", "0.693", "unsure"],
-            ["<b>0.10</b>", "<b>2.303</b>", "<b>a random guess among 10 classes</b>"],
+            [
+              "<b>0.10</b>",
+              "<b>2.303</b>",
+              "<b>a random guess among 10 classes</b>",
+            ],
             ["0.01", "4.605", "confident and wrong — heavily punished"],
           ],
         },
         {
           type: "memoryHook",
-          content: "Cross-entropy = surprise. −ln(probability you gave the truth).",
+          content:
+            "Cross-entropy = surprise. −ln(probability you gave the truth).",
           detail:
             "A freshly initialised 10-class network guesses ~uniformly, so its loss starts at −ln(0.1) = 2.30. The notebook's first epoch: Train Loss 2.3009. If your starting loss is far from ln(#classes), something is broken.",
         },
@@ -135,6 +189,12 @@ p  = (0.659, 0.242, 0.099)               sums to 1, biggest score → biggest pr
               html: "−ln p is the number of nats of “surprise” in information theory (Module 6's entropy used the same idea with log₂). It also equals the negative log-likelihood: maximising the probability of the training labels is the same as minimising the sum of −ln p. And the gradient of softmax + cross-entropy with respect to the logits is simply <code>pₖ − yₖ</code> (prediction minus one-hot truth) — the same ‘error’ form as logistic regression. The next chapter uses that fact.",
             },
           ],
+        },
+        {
+          type: "notebookCells",
+          slug: "feedforward-and-backprop",
+          cells: [18, 19, 22],
+          note: "The Classifier class, what print(model) shows, and the parameter table from torchsummary.",
         },
       ],
     },
@@ -177,7 +237,8 @@ p  = (0.659, 0.242, 0.099)               sums to 1, biggest score → biggest pr
             ["seq_container.2.bias", "[10]"],
             ["Total (torchsummary)", "<b>101,970</b> trainable"],
           ],
-          caption: "Printed by model.named_parameters() and summary(model, (1, 28, 28)).",
+          caption:
+            "Printed by model.named_parameters() and summary(model, (1, 28, 28)).",
         },
         {
           type: "code",

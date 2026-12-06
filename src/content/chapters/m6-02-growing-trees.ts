@@ -20,7 +20,7 @@ export const growingTrees: Chapter = {
       blocks: [
         {
           type: "prose",
-          html: "A single decision tree is rarely the most accurate model you can build. It is often the most <i>useful</i>, because it is the only model in this course whose reasoning a manager can read off a page: \"C2 brand, under $500, predict HIGH\". No coefficients, no scaling, no probability calibration — just nested questions.<br><br>And it is the foundation of random forests and gradient boosting, which <i>are</i> the most accurate models for tabular data. Learning the tree is learning the building block.",
+          html: 'A single decision tree is rarely the most accurate model you can build. It is often the most <i>useful</i>, because it is the only model in this course whose reasoning a manager can read off a page: "C2 brand, under $500, predict HIGH". No coefficients, no scaling, no probability calibration — just nested questions.<br><br>And it is the foundation of random forests and gradient boosting, which <i>are</i> the most accurate models for tabular data. Learning the tree is learning the building block.',
         },
       ],
     },
@@ -45,7 +45,11 @@ export const growingTrees: Chapter = {
           type: "prose",
           html: "Camera tree: root (63 L / 37 H) → C1 (43/11) and C2 (20/26) → then Price &lt; 500 inside each. Test camera: Company C2, price 350 → C2 branch → price &lt; 500 leaf (15 L / 25 H) → predict <b>HIGH</b>. A one-split tree is called a <b>decision stump</b> (69% training accuracy here).",
         },
-        { type: "heading", level: 3, content: "From zero: how “the best split” is scored" },
+        {
+          type: "heading",
+          level: 3,
+          content: "From zero: how “the best split” is scored",
+        },
         {
           type: "prose",
           html: "A tree needs a number that says how <b>mixed</b> a group is. A bag of 10 blue marbles is perfectly pure; 5 blue + 5 red is as mixed as two classes can get. Two standard scores, where pₖ is the fraction of class k in the node:<br>• <b>Gini impurity</b> = 1 − Σ pₖ². Reading: pick two items at random (with replacement); Gini is the chance they have <i>different</i> labels. Pure → 0, 50/50 → 0.5.<br>• <b>Entropy</b> = −Σ pₖ log₂ pₖ. Reading: how many yes/no questions you need on average to guess the label. Pure → 0, 50/50 → 1 bit.",
@@ -89,7 +93,7 @@ same split with entropy (log₂): root 0.951 → children 0.848 → gain 0.103 b
         },
         {
           type: "prose",
-          html: "\"Greedy\" is doing real work in that sentence. The tree picks the best <i>single</i> split at each step and never reconsiders. There may be a worse first split that enables two excellent second splits, and the algorithm will never find it — searching all trees is NP-hard, so every practical tree is greedy. This is also why a tree cannot discover a pure interaction: neither feature in an XOR pair has any gain on its own.",
+          html: '"Greedy" is doing real work in that sentence. The tree picks the best <i>single</i> split at each step and never reconsiders. There may be a worse first split that enables two excellent second splits, and the algorithm will never find it — searching all trees is NP-hard, so every practical tree is greedy. This is also why a tree cannot discover a pure interaction: neither feature in an XOR pair has any gain on its own.',
         },
         {
           type: "prose",
@@ -113,7 +117,11 @@ Video ≥ 30fps: 1.1 − (0.70 × 1.2 + 0.30 × 0.4) = 0.14   ← split on video
           detail:
             "Three substitutions and the same algorithm. Notice that the best split changed — Company won on the classification target, video rate wins on the numeric one.",
         },
-        { type: "heading", level: 3, content: "Multi-class with binary classifiers" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Multi-class with binary classifiers",
+        },
         {
           type: "prose",
           html: "A single line splits space into two halves, so a linear classifier is binary. For K classes:",
@@ -124,12 +132,17 @@ Video ≥ 30fps: 1.1 − (0.70 × 1.2 + 0.30 × 0.4) = 0.14   ← split on video
           rows: [
             ["Train", "every pair of classes", "each class vs everyone else"],
             ["Number of models", "K(K − 1)/2  (3 classes → 3, 10 → 45)", "K"],
-            ["Decide", "each model votes; most votes wins", 'the class whose model says "yes" (most confidently)'],
+            [
+              "Decide",
+              "each model votes; most votes wins",
+              'the class whose model says "yes" (most confidently)',
+            ],
           ],
         },
         {
           type: "memoryHook",
-          content: 'One-vs-one is a round-robin tournament. One-vs-all is "you against the world".',
+          content:
+            'One-vs-one is a round-robin tournament. One-vs-all is "you against the world".',
         },
         {
           type: "prose",
@@ -218,9 +231,21 @@ print("stump training accuracy", stump.score(X, df.rating_band).round(3))   # ~0
           type: "result",
           headers: ["Model", "What it does", "Result"],
           rows: [
-            ["Decision stump (depth 1)", "Splits once, on Company", "69% training accuracy"],
-            ["Depth-2 tree", "Company, then Price &lt; 500 inside each branch", "Test camera C2/$350 → <b>HIGH</b>"],
-            ["Regression tree (1–5 rating)", "Variance reduction instead of IG", "Splits on video rate (0.14 &gt; 0.06)"],
+            [
+              "Decision stump (depth 1)",
+              "Splits once, on Company",
+              "69% training accuracy",
+            ],
+            [
+              "Depth-2 tree",
+              "Company, then Price &lt; 500 inside each branch",
+              "Test camera C2/$350 → <b>HIGH</b>",
+            ],
+            [
+              "Regression tree (1–5 rating)",
+              "Variance reduction instead of IG",
+              "Splits on video rate (0.14 &gt; 0.06)",
+            ],
           ],
         },
         {
@@ -238,7 +263,7 @@ print("stump training accuracy", stump.score(X, df.rating_band).round(3))   # ~0
           type: "list",
           ordered: true,
           items: [
-            "Fit a depth-2 tree with <code>criterion=\"entropy\"</code> on the camera data and print its rules. <b>Success:</b> the root splits on company and you can read the four leaves.",
+            'Fit a depth-2 tree with <code>criterion="entropy"</code> on the camera data and print its rules. <b>Success:</b> the root splits on company and you can read the four leaves.',
             "Predict the lecture's test camera — C2, Black, 15 MP, 30 fps, $350. <b>Success:</b> HIGH, and you can trace the path by hand.",
             "Fit a stump and report its training accuracy against the majority-class baseline. <b>Success:</b> ~69% versus 63%.",
             "Build a regression tree on the raw 1–5 rating and find which feature it splits on first. <b>Success:</b> video rate, matching the variance-reduction numbers.",

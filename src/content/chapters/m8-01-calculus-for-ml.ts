@@ -50,7 +50,11 @@ export const calculusForMl: Chapter = {
           type: "prose",
           html: "For a straight line, slope is how much y goes up when x goes up by 1. Pick two points on the line and divide: <code>slope = Δy / Δx = (y₂ − y₁) / (x₂ − x₁)</code>. The Greek Δ (delta) just means “change in”.<br><br>Example: the line y = 3x + 1 passes through (1, 4) and (3, 10). Slope = (10 − 4) / (3 − 1) = 6 / 2 = <b>3</b>. Every step right by 1, the line climbs by 3. A negative slope means it goes down; zero means flat.",
         },
-        { type: "heading", level: 3, content: "2 · Derivative: the slope of a curve, zoomed in" },
+        {
+          type: "heading",
+          level: 3,
+          content: "2 · Derivative: the slope of a curve, zoomed in",
+        },
         {
           type: "prose",
           html: "A curve like y = x² has no single slope — it is gentle near 0 and steep further out. But zoom in far enough on any smooth curve and the little piece you see looks straight. The slope of that tiny straight piece is the <b>derivative</b> at that point.<br><br>To compute it, take two points very close together — x and x + h — and compute rise over run. Then let h shrink towards zero.",
@@ -76,7 +80,11 @@ read it as: "slope between two points that are squeezed together"`,
           type: "prose",
           html: "Three facts to take from the picture. <b>Large |f′|</b> = steep, the output is very sensitive to x. <b>f′ = 0</b> = flat — the bottom of a valley or the top of a hill. That is why we look for places where the derivative is zero when we want a minimum. <b>The sign</b> of f′ tells you which way is uphill: positive means increasing x increases f, so to go <i>down</i> you move x the opposite way.",
         },
-        { type: "heading", level: 4, content: "The only derivative rules you need for this course" },
+        {
+          type: "heading",
+          level: 4,
+          content: "The only derivative rules you need for this course",
+        },
         {
           type: "table",
           headers: ["Function f(x)", "Derivative f′(x)", "Where you meet it"],
@@ -86,8 +94,16 @@ read it as: "slope between two points that are squeezed together"`,
             ["xⁿ", "n·xⁿ⁻¹ (so x² → 2x, x³ → 3x²)", "squared error"],
             ["eˣ", "eˣ", "softmax, sigmoid, RBF kernel"],
             ["ln x", "1 / x", "cross-entropy, log-loss"],
-            ["σ(x) = 1 / (1 + e⁻ˣ)", "σ(x)·(1 − σ(x))", "logistic regression, output neurons"],
-            ["ReLU(x) = max(0, x)", "1 if x > 0, else 0", "hidden layers in the MNIST notebook"],
+            [
+              "σ(x) = 1 / (1 + e⁻ˣ)",
+              "σ(x)·(1 − σ(x))",
+              "logistic regression, output neurons",
+            ],
+            [
+              "ReLU(x) = max(0, x)",
+              "1 if x > 0, else 0",
+              "hidden layers in the MNIST notebook",
+            ],
             ["tanh x", "1 − tanh² x", "older hidden layers, RNNs"],
             ["f(x) + g(x)", "f′(x) + g′(x)", "a loss summed over samples"],
             ["c·f(x)", "c·f′(x)", "the learning rate scales a gradient"],
@@ -95,12 +111,17 @@ read it as: "slope between two points that are squeezed together"`,
         },
         {
           type: "memoryHook",
-          content: "Derivative = sensitivity. “If I wiggle the input by a tiny bit, the output wiggles by f′ times as much.”",
+          content:
+            "Derivative = sensitivity. “If I wiggle the input by a tiny bit, the output wiggles by f′ times as much.”",
           detail:
             "f(x + h) ≈ f(x) + f′(x)·h for small h. Gradient descent is just this sentence used in reverse: pick h = −η·f′(x) and f is guaranteed to go down (for small enough η).",
         },
 
-        { type: "heading", level: 3, content: "3 · Partial derivatives: one knob at a time" },
+        {
+          type: "heading",
+          level: 3,
+          content: "3 · Partial derivatives: one knob at a time",
+        },
         {
           type: "prose",
           html: "Real losses depend on many knobs at once. Start with two: f(x, y). Picture it as a <b>hill</b>: x and y are your position on a map, f is the height of the ground.<br><br>A <b>partial derivative</b> asks: if I walk only east (change x) and keep my north–south position y fixed, how steep is it? That slope is written <b>∂f/∂x</b> (the curly ∂ is read “partial”). Walk only north instead and you get <b>∂f/∂y</b>.<br><br>The recipe is mechanical: <b>treat every other variable as a constant number, then differentiate as usual.</b>",
@@ -131,7 +152,8 @@ at the point (x, y) = (2, 1):
           type: "code",
           code: {
             language: "python",
-            title: "the notebook's autograd cell, with the hand calculation beside it",
+            title:
+              "the notebook's autograd cell, with the hand calculation beside it",
             code: `x = torch.tensor(2.0, requires_grad=True)
 y = torch.tensor(3.0, requires_grad=True)
 z = x * y + y**2          # 2·3 + 3² = 15
@@ -143,7 +165,11 @@ y.grad   # ∂z/∂y : freeze x → x + 2y = 2 + 6              → 8.0`,
               "The notebook printed 15.0, 3.0 and 8.0. Every number is a partial derivative you can now do by hand.",
           },
         },
-        { type: "heading", level: 3, content: "The gradient: all partial derivatives in one arrow" },
+        {
+          type: "heading",
+          level: 3,
+          content: "The gradient: all partial derivatives in one arrow",
+        },
         {
           type: "prose",
           html: "Stack the partial derivatives into a vector and you get the <b>gradient</b>, written ∇f (“nabla f” or “grad f”): <code>∇f = (∂f/∂x, ∂f/∂y)</code>. With 101,970 weights it is a vector with 101,970 entries, one sensitivity per weight.<br><br>The gradient has a beautiful geometric meaning: <b>it points in the direction of steepest uphill</b>, and its length is how steep that is. So <b>−∇f</b> points steepest downhill. It is also always perpendicular to the contour lines of the hill — walking along a contour keeps height constant, so the steepest direction must cut straight across them.",
@@ -163,7 +189,11 @@ each weight separately:   wᵢ ← wᵢ − η · ∂L/∂wᵢ
 η (eta) = learning rate = how big a step you take`,
         },
 
-        { type: "heading", level: 3, content: "4 · The chain rule: slopes multiply" },
+        {
+          type: "heading",
+          level: 3,
+          content: "4 · The chain rule: slopes multiply",
+        },
         {
           type: "prose",
           html: "Most formulas in ML are <b>chains</b>: the input goes through one function, its result through another, and so on. A neural network is literally a long chain: input → layer 1 → ReLU → layer 2 → … → loss.<br><br>Say u = g(x) and y = f(u). How sensitive is y to x? Wiggle x a little: u changes by g′(x) times that; then y changes by f′(u) times the change in u. Sensitivities <b>multiply</b>.",
@@ -192,7 +222,8 @@ gears: gear A turns 3× faster than gear B, B turns 2× faster than C
         },
         {
           type: "deepDive",
-          summary: "When the chain branches: add the paths (multivariable chain rule)",
+          summary:
+            "When the chain branches: add the paths (multivariable chain rule)",
           blocks: [
             {
               type: "prose",
@@ -244,9 +275,14 @@ gears: gear A turns 3× faster than gear B, B turns 2× faster than C
             ["z = x·y + y² at (2, 3)", "6 + 9 = 15", "<b>15.0</b>"],
             ["∂z/∂x", "y = 3", "<b>3.0</b>"],
             ["∂z/∂y", "x + 2y = 8", "<b>8.0</b>"],
-            ["requires_grad after .detach()", "no graph is tracked", "<b>False</b>"],
+            [
+              "requires_grad after .detach()",
+              "no graph is tracked",
+              "<b>False</b>",
+            ],
           ],
-          caption: "From the autograd cell of feedforward_nn_and_backprop_demo.ipynb.",
+          caption:
+            "From the autograd cell of feedforward_nn_and_backprop_demo.ipynb.",
         },
         {
           type: "code",
@@ -269,6 +305,18 @@ print(numeric_grad(lambda y: f(2.0, y), 1.0))   # ∂f/∂y = 7`,
             caption:
               "The lambda that freezes y is the partial derivative, written as code: one variable moves, the other is held at its value.",
           },
+        },
+        {
+          type: "notebookRef",
+          slug: "feedforward-and-backprop",
+          cells: "the autograd cells",
+          note: "z = x*y + y**2 differentiated by autograd: dz/dx = 3, dz/dy = 8, then detach().",
+        },
+        {
+          type: "notebookCells",
+          slug: "feedforward-and-backprop",
+          cells: [12],
+          note: "Autograd doing the derivatives: z = x*y + y**2 at x=2, y=3 gives dz/dx = 3 and dz/dy = 8.",
         },
       ],
     },

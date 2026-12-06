@@ -27,11 +27,11 @@ export const kmeans: Chapter = {
         },
         {
           type: "world",
-          html: "Customer segmentation is the canonical use: nobody labelled your customers as \"price-sensitive\" or \"loyal\", but the groups are latent in the behaviour. Also image colour quantisation, document grouping, and compressing a 1,536-dimensional embedding space into a few hundred representative centroids for faster retrieval.",
+          html: 'Customer segmentation is the canonical use: nobody labelled your customers as "price-sensitive" or "loyal", but the groups are latent in the behaviour. Also image colour quantisation, document grouping, and compressing a 1,536-dimensional embedding space into a few hundred representative centroids for faster retrieval.',
         },
         {
           type: "gradedDetail",
-          html: "Assignment-1 Part 5 (Q22–Q28, 30 marks) requires this <b>from scratch</b>. The question says \"from scratch\" and the rubric explicitly checks for it — <code>sklearn.cluster.KMeans</code> is disallowed. This chapter is structured around the six functions it asks for.",
+          html: 'Assignment-1 Part 5 (Q22–Q28, 30 marks) requires this <b>from scratch</b>. The question says "from scratch" and the rubric explicitly checks for it — <code>sklearn.cluster.KMeans</code> is disallowed. This chapter is structured around the six functions it asks for.',
         },
       ],
     },
@@ -69,12 +69,12 @@ the update step minimises SSE over centroids, assignments fixed
         },
         {
           type: "prose",
-          html: "The \"round clusters\" assumption follows directly from the use of Euclidean distance and a mean. A cluster is defined as \"everything closer to this centroid than to any other\", and that region is always a convex polygon. Two interleaved crescents cannot be separated by it, however many times you run the loop.",
+          html: 'The "round clusters" assumption follows directly from the use of Euclidean distance and a mean. A cluster is defined as "everything closer to this centroid than to any other", and that region is always a convex polygon. Two interleaved crescents cannot be separated by it, however many times you run the loop.',
         },
         { type: "heading", level: 3, content: "The elbow method" },
         {
           type: "prose",
-          html: "Run k = 1, 2, 3, …, plot SSE vs k. SSE always falls as k rises (k = n points gives SSE 0), so look for the <b>\"elbow\"</b>, where adding clusters stops paying off.",
+          html: 'Run k = 1, 2, 3, …, plot SSE vs k. SSE always falls as k rises (k = n points gives SSE 0), so look for the <b>"elbow"</b>, where adding clusters stops paying off.',
         },
         {
           type: "result",
@@ -86,7 +86,7 @@ the update step minimises SSE over centroids, assignments fixed
             ["4", "<b>27.5</b>", "13.5"],
           ],
           caption:
-            "Study guide Q27. The huge drop at k=2, then diminishing returns → elbow at k=2, which also matches the question's \"two classes\".",
+            'Study guide Q27. The huge drop at k=2, then diminishing returns → elbow at k=2, which also matches the question\'s "two classes".',
         },
         {
           type: "prose",
@@ -94,11 +94,16 @@ the update step minimises SSE over centroids, assignments fixed
         },
         {
           type: "memoryHook",
-          content: "SSE always falls, so the number itself tells you nothing — only its bend does.",
+          content:
+            "SSE always falls, so the number itself tells you nothing — only its bend does.",
           detail:
             "At k = n every point is its own cluster and SSE is exactly zero. Any method that picks k by minimising SSE will therefore pick k = n.",
         },
-        { type: "heading", level: 3, content: "The six functions, as the rubric wants them" },
+        {
+          type: "heading",
+          level: 3,
+          content: "The six functions, as the rubric wants them",
+        },
         {
           type: "table",
           headers: ["Q", "Function", "Logic"],
@@ -195,6 +200,12 @@ plt.xlabel("k"); plt.ylabel("SSE"); plt.title("Elbow method"); plt.show()`,
               "`compute_centroids` takes the old centroids so an emptied cluster can keep its position instead of becoming NaN — the guard the rubric looks for.",
           },
         },
+        {
+          type: "notebookCells",
+          slug: "assignment-1-solution",
+          cells: [32, 33, 34, 35, 36],
+          note: "The five functions the rubric asks you to write, exactly as the solution notebook writes them.",
+        },
       ],
     },
     {
@@ -204,7 +215,7 @@ plt.xlabel("k"); plt.ylabel("SSE"); plt.title("Elbow method"); plt.show()`,
       blocks: [
         {
           type: "prose",
-          html: "K-means is \"nearest centroid\" repeated, so everything it does is downstream of how you measure distance. Unscaled features mean the biggest-unit column decides every assignment — the same trap as k-NN, SVM and PCA.",
+          html: 'K-means is "nearest centroid" repeated, so everything it does is downstream of how you measure distance. Unscaled features mean the biggest-unit column decides every assignment — the same trap as k-NN, SVM and PCA.',
         },
         { type: "widget", lab: "vectors" },
       ],
@@ -222,7 +233,7 @@ plt.xlabel("k"); plt.ylabel("SSE"); plt.title("Elbow method"); plt.show()`,
             "<b>Expecting reproducibility without a seed.</b> Different initialisation, different local minimum. Fix the seed and say so. Production code runs <code>n_init</code> restarts and keeps the best.",
             "<b>Non-convex clusters.</b> Two crescents or concentric rings cannot be separated by nearest-centroid regions, which are always convex. Use DBSCAN or spectral clustering instead.",
             "<b>Very unequal cluster sizes.</b> K-means tends to split a large cluster and merge small ones, because that lowers SSE.",
-            "<b>Reporting \"accuracy\".</b> There are no labels. If you happen to have them, the cluster ids are arbitrary and must be matched to labels before any comparison means anything.",
+            '<b>Reporting "accuracy".</b> There are no labels. If you happen to have them, the cluster ids are arbitrary and must be matched to labels before any comparison means anything.',
             "<b>Empty clusters.</b> A centroid can lose every point. Without the guard in Q23 its mean is NaN and the run is ruined.",
           ],
         },
@@ -268,6 +279,18 @@ print(pd.crosstab(labels, y, rownames=["cluster"], colnames=["malignant"]))`,
             caption:
               "The `max` of the two agreements is the alignment step: cluster 0 might correspond to malignant or to benign, and nothing in the algorithm decides which.",
           },
+        },
+        {
+          type: "notebookRef",
+          slug: "assignment-1-solution",
+          cells: "Part 5, Q22-Q28",
+          note: "The six from-scratch functions and the elbow run that prints SSE 492.6, 86.3, 41.0, 27.5.",
+        },
+        {
+          type: "notebookCells",
+          slug: "assignment-1-solution",
+          cells: [37, 38],
+          note: "The elbow run that prints SSE 492.6, 86.3, 41.0 and 27.5, then the k = 2 clusters plotted.",
         },
       ],
     },

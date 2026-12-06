@@ -10,7 +10,9 @@ export const fourStepRecipe: Chapter = {
   moduleId: "m3",
   estimatedMinutes: 20,
   prerequisites: ["what-ml-is"],
-  sourceRefs: ["Module 1 ML Notebook.html § m3-recipe, m3-loss, m3-opt, m3-types"],
+  sourceRefs: [
+    "Module 1 ML Notebook.html § m3-recipe, m3-loss, m3-opt, m3-types",
+  ],
   islpChapters: ["Ch 2"],
   sections: [
     {
@@ -46,7 +48,11 @@ export const fourStepRecipe: Chapter = {
             "Every algorithm in this course is these four steps with different choices plugged in.",
         },
         { type: "widget", lab: "algoatlas" },
-        { type: "heading", level: 3, content: "Classification vs regression, and their losses" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Classification vs regression, and their losses",
+        },
         {
           type: "table",
           headers: ["", "Classification", "Regression"],
@@ -66,7 +72,8 @@ export const fourStepRecipe: Chapter = {
         },
         {
           type: "memoryHook",
-          content: "Categories → Cross-entropy (both C). Measurements → MSE (both M).",
+          content:
+            "Categories → Cross-entropy (both C). Measurements → MSE (both M).",
         },
         {
           type: "prose",
@@ -78,9 +85,13 @@ export const fourStepRecipe: Chapter = {
         },
         {
           type: "genai",
-          html: "An LLM is a classifier over its vocabulary. Training a GPT-style model minimises cross-entropy on \"which token comes next\". Same loss as the digit reader, 100,000 classes instead of 10.",
+          html: 'An LLM is a classifier over its vocabulary. Training a GPT-style model minimises cross-entropy on "which token comes next". Same loss as the digit reader, 100,000 classes instead of 10.',
         },
-        { type: "heading", level: 3, content: "Optimising: closed form versus gradient descent" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Optimising: closed form versus gradient descent",
+        },
         {
           type: "prose",
           html: "For linear regression with MSE there's a closed-form answer: w = (XᵀX)⁻¹Xᵀy, solved in one shot. For almost everything else (logistic regression, neural networks) there isn't, so we use <b>gradient descent</b>: compute the slope of the loss, take a small step downhill, repeat. Full details and a live lab are in Module 4.",
@@ -99,11 +110,15 @@ export const fourStepRecipe: Chapter = {
           type: "table",
           headers: ["Type", "Gets", "Example"],
           rows: [
-            ["Supervised", "Inputs + correct answers", "Diagnosis, price prediction, churn"],
+            [
+              "Supervised",
+              "Inputs + correct answers",
+              "Diagnosis, price prediction, churn",
+            ],
             [
               "Unsupervised",
               "Inputs only, find structure",
-              "<b>Clustering</b>: customer segments. <b>Association</b>: \"bought bread → buys butter\"",
+              '<b>Clustering</b>: customer segments. <b>Association</b>: "bought bread → buys butter"',
             ],
             [
               "Reinforcement",
@@ -130,7 +145,7 @@ export const fourStepRecipe: Chapter = {
             "<b>Wrong loss for the question.</b> Using MSE on a 0/1 label (the lecture's own linear classifier does this deliberately) works but is not calibrated — the output is not a probability, and comparing it to 0.5 is a convention, not a derivation.",
             "<b>Optimising the wrong thing.</b> Your loss is what the model minimises; your metric is what you report. They are usually different, and when they diverge badly — log-loss falling while recall worsens — believe the metric.",
             "<b>Reaching for gradient descent on linear regression.</b> There is a closed form. Use it, unless the data is too big to invert XᵀX.",
-            "<b>Calling an unsupervised result \"accuracy\".</b> There are no labels to be accurate against. K-means is scored by SSE, not accuracy.",
+            '<b>Calling an unsupervised result "accuracy".</b> There are no labels to be accurate against. K-means is scored by SSE, not accuracy.',
           ],
         },
         {

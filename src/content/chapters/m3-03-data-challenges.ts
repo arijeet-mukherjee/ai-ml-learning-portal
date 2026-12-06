@@ -39,7 +39,11 @@ export const dataChallenges: Chapter = {
             "<b>Curse of dimensionality</b>: each extra feature multiplies the space to cover, so you need far more data and a more complex model to fill it.",
           ],
         },
-        { type: "heading", level: 3, content: "Missing: why it was missing matters" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Missing: why it was missing matters",
+        },
         {
           type: "prose",
           html: "The right fix depends on the <i>reason</i> for the gap, not just its size.<br><br>If values are missing at random — a form field people sometimes skip for no systematic reason — imputing the median is honest, and dropping the rows is also honest if there are few of them. If they are missing for a reason connected to the answer — high earners declining to state salary, sick patients missing follow-up appointments — then both imputation and dropping introduce bias, and the fact of being missing is itself a feature worth encoding as a flag.",
@@ -53,7 +57,11 @@ export const dataChallenges: Chapter = {
           type: "prose",
           html: "The distinction has a practical consequence: an error you fix at the source or drop, an artifact you prevent by changing your own pipeline. An image resized with the wrong interpolation has artifacts that no amount of cleaning will remove — you re-run the resize. Confusing the two means debugging the data when the bug is in your code.",
         },
-        { type: "heading", level: 3, content: "Outliers are a decision, not a diagnosis" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Outliers are a decision, not a diagnosis",
+        },
         {
           type: "trap",
           html: "Don't delete outliers on reflex. First ask whether it's an error (fix or drop) or a rare-but-real event (keep, and maybe it's the whole point, as in fraud detection).",
@@ -92,7 +100,7 @@ so "nearest neighbour" stops being meaningful`,
           items: [
             "<b>Imputing before splitting.</b> The median is a statistic learnt from data. Compute it on all rows and test data has influenced how training rows were cleaned. The next chapter makes this a formal rule.",
             "<b>Dropping rows silently.</b> <code>df.dropna()</code> with no arguments can remove most of a wide table. Always print shape before and after.",
-            "<b>Filling categories with the mean.</b> The mean of an encoded category is meaningless. Mode, or an explicit \"unknown\" level.",
+            '<b>Filling categories with the mean.</b> The mean of an encoded category is meaningless. Mode, or an explicit "unknown" level.',
             "<b>Treating the IQR fence as a verdict.</b> It flags candidates. In fraud, churn and fault detection the flagged rows are the product.",
             "<b>Adding features because you have them.</b> Every extra column costs you data density. A feature must earn its dimension.",
           ],

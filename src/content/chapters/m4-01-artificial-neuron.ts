@@ -54,8 +54,14 @@ export const artificialNeuron: Chapter = {
               "1943",
               "McCulloch–Pitts neuron: binary inputs, weights +1 (excitatory) / −1 (inhibitory), fires if sum ≥ threshold",
             ],
-            ['1949', 'Hebb: learning = strengthening connections ("cells that fire together wire together")'],
-            ["1958", "Rosenblatt's Perceptron: first machine that <i>learns</i> its weights. First AI wave."],
+            [
+              "1949",
+              'Hebb: learning = strengthening connections ("cells that fire together wire together")',
+            ],
+            [
+              "1958",
+              "Rosenblatt's Perceptron: first machine that <i>learns</i> its weights. First AI wave.",
+            ],
             [
               "1969",
               "Minsky &amp; Papert show one perceptron can't learn XOR → funding dries up (AI winter). Fixed later by stacking layers.",
@@ -94,7 +100,7 @@ export const artificialNeuron: Chapter = {
         },
         {
           type: "prose",
-          html: "Draw the four points and try. The two zeros sit on one diagonal and the two ones on the other, so any line that separates (0,1) from (0,0) has (1,0) on the wrong side. The failure is not about training harder or longer — it is that the model's hypothesis space does not contain a solution. That distinction, between \"not trained enough\" and \"cannot be expressed\", is one of the most useful diagnostics you can carry.",
+          html: 'Draw the four points and try. The two zeros sit on one diagonal and the two ones on the other, so any line that separates (0,1) from (0,0) has (1,0) on the wrong side. The failure is not about training harder or longer — it is that the model\'s hypothesis space does not contain a solution. That distinction, between "not trained enough" and "cannot be expressed", is one of the most useful diagnostics you can carry.',
         },
         {
           type: "prose",
@@ -115,9 +121,18 @@ export const artificialNeuron: Chapter = {
               "You need coefficients a human can read and defend",
               "The true boundary is clearly curved and you cannot engineer features",
             ],
-            ["The relation is roughly linear, or can be made so", "There are strong interactions you cannot name in advance"],
-            ["You want a fast, honest baseline before anything complex", "Many outliers, with squared error amplifying them"],
-            ["Features are many and rows are few (with regularisation)", "You need the model to discover structure you have not thought of"],
+            [
+              "The relation is roughly linear, or can be made so",
+              "There are strong interactions you cannot name in advance",
+            ],
+            [
+              "You want a fast, honest baseline before anything complex",
+              "Many outliers, with squared error amplifying them",
+            ],
+            [
+              "Features are many and rows are few (with regularisation)",
+              "You need the model to discover structure you have not thought of",
+            ],
           ],
         },
         {

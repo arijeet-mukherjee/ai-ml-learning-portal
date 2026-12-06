@@ -49,10 +49,26 @@ export const whatMlIs: Chapter = {
           headers: ["Data", "Shape", "Example from the lecture"],
           rows: [
             ["Time series", "1D: value over time", "ESG risk forecasting"],
-            ["Grayscale image", "2D: height × width, each pixel 0–255", "Electron-microscope detail enhancement"],
-            ["Colour image", "3D: H × W × 3 (R, G, B)", "Dual-lens camera deblurring"],
-            ["Grayscale video", "3D: H × W × time", "Infrared motion deblurring"],
-            ["Colour video", "4D: H × W × 3 × time", "Pig distress monitoring on farms"],
+            [
+              "Grayscale image",
+              "2D: height × width, each pixel 0–255",
+              "Electron-microscope detail enhancement",
+            ],
+            [
+              "Colour image",
+              "3D: H × W × 3 (R, G, B)",
+              "Dual-lens camera deblurring",
+            ],
+            [
+              "Grayscale video",
+              "3D: H × W × time",
+              "Infrared motion deblurring",
+            ],
+            [
+              "Colour video",
+              "4D: H × W × 3 × time",
+              "Pig distress monitoring on farms",
+            ],
           ],
         },
         {
@@ -71,11 +87,11 @@ export const whatMlIs: Chapter = {
         { type: "heading", level: 3, content: "Case study: reading postcodes" },
         {
           type: "prose",
-          html: "LeCun's digit reader (the MNIST setup): 28×28 grayscale images, 60,000 training and 10,000 test examples, output an integer 0–9. The network has to be invariant to translation, rotation, scale, squeeze, stroke width and noise, because nobody writes a \"2\" the same way twice.",
+          html: 'LeCun\'s digit reader (the MNIST setup): 28×28 grayscale images, 60,000 training and 10,000 test examples, output an integer 0–9. The network has to be invariant to translation, rotation, scale, squeeze, stroke width and noise, because nobody writes a "2" the same way twice.',
         },
         {
           type: "prose",
-          html: "The output is a list of 10 numbers, one per digit. For a \"7\" the ideal output is [0,0,0,0,0,0,0,1,0,0]: a <b>one-hot</b> vector. That representation is worth noticing, because it recurs everywhere — a categorical variable encoded for a model, a class label in a loss function, a token in a language model's vocabulary. One-hot is how you turn \"which one of K\" into numbers a dot product can touch.",
+          html: 'The output is a list of 10 numbers, one per digit. For a "7" the ideal output is [0,0,0,0,0,0,0,1,0,0]: a <b>one-hot</b> vector. That representation is worth noticing, because it recurs everywhere — a categorical variable encoded for a model, a class label in a loss function, a token in a language model\'s vocabulary. One-hot is how you turn "which one of K" into numbers a dot product can touch.',
         },
         {
           type: "world",
@@ -92,8 +108,8 @@ export const whatMlIs: Chapter = {
           type: "list",
           items: [
             "<b>No labels.</b> If nobody has told you the right answer for any example, this is not supervised learning and no amount of model choice will fix it. You are in clustering territory — Module 6's K-means.",
-            "<b>Labels that encode the answer.</b> If a feature is downstream of the label (a \"case closed by\" field when predicting closure), the model will score beautifully and be useless. This is leakage at the problem-definition level, before any code.",
-            "<b>A rule would do.</b> If the relationship is \"flag anything over ₹50,000\", write the <code>if</code> statement. ML earns its complexity when the rule is unknown or has hundreds of exceptions.",
+            '<b>Labels that encode the answer.</b> If a feature is downstream of the label (a "case closed by" field when predicting closure), the model will score beautifully and be useless. This is leakage at the problem-definition level, before any code.',
+            '<b>A rule would do.</b> If the relationship is "flag anything over ₹50,000", write the <code>if</code> statement. ML earns its complexity when the rule is unknown or has hundreds of exceptions.',
             "<b>Too little data for the shape.</b> Thousands of features and a few hundred rows is the setup for memorising noise, which you will watch happen in Module 4 at polynomial degree 3.",
           ],
         },
@@ -174,7 +190,7 @@ pd.get_dummies(df["diagnosis"]).head(3)`,
             "Collect labelled examples, pick a shape, define how wrong, nudge the weights.",
             "Algorithms are the car. Data is the fuel. GPUs are the engine.",
             "Line → sheet → stack of 3 sheets → flip-book. Each data type adds a dimension.",
-            "One-hot is how \"which of K\" becomes numbers.",
+            'One-hot is how "which of K" becomes numbers.',
             "Most real ML is a table, not an image.",
           ],
         },

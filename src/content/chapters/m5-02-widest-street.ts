@@ -43,7 +43,8 @@ export const widestStreet: Chapter = {
         },
         {
           type: "deepDive",
-          summary: "From zero: how far is a point from a line? (the geometry the SVM is built on)",
+          summary:
+            "From zero: how far is a point from a line? (the geometry the SVM is built on)",
           blocks: [
             {
               type: "prose",
@@ -81,16 +82,20 @@ maximise margin ⇔ minimise ½‖W‖²   subject to  yᵢ(W·Xᵢ) ≥ k for e
         },
         {
           type: "prose",
-          html: "The flip from \"maximise\" to \"minimise\" deserves unpacking, because it is where students lose the thread. The margin is 2k/‖W‖. You can fix k = 1 without loss of generality — scaling W and k together does not move the boundary — and then the margin is 2/‖W‖. Making that <i>large</i> means making ‖W‖ <i>small</i>. Minimising ½‖W‖² instead of ‖W‖ changes nothing about where the minimum is and makes the derivative clean. So \"widest street\" and \"smallest weights subject to getting everything right\" are the same request.",
+          html: 'The flip from "maximise" to "minimise" deserves unpacking, because it is where students lose the thread. The margin is 2k/‖W‖. You can fix k = 1 without loss of generality — scaling W and k together does not move the boundary — and then the margin is 2/‖W‖. Making that <i>large</i> means making ‖W‖ <i>small</i>. Minimising ½‖W‖² instead of ‖W‖ changes nothing about where the minimum is and makes the derivative clean. So "widest street" and "smallest weights subject to getting everything right" are the same request.',
         },
         {
           type: "prose",
           html: "Notice what that means: the SVM's objective is a <i>regularised</i> one by construction. ½‖W‖² is the same L2 penalty from Module 4. Maximising the margin and shrinking the weights are the same act.",
         },
-        { type: "heading", level: 3, content: "Soft margin: allowing some mistakes" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Soft margin: allowing some mistakes",
+        },
         {
           type: "prose",
-          html: "Real data overlaps. Give every point a slack δᵢ ≥ 0 (\"grace marks\") and charge for it:",
+          html: 'Real data overlaps. Give every point a slack δᵢ ≥ 0 ("grace marks") and charge for it:',
         },
         {
           type: "formula",
@@ -109,8 +114,16 @@ hinge loss:  max(0, 1 − y·f(x))  is exactly that slack`,
           type: "table",
           headers: ["C", "Behaviour", "Risk"],
           rows: [
-            ["Large (e.g. 1000+)", 'Hates slack → narrow street, near "hard margin"', "Overfits, chases outliers (high variance)"],
-            ["Small (e.g. 0.1–1)", "Tolerates slack → wide street", "Can underfit (higher bias)"],
+            [
+              "Large (e.g. 1000+)",
+              'Hates slack → narrow street, near "hard margin"',
+              "Overfits, chases outliers (high variance)",
+            ],
+            [
+              "Small (e.g. 0.1–1)",
+              "Tolerates slack → wide street",
+              "Can underfit (higher bias)",
+            ],
           ],
         },
         {
@@ -203,8 +216,16 @@ svc1000, m2  = run_linear_svc(X2, y2, C=1000)   # margin 0.243`,
           type: "result",
           headers: ["Setting", "Margin width", "Test accuracy"],
           rows: [
-            ["<code>LinearSVC(C=1, loss='hinge')</code>", "<b>0.639</b>", "1.0"],
-            ["<code>LinearSVC(C=1000, loss='hinge')</code>", "<b>0.243</b>", "1.0"],
+            [
+              "<code>LinearSVC(C=1, loss='hinge')</code>",
+              "<b>0.639</b>",
+              "1.0",
+            ],
+            [
+              "<code>LinearSVC(C=1000, loss='hinge')</code>",
+              "<b>0.243</b>",
+              "1.0",
+            ],
           ],
           caption:
             "Assignment Q14–Q15 on iris, classes 0 and 1, two features, 80/20 split with random_state=42.",
@@ -214,6 +235,18 @@ svc1000, m2  = run_linear_svc(X2, y2, C=1000)   # margin 0.243`,
           html: "Read this result carefully, because it is a good lesson in what an experiment does and does not show. The margin narrowed by a factor of 2.6 when C went up by a factor of 1,000 — exactly as the theory says. But accuracy stayed at 1.0 in both cases, because setosa and versicolor are easy and comfortably separable.<br><br>So this experiment demonstrates the <i>mechanism</i> of C and tells you nothing about which C to choose. On easy data every reasonable setting wins. You find out whether C matters on hard data — which is the churn lab at the end of this module.",
         },
         { type: "datasetPreview", dataset: "churn" },
+        {
+          type: "notebookRef",
+          slug: "linear-logistic-svm",
+          cells: "the LinearSVC cells",
+          note: 'C=1 and C=1000 fitted with loss="hinge", with the boundary and both margins drawn.',
+        },
+        {
+          type: "notebookCells",
+          slug: "assignment-1-solution",
+          cells: [20, 21],
+          note: "run_linear_svc at C=1 and C=1000 — the margin widths 0.639 and 0.243, with both plots.",
+        },
       ],
     },
     {

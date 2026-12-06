@@ -23,11 +23,11 @@ export const distributions: Chapter = {
       blocks: [
         {
           type: "prose",
-          html: "A summary statistic tells you about the data you have. A distribution tells you what to expect from data you have not seen — which is the only thing that matters when you deploy a model.<br><br>Concretely: \"the exam mean is 70\" does not tell you whether a 92 is remarkable. \"Scores are roughly normal with μ = 70 and σ = 10\" tells you 92 is 2.2σ out, which happens about 1.4% of the time. That second statement is actionable; the first is not.",
+          html: 'A summary statistic tells you about the data you have. A distribution tells you what to expect from data you have not seen — which is the only thing that matters when you deploy a model.<br><br>Concretely: "the exam mean is 70" does not tell you whether a 92 is remarkable. "Scores are roughly normal with μ = 70 and σ = 10" tells you 92 is 2.2σ out, which happens about 1.4% of the time. That second statement is actionable; the first is not.',
         },
         {
           type: "world",
-          html: "A call centre where each call converts with p = 0.3: \"how many sales out of the next 10 calls?\" is Binomial(10, 0.3). The most likely answer is 3, but 1 or 5 happen often enough that a manager shouldn't panic about a single shift. Knowing the distribution is the difference between managing and reacting.",
+          html: 'A call centre where each call converts with p = 0.3: "how many sales out of the next 10 calls?" is Binomial(10, 0.3). The most likely answer is 3, but 1 or 5 happen often enough that a manager shouldn\'t panic about a single shift. Knowing the distribution is the difference between managing and reacting.',
         },
       ],
     },
@@ -42,7 +42,8 @@ export const distributions: Chapter = {
         },
         {
           type: "memoryHook",
-          content: "pMf → Marbles you can count. pDf → Density you measure as area.",
+          content:
+            "pMf → Marbles you can count. pDf → Density you measure as area.",
           detail:
             "This is why P(X = 70.000…) is zero for a continuous variable: a single point has no width, so no area. You can only ask for the probability of a range.",
         },
@@ -80,7 +81,7 @@ Binomial(10, 0.3): mean 3, variance 2.1, std ≈ 1.45`,
         },
         {
           type: "prose",
-          html: "<b>scipy.stats</b> answers \"what <i>should</i> this distribution look like?\" (<code>.pdf()</code>, <code>.pmf()</code>, <code>.cdf()</code>). <b>np.random</b> answers \"give me fake data that looks like this\" (<code>np.random.normal(70, 10, 1000)</code>). Theory versus simulation — you will use both, and confusing them is how people end up plotting a histogram where they meant a curve.",
+          html: '<b>scipy.stats</b> answers "what <i>should</i> this distribution look like?" (<code>.pdf()</code>, <code>.pmf()</code>, <code>.cdf()</code>). <b>np.random</b> answers "give me fake data that looks like this" (<code>np.random.normal(70, 10, 1000)</code>). Theory versus simulation — you will use both, and confusing them is how people end up plotting a histogram where they meant a curve.',
         },
         {
           type: "code",
@@ -104,6 +105,12 @@ plt.hist(sample, bins=30); plt.show()`,
             caption:
               "Line 7 is the 68% rule computed rather than recited: the CDF at +1 minus the CDF at −1 is 0.6827.",
           },
+        },
+        {
+          type: "notebookCells",
+          slug: "probability-and-statistics",
+          cells: [8, 10, 11],
+          note: "The normal curve and the 68% area, the Binomial PMF, and sampling fake exam scores.",
         },
       ],
     },
@@ -160,6 +167,12 @@ print("pass rate", round(p, 3), "| Binomial(10, p) mean", round(10 * p, 2))`,
               "The empirical fractions will not land exactly on 68.3 / 95.4 / 99.7 — 300 rows is a small sample, and that gap is itself worth reasoning about.",
           },
         },
+        {
+          type: "notebookRef",
+          slug: "probability-and-statistics",
+          cells: "the distribution cells",
+          note: "Normal PDF and CDF, the 68% check, Bernoulli and Binomial, and sampling with np.random.",
+        },
       ],
     },
     {
@@ -171,7 +184,7 @@ print("pass rate", round(p, 3), "| Binomial(10, p) mean", round(10 * p, 2))`,
           type: "list",
           ordered: true,
           items: [
-            "Plot <code>exam_score</code> and <code>study_hours_per_week</code> and guess each one's distribution shape before computing anything. <b>Success:</b> you can justify \"roughly normal\" or \"not normal\" from the picture.",
+            'Plot <code>exam_score</code> and <code>study_hours_per_week</code> and guess each one\'s distribution shape before computing anything. <b>Success:</b> you can justify "roughly normal" or "not normal" from the picture.',
             "Run the 68-95-99.7 check above. <b>Success:</b> you can say how far the empirical fractions are from theory and whether 300 rows explains the gap.",
             "Draw the Binomial(10, 0.3) PMF as a bar chart and mark its mean. <b>Success:</b> the mean lands at 3 and you can read off P(exactly 5).",
             "Simulate 1,000 exam scores with <code>np.random.normal(70, 10, 1000)</code> and overlay the theoretical PDF on the histogram. <b>Success:</b> both are on the same axes with the histogram density-normalised.",

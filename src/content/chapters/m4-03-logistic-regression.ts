@@ -24,7 +24,7 @@ export const logisticRegression: Chapter = {
       blocks: [
         {
           type: "prose",
-          html: "The Module 3 pipeline classified tumours with plain linear regression on a −1/+1 label, and it worked — 98.2%. So why learn another model?<br><br>Because the output is not a probability. A prediction of 2.4 is not \"140% malignant\". There is no sensible way to say \"flag this one for review if the model is at least 80% sure\", because the model is not expressing certainty at all. And as soon as the cost of a miss differs from the cost of a false alarm — which is always, in medicine — you need that dial.",
+          html: 'The Module 3 pipeline classified tumours with plain linear regression on a −1/+1 label, and it worked — 98.2%. So why learn another model?<br><br>Because the output is not a probability. A prediction of 2.4 is not "140% malignant". There is no sensible way to say "flag this one for review if the model is at least 80% sure", because the model is not expressing certainty at all. And as soon as the cost of a miss differs from the cost of a false alarm — which is always, in medicine — you need that dial.',
         },
         {
           type: "prose",
@@ -51,7 +51,7 @@ P(y = 1 | x) = σ(z) = 1 / (1 + e⁻ᶻ)
         { type: "widget", lab: "sigmoid" },
         {
           type: "prose",
-          html: "<b>Odds</b> = P / (1 − P). A 0.8 chance means odds of 4 to 1. Take the log and something neat appears: <span class=\"mark\">log(odds) = z = w·x + b</span>. Logistic regression is a linear model of the log-odds, which is why it's still called \"regression\".",
+          html: '<b>Odds</b> = P / (1 − P). A 0.8 chance means odds of 4 to 1. Take the log and something neat appears: <span class="mark">log(odds) = z = w·x + b</span>. Logistic regression is a linear model of the log-odds, which is why it\'s still called "regression".',
         },
         {
           type: "formula",
@@ -69,7 +69,11 @@ probability: p                 = 1/(1 + e^−(w·x+b))  ← the S-curve`,
           content:
             "Linear regression draws the line. Logistic regression bends it into an S and reads it as a probability.",
         },
-        { type: "heading", level: 3, content: "The boundary is still straight" },
+        {
+          type: "heading",
+          level: 3,
+          content: "The boundary is still straight",
+        },
         {
           type: "prose",
           html: "<b>Boundary:</b> predict class 1 when σ(z) ≥ 0.5, i.e. when z ≥ 0. Since z is linear, the boundary is a straight line. Want a circle? Make z quadratic: z = w₀ + w₁x₁² + w₂x₂². Feature engineering changes the boundary shape.",
@@ -160,7 +164,11 @@ pd.Series(np.exp(lr.coef_[0]), index=X_train.columns) \\
           type: "result",
           headers: ["Where", "Setting", "Result"],
           rows: [
-            ["Week 1 notebook, breast cancer", "Logistic regression on 25 cleaned, scaled features", "train 97.1%, test <b>98.2%</b>"],
+            [
+              "Week 1 notebook, breast cancer",
+              "Logistic regression on 25 cleaned, scaled features",
+              "train 97.1%, test <b>98.2%</b>",
+            ],
             [
               "Assignment Q10, iris (setosa vs virginica)",
               "Four features, 80/20 split, <code>random_state=42</code>",
@@ -177,6 +185,18 @@ pd.Series(np.exp(lr.coef_[0]), index=X_train.columns) \\
           html: "Assignment-1 Part 2 (Q6–Q10) builds exactly this. The graded details: <code>LabelEncoder</code> maps classes alphabetically (setosa 0, versicolor 1, virginica 2), so you drop versicolor with <code>data[data.Species != 1]</code> and relabel virginica with <code>.replace(2, 1)</code> to get a binary problem with 50 of each class. The split is <code>test_size=0.2, random_state=42</code> → train (80, 4), test (20, 4). Print the weights and the bias, not just the accuracy.",
         },
         { type: "datasetPreview", dataset: "cancer" },
+        {
+          type: "notebookRef",
+          slug: "linear-logistic-svm",
+          cells: "the logistic regression cells",
+          note: "The iris fit that gives coef_ [0.46, -0.31, 1.73, 0.81] and accuracy 1.0.",
+        },
+        {
+          type: "notebookCells",
+          slug: "assignment-1-solution",
+          cells: [12, 13, 14],
+          note: "Label encoding, the 80/20 split, and the fit that prints coef_, intercept_ and accuracy 1.0.",
+        },
       ],
     },
     {
@@ -189,7 +209,7 @@ pd.Series(np.exp(lr.coef_[0]), index=X_train.columns) \\
           ordered: true,
           items: [
             "Reproduce Assignment Q6–Q10 on iris: encode labels, drop versicolor, relabel, split 80/20 with <code>random_state=42</code>, fit, print <code>coef_</code> and <code>intercept_</code> and accuracy. <b>Success:</b> coefficients ≈ [0.46, −0.31, 1.73, 0.81], intercept ≈ −8.35, accuracy 1.0.",
-            "Draw the pairplot with <code>hue=\"Species\"</code> and confirm by eye that petal features separate best. <b>Success:</b> your explanation of the 1.73 weight cites the plot.",
+            'Draw the pairplot with <code>hue="Species"</code> and confirm by eye that petal features separate best. <b>Success:</b> your explanation of the 1.73 weight cites the plot.',
             "Fit logistic regression on the cleaned breast-cancer features and sweep the threshold 0.5 → 0.1. <b>Success:</b> a table of missed tumours against false alarms, and a recommended threshold with a one-sentence justification.",
             "Exponentiate the breast-cancer coefficients and report the top five as odds multipliers. <b>Success:</b> you can phrase one of them as a sentence a doctor would understand.",
           ],

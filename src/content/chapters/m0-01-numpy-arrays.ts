@@ -10,7 +10,10 @@ export const numpyArrays: Chapter = {
   moduleId: "m0",
   estimatedMinutes: 18,
   prerequisites: [],
-  sourceRefs: ["Module 1 ML Notebook.html § m0-numpy", "DAY_1/Python_Tool_Proficiency_Notebook.ipynb"],
+  sourceRefs: [
+    "Module 1 ML Notebook.html § m0-numpy",
+    "DAY_1/Python_Tool_Proficiency_Notebook.ipynb",
+  ],
   islpChapters: ["Ch 2"],
   sections: [
     {
@@ -25,7 +28,7 @@ export const numpyArrays: Chapter = {
         },
         {
           type: "prose",
-          html: "You already know Python lists. So why learn a second container that looks almost identical?<br><br>Because of what happens when the data gets big. In the lecture, doubling two million numbers took <span class=\"mark\">0.42 s with a Python loop and 0.015 s with NumPy</span> — roughly 28 times faster. That gap is not NumPy being clever about arithmetic. It is <i>where the loop runs</i>. A Python <code>for</code> loop steps through boxed objects one at a time in the interpreter; NumPy hands the whole block to compiled C and gets out of the way.",
+          html: 'You already know Python lists. So why learn a second container that looks almost identical?<br><br>Because of what happens when the data gets big. In the lecture, doubling two million numbers took <span class="mark">0.42 s with a Python loop and 0.015 s with NumPy</span> — roughly 28 times faster. That gap is not NumPy being clever about arithmetic. It is <i>where the loop runs</i>. A Python <code>for</code> loop steps through boxed objects one at a time in the interpreter; NumPy hands the whole block to compiled C and gets out of the way.',
         },
         {
           type: "memoryHook",
@@ -102,16 +105,20 @@ safe = arr2d[0:2].copy()   # independent copy, edits won't leak back`,
         },
         {
           type: "prose",
-          html: "Line by line: <code>arr2d[1, 2]</code> is <b>one</b> bracket with a comma inside, not <code>arr2d[1][2]</code>. Both happen to work, but the comma form is the one NumPy is built around and the only one that generalises to slices on both axes. A bare colon means \"everything along this axis\", so <code>arr2d[:, 1]</code> reads as \"every row, column 1\".",
+          html: 'Line by line: <code>arr2d[1, 2]</code> is <b>one</b> bracket with a comma inside, not <code>arr2d[1][2]</code>. Both happen to work, but the comma form is the one NumPy is built around and the only one that generalises to slices on both axes. A bare colon means "everything along this axis", so <code>arr2d[:, 1]</code> reads as "every row, column 1".',
         },
         {
           type: "trap",
-          html: "Slices are <b>views</b>, not copies. <code>b = a[0:2]; b[0] = 99</code> also changes <code>a</code>. When you want an independent piece, write <code>a[0:2].copy()</code>. This is the single most common source of \"my data changed and I don't know why\" in a notebook.",
+          html: 'Slices are <b>views</b>, not copies. <code>b = a[0:2]; b[0] = 99</code> also changes <code>a</code>. When you want an independent piece, write <code>a[0:2].copy()</code>. This is the single most common source of "my data changed and I don\'t know why" in a notebook.',
         },
-        { type: "heading", level: 3, content: "Element-wise maths and broadcasting" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Element-wise maths and broadcasting",
+        },
         {
           type: "prose",
-          html: "<code>+ - * / **</code> work slot by slot. A single number \"broadcasts\" across every slot, so <code>x + 100</code> adds 100 everywhere. Two arrays must either have the same shape, or shapes NumPy can stretch to match — a <code>(3, 4)</code> array and a <code>(4,)</code> array combine fine, because the <code>(4,)</code> is reused for each of the three rows.",
+          html: '<code>+ - * / **</code> work slot by slot. A single number "broadcasts" across every slot, so <code>x + 100</code> adds 100 everywhere. Two arrays must either have the same shape, or shapes NumPy can stretch to match — a <code>(3, 4)</code> array and a <code>(4,)</code> array combine fine, because the <code>(4,)</code> is reused for each of the three rows.',
         },
         {
           type: "trap",
@@ -133,6 +140,12 @@ safe = arr2d[0:2].copy()   # independent copy, edits won't leak back`,
           lab: "axis",
           caption:
             "Pick an operation and an axis, then hover an answer to see exactly which cells were squashed into it.",
+        },
+        {
+          type: "notebookCells",
+          slug: "python-toolkit",
+          cells: [2, 4, 7],
+          note: "Array creation, indexing and axis aggregation, exactly as the Week 0 lab runs them.",
         },
       ],
     },
@@ -214,6 +227,18 @@ np.nansum(raise_pct).round(2)           # total cost of the rise`,
             caption:
               "Run this and `salary.mean()` prints `nan`. That is NumPy being honest: it will not invent a number for a gap. Handling the gap is a decision you make, in the next chapter.",
           },
+        },
+        {
+          type: "notebookRef",
+          slug: "python-toolkit",
+          cells: "the NumPy cells",
+          note: "Array creation, indexing, broadcasting and axis aggregation, run in the Week 0 lab.",
+        },
+        {
+          type: "notebookCells",
+          slug: "python-toolkit",
+          cells: [8],
+          note: "The two-million-element timing the 28x figure comes from — run it and read the two numbers.",
         },
       ],
     },

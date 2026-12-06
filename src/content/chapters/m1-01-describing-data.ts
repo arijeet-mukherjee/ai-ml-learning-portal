@@ -33,7 +33,7 @@ export const describingData: Chapter = {
         },
         {
           type: "prose",
-          html: "This is not a trick question about tea stalls. It is the reason you will be asked, in Module 3, to fill a missing salary with a median rather than a mean, and the reason a single mislabelled sensor reading can wreck a model trained on squared error.<br><br>\"Where is the middle\" and \"how spread out\" are the two questions you answer about every column before you do anything else. Get them wrong and every later decision inherits the error.",
+          html: 'This is not a trick question about tea stalls. It is the reason you will be asked, in Module 3, to fill a missing salary with a median rather than a mean, and the reason a single mislabelled sensor reading can wreck a model trained on squared error.<br><br>"Where is the middle" and "how spread out" are the two questions you answer about every column before you do anything else. Get them wrong and every later decision inherits the error.',
         },
       ],
     },
@@ -47,14 +47,24 @@ export const describingData: Chapter = {
           type: "table",
           headers: ["Measure", "What it is", "Outliers?", "Use when"],
           rows: [
-            ["Mean", "Sum ÷ count", "Very sensitive", "Symmetric data (heights, exam scores)"],
+            [
+              "Mean",
+              "Sum ÷ count",
+              "Very sensitive",
+              "Symmetric data (heights, exam scores)",
+            ],
             [
               "Median",
               "Middle value after sorting",
               "Robust",
               "Skewed data (income, house prices, wait times)",
             ],
-            ["Mode", "Most frequent value", "Robust", "Categories (most common department)"],
+            [
+              "Mode",
+              "Most frequent value",
+              "Robust",
+              "Categories (most common department)",
+            ],
           ],
         },
         {
@@ -75,16 +85,20 @@ std σ = √variance   ← same units as the data`,
         },
         {
           type: "prose",
-          html: "Variance squares distances so negatives don't cancel positives. Standard deviation undoes the square so you can say \"salaries vary by about ₹12k\" instead of \"₹144M²\".<br><br>It is worth being precise about why we square rather than taking absolute values. Squaring is differentiable everywhere, which matters enormously from Module 4 onward: mean squared error has a clean gradient, and that gradient is what gradient descent follows. Absolute error does not, at zero. The choice of square is partly about outliers and largely about calculus.",
+          html: 'Variance squares distances so negatives don\'t cancel positives. Standard deviation undoes the square so you can say "salaries vary by about ₹12k" instead of "₹144M²".<br><br>It is worth being precise about why we square rather than taking absolute values. Squaring is differentiable everywhere, which matters enormously from Module 4 onward: mean squared error has a clean gradient, and that gradient is what gradient descent follows. Absolute error does not, at zero. The choice of square is partly about outliers and largely about calculus.',
         },
         {
           type: "trap",
-          html: "<code>np.std(x)</code> divides by n (population). <code>df[\"col\"].std()</code> divides by n − 1 (sample). On small data they differ noticeably. Use <code>np.std(x, ddof=1)</code> to match Pandas. If your NumPy and Pandas standard deviations disagree, this is always why.",
+          html: '<code>np.std(x)</code> divides by n (population). <code>df["col"].std()</code> divides by n − 1 (sample). On small data they differ noticeably. Use <code>np.std(x, ddof=1)</code> to match Pandas. If your NumPy and Pandas standard deviations disagree, this is always why.',
         },
-        { type: "heading", level: 3, content: "Percentiles, IQR and the outlier fence" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Percentiles, IQR and the outlier fence",
+        },
         {
           type: "prose",
-          html: "The p-th percentile has p% of values below it. Q1 = 25th, Q3 = 75th. <span class=\"mark\">IQR = Q3 − Q1</span> is the spread of the middle half, and unlike the range it ignores extreme values entirely — which is exactly what you want when the extremes are what you are trying to find.",
+          html: 'The p-th percentile has p% of values below it. Q1 = 25th, Q3 = 75th. <span class="mark">IQR = Q3 − Q1</span> is the spread of the middle half, and unlike the range it ignores extreme values entirely — which is exactly what you want when the extremes are what you are trying to find.',
         },
         {
           type: "formula",
@@ -101,9 +115,15 @@ anything outside a fence → flag as an outlier`,
         },
         {
           type: "prose",
-          html: "Where does 1.5 come from? It is a convention, not a theorem. For normally distributed data the fences sit at roughly ±2.7σ, so about 0.7% of genuine values fall outside them. Tukey picked it because it flags few enough points to be worth looking at and enough to be useful. Knowing it is a convention is the point: it means the number of \"outliers\" in your data is partly a choice you made.",
+          html: 'Where does 1.5 come from? It is a convention, not a theorem. For normally distributed data the fences sit at roughly ±2.7σ, so about 0.7% of genuine values fall outside them. Tukey picked it because it flags few enough points to be worth looking at and enough to be useful. Knowing it is a convention is the point: it means the number of "outliers" in your data is partly a choice you made.',
         },
         { type: "widget", lab: "iqr" },
+        {
+          type: "notebookCells",
+          slug: "probability-and-statistics",
+          cells: [2, 3, 4],
+          note: "The lecture array, variance both ways, and the percentiles that build the IQR fence.",
+        },
       ],
     },
     {
@@ -165,6 +185,12 @@ df[["study_hours_per_week", "exam_score"]].describe()`,
           type: "prose",
           html: "Run <code>.describe()</code> on the survey and read the gap between <code>mean</code> and <code>50%</code> for each column. Where they are close, the column is roughly symmetric and a mean is honest. Where they diverge, you have found skew without drawing anything.",
         },
+        {
+          type: "notebookRef",
+          slug: "probability-and-statistics",
+          cells: "the central tendency and spread cells",
+          note: "Mean, median, mode, variance, percentiles and the IQR fence on the lecture array and the survey.",
+        },
       ],
     },
     {
@@ -186,7 +212,7 @@ df[["study_hours_per_week", "exam_score"]].describe()`,
         {
           type: "list",
           items: [
-            "Add one extreme value to <code>exam_score</code> and watch what happens to mean, median, std and IQR. Rank the four by how much they moved — that ranking is what \"robust\" means.",
+            'Add one extreme value to <code>exam_score</code> and watch what happens to mean, median, std and IQR. Rank the four by how much they moved — that ranking is what "robust" means.',
             "Write your own <code>quantile(sorted, q)</code> with linear interpolation and check it against <code>np.percentile</code> on several columns.",
           ],
         },

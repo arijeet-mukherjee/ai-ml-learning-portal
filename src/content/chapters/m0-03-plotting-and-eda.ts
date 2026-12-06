@@ -27,7 +27,7 @@ export const plottingAndEda: Chapter = {
         },
         {
           type: "world",
-          html: "The practical version of this: you will be asked \"why did the model do badly?\" far more often than \"how does the algorithm work?\". Nine times out of ten the answer is visible in a histogram or a scatter plot you could have drawn in the first ten minutes.",
+          html: 'The practical version of this: you will be asked "why did the model do badly?" far more often than "how does the algorithm work?". Nine times out of ten the answer is visible in a histogram or a scatter plot you could have drawn in the first ten minutes.',
         },
       ],
     },
@@ -47,7 +47,7 @@ export const plottingAndEda: Chapter = {
             [
               "What does one column look like?",
               "Histogram",
-              '<code>plt.hist(df.salary.dropna(), bins=20)</code>',
+              "<code>plt.hist(df.salary.dropna(), bins=20)</code>",
             ],
             [
               "How do two columns move together?",
@@ -64,19 +64,24 @@ export const plottingAndEda: Chapter = {
               "Heatmap",
               '<code>sns.heatmap(df[num].corr(), annot=True, cmap="coolwarm")</code>',
             ],
-            ["Several views side by side?", "Subplots", "<code>fig, axes = plt.subplots(1, 2)</code>"],
+            [
+              "Several views side by side?",
+              "Subplots",
+              "<code>fig, axes = plt.subplots(1, 2)</code>",
+            ],
           ],
         },
         {
           type: "memoryHook",
-          content: "1 column → hist. 2 columns → scatter. Groups → box. Grid of everything → heatmap.",
+          content:
+            "1 column → hist. 2 columns → scatter. Groups → box. Grid of everything → heatmap.",
           detail:
             "Count the columns in your question first. That alone narrows it to one or two options every time.",
         },
         { type: "heading", level: 3, content: "matplotlib or seaborn?" },
         {
           type: "prose",
-          html: "They are not competitors. <b>Seaborn is built on matplotlib</b> and knows about DataFrames: you pass <code>data=df, x=\"department\", y=\"salary\"</code> and it handles the grouping, the colours and the legend. Matplotlib is the layer underneath, where you control every element by hand.<br><br>Practical rule: reach for seaborn when the chart involves a <i>category</i> (box plots, bar plots by group, pair plots, heatmaps) and matplotlib when you are drawing raw numbers (histograms, scatters, lines, anything you are building up piece by piece). Then use matplotlib to adjust whatever seaborn produced, because the result is a matplotlib axes either way.",
+          html: 'They are not competitors. <b>Seaborn is built on matplotlib</b> and knows about DataFrames: you pass <code>data=df, x="department", y="salary"</code> and it handles the grouping, the colours and the legend. Matplotlib is the layer underneath, where you control every element by hand.<br><br>Practical rule: reach for seaborn when the chart involves a <i>category</i> (box plots, bar plots by group, pair plots, heatmaps) and matplotlib when you are drawing raw numbers (histograms, scatters, lines, anything you are building up piece by piece). Then use matplotlib to adjust whatever seaborn produced, because the result is a matplotlib axes either way.',
         },
         {
           type: "code",
@@ -108,12 +113,18 @@ plt.title("Correlation heatmap"); plt.show()`,
         },
         {
           type: "prose",
-          html: "Why the two interfaces exist at all: <code>plt.hist(...)</code> draws on whichever axes is \"current\", which is fine for one chart and unmanageable for six. <code>fig, axes = plt.subplots(...)</code> hands you the objects explicitly, so there is never any doubt about which panel you are drawing on. Use the explicit form as soon as you have more than one panel.",
+          html: 'Why the two interfaces exist at all: <code>plt.hist(...)</code> draws on whichever axes is "current", which is fine for one chart and unmanageable for six. <code>fig, axes = plt.subplots(...)</code> hands you the objects explicitly, so there is never any doubt about which panel you are drawing on. Use the explicit form as soon as you have more than one panel.',
         },
         { type: "heading", level: 3, content: "Reading a box plot" },
         {
           type: "prose",
-          html: "The box plot is the densest of the five and the one most often misread. The box is Q1 to Q3 — the middle half of the data. The line inside it is the <b>median</b>, not the mean. The whiskers reach to the furthest point still inside the 1.5 × IQR fence, and anything beyond is drawn as an individual dot. So a box plot is really a five-number summary plus a flag for outliers, which is why it answers \"how does this differ across groups\" so well: you get centre, spread and tails for every group at once.",
+          html: 'The box plot is the densest of the five and the one most often misread. The box is Q1 to Q3 — the middle half of the data. The line inside it is the <b>median</b>, not the mean. The whiskers reach to the furthest point still inside the 1.5 × IQR fence, and anything beyond is drawn as an individual dot. So a box plot is really a five-number summary plus a flag for outliers, which is why it answers "how does this differ across groups" so well: you get centre, spread and tails for every group at once.',
+        },
+        {
+          type: "notebookCells",
+          slug: "python-toolkit",
+          cells: [29, 33],
+          note: "A histogram and the correlation heatmap, drawn on the employee table.",
         },
       ],
     },
@@ -124,7 +135,7 @@ plt.title("Correlation heatmap"); plt.show()`,
       blocks: [
         {
           type: "prose",
-          html: "Those dots past the whiskers are not a judgement, they are an arithmetic rule with a multiplier in it. Drag the multiplier and watch the same column gain and lose \"outliers\" without a single value changing.",
+          html: 'Those dots past the whiskers are not a judgement, they are an arithmetic rule with a multiplier in it. Drag the multiplier and watch the same column gain and lose "outliers" without a single value changing.',
         },
         { type: "widget", lab: "iqr" },
       ],
@@ -233,6 +244,12 @@ plt.title("Correlation heatmap"); plt.show()`,
             },
           ],
         },
+        {
+          type: "notebookRef",
+          slug: "python-toolkit",
+          cells: "the plotting cells and the practice solution",
+          note: "The histogram, scatter, box plot and correlation heatmap, with the six practice steps worked.",
+        },
       ],
     },
     {
@@ -255,7 +272,7 @@ plt.title("Correlation heatmap"); plt.show()`,
           type: "list",
           items: [
             "Build the same three-panel figure for <code>students_survey.csv</code>, which you will meet properly in Module 1. The code should barely change — that is the point of the lookup table.",
-            "Recreate Anscombe's quartet with <code>sns.load_dataset(\"anscombe\")</code> and confirm for yourself that four identical summaries can describe four different pictures.",
+            'Recreate Anscombe\'s quartet with <code>sns.load_dataset("anscombe")</code> and confirm for yourself that four identical summaries can describe four different pictures.',
           ],
         },
       ],
@@ -279,11 +296,11 @@ plt.title("Correlation heatmap"); plt.show()`,
           type: "vivaQuestions",
           items: [
             {
-              q: "Which chart answers \"how does salary differ across departments\"?",
+              q: 'Which chart answers "how does salary differ across departments"?',
               a: "A box plot — one box per department gives centre, spread and outliers for every group in a single figure.",
             },
             {
-              q: "With subplots, why does <code>axes[0].title(\"x\")</code> fail?",
+              q: 'With subplots, why does <code>axes[0].title("x")</code> fail?',
               a: "Axes objects use <code>set_</code> methods: <code>set_title</code>, <code>set_xlabel</code>, <code>set_ylabel</code>. The bare verbs belong to the pyplot interface.",
             },
             {

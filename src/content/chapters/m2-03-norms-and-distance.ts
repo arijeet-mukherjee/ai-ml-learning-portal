@@ -20,11 +20,11 @@ export const normsAndDistance: Chapter = {
       blocks: [
         {
           type: "prose",
-          html: "\"How far apart are these two things\" has more than one correct answer, and the choice is not arbitrary — it changes what your model does.<br><br>This chapter looks like a detour into geometry. It is actually the setup for one of the most practically useful facts in Module 4: Ridge shrinks every weight a little, Lasso sets most of them to exactly zero, and the <i>reason</i> is the shape of these two distances.",
+          html: '"How far apart are these two things" has more than one correct answer, and the choice is not arbitrary — it changes what your model does.<br><br>This chapter looks like a detour into geometry. It is actually the setup for one of the most practically useful facts in Module 4: Ridge shrinks every weight a little, Lasso sets most of them to exactly zero, and the <i>reason</i> is the shape of these two distances.',
         },
         {
           type: "world",
-          html: "Genetic research: tens of thousands of gene expression levels, a few hundred patients. You need a model that says \"these eleven genes matter and the rest do not\". Only one of these two penalties can produce that answer, and which one is decided by the shape below.",
+          html: 'Genetic research: tens of thousands of gene expression levels, a few hundred patients. You need a model that says "these eleven genes matter and the rest do not". Only one of these two penalties can produce that answer, and which one is decided by the shape below.',
         },
       ],
     },
@@ -35,12 +35,20 @@ export const normsAndDistance: Chapter = {
       blocks: [
         {
           type: "table",
-          headers: ["", "L1 (Manhattan / taxicab)", "L2 (Euclidean / crow flies)"],
+          headers: [
+            "",
+            "L1 (Manhattan / taxicab)",
+            "L2 (Euclidean / crow flies)",
+          ],
           rows: [
             ["Formula", "|x₁| + |x₂| + …", "√(x₁² + x₂² + …)"],
             ["[4, 3]", "7 (blocks by road)", "5 (straight through the air)"],
             ['Shape of "all points at distance 3"', "Diamond", "Circle"],
-            ["Outliers", "More tolerant", "Squares them, so one big error dominates"],
+            [
+              "Outliers",
+              "More tolerant",
+              "Squares them, so one big error dominates",
+            ],
             [
               "As a training penalty",
               "Pushes weights exactly to 0 → Lasso",
@@ -108,8 +116,8 @@ diamond = np.array([[3, 0], [0, 3], [-3, 0], [0, -3], [3, 0]])  # L1 ball`,
           items: [
             "<b>Unscaled features.</b> Any distance on [salary, years of service] is a measure of salary. Standardise before computing distance, k-NN, SVM, PCA or a clustering assignment — all of them are distance underneath.",
             "<b>L2 with outliers.</b> Squaring means one bad point can dominate the total. If outliers are errors you cannot remove, L1 is more forgiving.",
-            "<b>Expecting Lasso to pick the \"right\" feature from a correlated pair.</b> Given two near-identical columns it keeps one, more or less arbitrarily, and zeroes the other. The choice is not evidence about which matters.",
-            "<b>High dimensions.</b> As dimension grows, all pairwise L2 distances converge towards each other and \"nearest\" stops meaning much. This is one face of the curse of dimensionality in Module 3.",
+            '<b>Expecting Lasso to pick the "right" feature from a correlated pair.</b> Given two near-identical columns it keeps one, more or less arbitrarily, and zeroes the other. The choice is not evidence about which matters.',
+            '<b>High dimensions.</b> As dimension grows, all pairwise L2 distances converge towards each other and "nearest" stops meaning much. This is one face of the curse of dimensionality in Module 3.',
           ],
         },
         {
@@ -165,7 +173,7 @@ print("L2 raw:", np.linalg.norm(Xr[0] - Xr[1]).round(1),
           items: [
             "Compute L1 and L2 for [4, −3] by hand and with NumPy. <b>Success:</b> 7 and 5, and you can say which is which without checking.",
             "Plot the L1 diamond and the L2 circle of radius 3 on the same axes. <b>Success:</b> you can point at the four places the diamond touches an axis and say what each means for a weight.",
-            "Run the scaling comparison above on the breast-cancer data. <b>Success:</b> you can name both \"most different\" features and explain why they disagree.",
+            'Run the scaling comparison above on the breast-cancer data. <b>Success:</b> you can name both "most different" features and explain why they disagree.',
             "Find the pair of tumours with the largest scaled L2 distance, then check whether they have different diagnoses. <b>Success:</b> you have an opinion on whether that is reassuring.",
           ],
         },

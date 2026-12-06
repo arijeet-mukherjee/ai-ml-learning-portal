@@ -33,7 +33,12 @@ export const modelSelection: Chapter = {
       blocks: [
         {
           type: "table",
-          headers: ["Model", "Reach for it when", "Avoid when", "Needs scaling?"],
+          headers: [
+            "Model",
+            "Reach for it when",
+            "Avoid when",
+            "Needs scaling?",
+          ],
           rows: [
             [
               "Linear regression",
@@ -53,8 +58,18 @@ export const modelSelection: Chapter = {
               "Complex non-linear boundaries (without feature engineering)",
               "Yes",
             ],
-            ["Linear SVM", "High-dimensional data (text), clear margin", "Need calibrated probabilities", "Yes"],
-            ["RBF SVM", "Medium-sized data with curved boundaries", "Hundreds of thousands of rows (slow)", "Yes, essential"],
+            [
+              "Linear SVM",
+              "High-dimensional data (text), clear margin",
+              "Need calibrated probabilities",
+              "Yes",
+            ],
+            [
+              "RBF SVM",
+              "Medium-sized data with curved boundaries",
+              "Hundreds of thousands of rows (slow)",
+              "Yes, essential",
+            ],
             [
               "Decision tree",
               "Need rules a manager can read; mixed feature types",
@@ -97,14 +112,24 @@ export const modelSelection: Chapter = {
           headers: ["Situation", "Metric"],
           rows: [
             ["Balanced classes, mistakes cost the same", "Accuracy"],
-            ["Missing a positive is costly (disease, fraud, churn, missile)", "Recall"],
-            ["False alarms are costly (spam, unnecessary surgery, legal flags)", "Precision"],
+            [
+              "Missing a positive is costly (disease, fraud, churn, missile)",
+              "Recall",
+            ],
+            [
+              "False alarms are costly (spam, unnecessary surgery, legal flags)",
+              "Precision",
+            ],
             ["Imbalanced, both matter", "F1 (or PR-AUC)"],
             ["Regression, big errors very bad", "MSE / RMSE"],
             ["Regression, robust to outliers", "MAE"],
           ],
         },
-        { type: "heading", level: 3, content: "Which way does each knob turn complexity?" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Which way does each knob turn complexity?",
+        },
         {
           type: "table",
           headers: ["Knob", "More complex (risk overfit) when…"],
@@ -116,24 +141,40 @@ export const modelSelection: Chapter = {
             ["Tree max_depth", "higher"],
             ["min_samples_split / min_samples_leaf", "lower"],
             ["Number of PCA components", "higher"],
-            ["Random forest n_estimators", "(more trees doesn't overfit; it just costs time)"],
-            ["Learning rate (GD, boosting)", "(too high diverges; too low is slow)"],
+            [
+              "Random forest n_estimators",
+              "(more trees doesn't overfit; it just costs time)",
+            ],
+            [
+              "Learning rate (GD, boosting)",
+              "(too high diverges; too low is slow)",
+            ],
           ],
         },
         {
           type: "memoryHook",
-          content: "α and C point opposite ways. α is the penalty; C is the patience for data.",
+          content:
+            "α and C point opposite ways. α is the penalty; C is the patience for data.",
         },
         {
           type: "prose",
           html: "The two parenthesised rows are the exceptions worth knowing, because they are the ones people get wrong in interviews. <code>n_estimators</code> in a <i>bagging</i> ensemble is free — more trees never overfits, it only costs time. In a <i>boosting</i> ensemble it is not free, because each tree fits the previous ensemble's errors. And the learning rate does not trade complexity at all: it trades convergence against stability.",
         },
-        { type: "heading", level: 3, content: "Diagnose from the train / test gap" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Diagnose from the train / test gap",
+        },
         {
           type: "table",
           headers: ["Train score", "Test score", "Diagnosis", "Do"],
           rows: [
-            ["Low", "Low", "Underfitting (high bias)", "More features, more complex model, less regularisation"],
+            [
+              "Low",
+              "Low",
+              "Underfitting (high bias)",
+              "More features, more complex model, less regularisation",
+            ],
             [
               "High",
               "Much lower",
@@ -162,18 +203,90 @@ export const modelSelection: Chapter = {
           type: "result",
           headers: ["Dataset", "Model", "Train", "Test", "Reading"],
           rows: [
-            ["Breast cancer", "Linear, degree 1", "95.8%", "<b>98.2%</b>", "Good fit"],
-            ["Breast cancer", "Linear, degree 3", "100.0%", "75.4%", "High variance"],
-            ["Breast cancer", "Ridge α=10⁴, degree 3", "90.5%", "90.4%", "High bias"],
-            ["Breast cancer", "Lasso, 40 active weights", "96.9%", "96.5%", "Good fit, fewer features"],
-            ["Breast cancer", "Logistic regression", "97.1%", "<b>98.2%</b>", "Good fit"],
-            ["Iris 0 vs 1", "LinearSVC C=1 (margin 0.639)", "—", "100%", "Easy data"],
-            ["Iris 0 vs 1", "LinearSVC C=1000 (margin 0.243)", "—", "100%", "C narrowed the street, nothing else"],
-            ["Iris 0 vs 2", "Logistic regression", "—", "100%", "Linearly separable"],
-            ["California housing", "Bagged linear regression, n=1→30", "—", "MSE 0.553–0.558", "Flat: no variance to reduce"],
-            ["Churn", "Hard-margin RBF SVM", "F1 0.90", "F1 0.50", "High variance"],
-            ["Churn", "Soft-margin RBF SVM (C=1)", "F1 0.65", "F1 <b>0.60</b>", "Best honest result"],
-            ["Housing (Q27 data)", "K-means, k=1…4", "—", "SSE 492.6 → 86.3 → 41.0 → 27.5", "Elbow at k=2"],
+            [
+              "Breast cancer",
+              "Linear, degree 1",
+              "95.8%",
+              "<b>98.2%</b>",
+              "Good fit",
+            ],
+            [
+              "Breast cancer",
+              "Linear, degree 3",
+              "100.0%",
+              "75.4%",
+              "High variance",
+            ],
+            [
+              "Breast cancer",
+              "Ridge α=10⁴, degree 3",
+              "90.5%",
+              "90.4%",
+              "High bias",
+            ],
+            [
+              "Breast cancer",
+              "Lasso, 40 active weights",
+              "96.9%",
+              "96.5%",
+              "Good fit, fewer features",
+            ],
+            [
+              "Breast cancer",
+              "Logistic regression",
+              "97.1%",
+              "<b>98.2%</b>",
+              "Good fit",
+            ],
+            [
+              "Iris 0 vs 1",
+              "LinearSVC C=1 (margin 0.639)",
+              "—",
+              "100%",
+              "Easy data",
+            ],
+            [
+              "Iris 0 vs 1",
+              "LinearSVC C=1000 (margin 0.243)",
+              "—",
+              "100%",
+              "C narrowed the street, nothing else",
+            ],
+            [
+              "Iris 0 vs 2",
+              "Logistic regression",
+              "—",
+              "100%",
+              "Linearly separable",
+            ],
+            [
+              "California housing",
+              "Bagged linear regression, n=1→30",
+              "—",
+              "MSE 0.553–0.558",
+              "Flat: no variance to reduce",
+            ],
+            [
+              "Churn",
+              "Hard-margin RBF SVM",
+              "F1 0.90",
+              "F1 0.50",
+              "High variance",
+            ],
+            [
+              "Churn",
+              "Soft-margin RBF SVM (C=1)",
+              "F1 0.65",
+              "F1 <b>0.60</b>",
+              "Best honest result",
+            ],
+            [
+              "Housing (Q27 data)",
+              "K-means, k=1…4",
+              "—",
+              "SSE 492.6 → 86.3 → 41.0 → 27.5",
+              "Elbow at k=2",
+            ],
           ],
           caption:
             "Every figure here is traceable to the course notebooks or the study guide — see SOURCE_NOTES.md.",

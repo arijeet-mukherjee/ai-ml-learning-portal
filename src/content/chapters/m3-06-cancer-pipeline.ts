@@ -56,14 +56,18 @@ export const cancerPipeline: Chapter = {
           type: "prose",
           html: "Step 2 being second is the entire discipline. Notice what it forces: the IQR fences in step 3, the mean and standard deviation in step 4, and the correlation matrix in step 5 are <i>all</i> statistics, and all three are learnt from the training half and then applied unchanged to test. If you reorder step 2 to the end, every one of those three is contaminated.",
         },
-        { type: "heading", level: 3, content: "Why −1/+1 and a threshold of zero" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Why −1/+1 and a threshold of zero",
+        },
         {
           type: "prose",
           html: "Linear regression predicts a number, not a class. Encoding the label as −1 and +1 rather than 0 and 1 means the <i>sign</i> of the prediction is the class: anything above zero leans malignant, anything below leans benign. The decision boundary is <code>w·x + b = 0</code>, which is also exactly the boundary a linear classifier and an SVM will use in Module 5. Using 0/1 would put the boundary at 0.5 and change nothing of substance — but the sign convention makes the geometry visible.",
         },
         {
           type: "trap",
-          html: "This is a <i>regression</i> model doing <i>classification</i>, and the output is not a probability. A prediction of 2.4 does not mean \"more malignant than\" a prediction of 1.1 in any calibrated sense. Logistic regression, in Module 4, fixes exactly this.",
+          html: 'This is a <i>regression</i> model doing <i>classification</i>, and the output is not a probability. A prediction of 2.4 does not mean "more malignant than" a prediction of 1.1 in any calibrated sense. Logistic regression, in Module 4, fixes exactly this.',
         },
         {
           type: "code",
@@ -155,7 +159,14 @@ print(confusion_matrix(y_test, y_pred, labels=[1, -1]))`,
         { type: "datasetPreview", dataset: "cancer" },
         {
           type: "result",
-          headers: ["Impute outliers", "Features kept", "Accuracy", "Precision", "Recall", "F1"],
+          headers: [
+            "Impute outliers",
+            "Features kept",
+            "Accuracy",
+            "Precision",
+            "Recall",
+            "F1",
+          ],
           rows: [
             ["No", "20", "95.6%", "1.00", "0.88", "0.94"],
             ["Yes", "25", "<b>98.2%</b>", "1.00", "<b>0.95</b>", "0.98"],

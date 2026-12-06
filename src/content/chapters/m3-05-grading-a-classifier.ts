@@ -20,11 +20,11 @@ export const gradingAClassifier: Chapter = {
       blocks: [
         {
           type: "trap",
-          html: "With imbalance, accuracy lies. If 95% of transactions are honest, a model that always says \"honest\" scores 95% and catches zero fraud.",
+          html: 'With imbalance, accuracy lies. If 95% of transactions are honest, a model that always says "honest" scores 95% and catches zero fraud.',
         },
         {
           type: "prose",
-          html: "That model has no weights, no features and no intelligence, and it beats most first attempts on the only number people instinctively quote. Which tells you the number is wrong, not that the model is good.<br><br>The deeper point: there is no metric that is correct in general. The right metric comes from the <i>cost of the mistake</i>, which is a fact about your problem and not about your data. Decide it before you train anything, because it determines what \"better\" means.",
+          html: 'That model has no weights, no features and no intelligence, and it beats most first attempts on the only number people instinctively quote. Which tells you the number is wrong, not that the model is good.<br><br>The deeper point: there is no metric that is correct in general. The right metric comes from the <i>cost of the mistake</i>, which is a fact about your problem and not about your data. Decide it before you train anything, because it determines what "better" means.',
         },
       ],
     },
@@ -53,8 +53,16 @@ export const gradingAClassifier: Chapter = {
           type: "table",
           headers: ["", "Model says positive", "Model says negative"],
           rows: [
-            ["<b>Actually positive</b>", "True positive (TP)", "False negative (FN) — a miss"],
-            ["<b>Actually negative</b>", "False positive (FP) — a false alarm", "True negative (TN)"],
+            [
+              "<b>Actually positive</b>",
+              "True positive (TP)",
+              "False negative (FN) — a miss",
+            ],
+            [
+              "<b>Actually negative</b>",
+              "False positive (FP) — a false alarm",
+              "True negative (TN)",
+            ],
           ],
         },
         {
@@ -73,7 +81,7 @@ F1        = 2 · P · R / (P + R) (harmonic mean: low if either is low)`,
         },
         {
           type: "prose",
-          html: "Read the denominators and you never confuse them again. Precision divides by <i>everything the model flagged</i> — it is a statement about the model's output. Recall divides by <i>everything that was actually positive</i> — it is a statement about the world. One asks \"can I trust an alarm\", the other asks \"how much did I miss\".",
+          html: 'Read the denominators and you never confuse them again. Precision divides by <i>everything the model flagged</i> — it is a statement about the model\'s output. Recall divides by <i>everything that was actually positive</i> — it is a statement about the world. One asks "can I trust an alarm", the other asks "how much did I miss".',
         },
         {
           type: "prose",
@@ -86,12 +94,16 @@ F1        = 2 · P · R / (P + R) (harmonic mean: low if either is low)`,
             ["Cancer diagnosis", "FN: a missed tumour", "Recall"],
             ["Anti-missile system", "FN: a missed missile", "Recall"],
             ["Spam filter", "FP: an important mail in spam", "Precision"],
-            ["Weather \"rain tomorrow\"", "Depends who's asking (a farmer vs a picnic)", "Pick per use"],
+            [
+              'Weather "rain tomorrow"',
+              "Depends who's asking (a farmer vs a picnic)",
+              "Pick per use",
+            ],
           ],
         },
         {
           type: "prose",
-          html: "That last row is the honest one. There is no metric for \"rain tomorrow\" in the abstract — only a metric for a farmer deciding whether to harvest and a different one for a family deciding whether to pack sandwiches. When somebody asks which metric to use and refuses to say what the decision is, the question has no answer.",
+          html: 'That last row is the honest one. There is no metric for "rain tomorrow" in the abstract — only a metric for a farmer deciding whether to harvest and a different one for a family deciding whether to pack sandwiches. When somebody asks which metric to use and refuses to say what the decision is, the question has no answer.',
         },
         {
           type: "code",
@@ -126,7 +138,7 @@ print(classification_report(y_test, y_pred, target_names=["benign", "malignant"]
         {
           type: "list",
           items: [
-            "<b>Reporting accuracy on imbalanced data.</b> Always report the majority-class baseline next to it. If your model cannot beat \"always say no\", say so.",
+            '<b>Reporting accuracy on imbalanced data.</b> Always report the majority-class baseline next to it. If your model cannot beat "always say no", say so.',
             "<b>Optimising F1 when the costs are genuinely asymmetric.</b> F1 treats a miss and a false alarm as equally bad. In cancer screening they are not, and chasing F1 will cost you recall you wanted.",
             "<b>Quoting precision without recall.</b> A model that flags one case and gets it right has precision 1.0. Precision alone is trivially gameable; so is recall alone (flag everything).",
             "<b>Reading the confusion matrix transposed.</b> Row versus column conventions differ between libraries and textbooks. Label the axes every time.",
@@ -149,7 +161,14 @@ print(classification_report(y_test, y_pred, target_names=["benign", "malignant"]
         { type: "datasetPreview", dataset: "cancer" },
         {
           type: "result",
-          headers: ["Impute outliers", "Features kept", "Accuracy", "Precision", "Recall", "F1"],
+          headers: [
+            "Impute outliers",
+            "Features kept",
+            "Accuracy",
+            "Precision",
+            "Recall",
+            "F1",
+          ],
           rows: [
             ["No", "20", "95.6%", "1.00", "0.88", "0.94"],
             ["Yes", "25", "<b>98.2%</b>", "1.00", "<b>0.95</b>", "0.98"],
@@ -162,7 +181,8 @@ print(classification_report(y_test, y_pred, target_names=["benign", "malignant"]
         },
         {
           type: "memoryHook",
-          content: "Precision 1.00 means every error is a miss — so recall is the whole story.",
+          content:
+            "Precision 1.00 means every error is a miss — so recall is the whole story.",
           detail:
             "Whenever one of the two is pinned at its maximum, the other one is carrying all the information about the model's failures.",
         },

@@ -20,7 +20,7 @@ export const gradientDescent: Chapter = {
       blocks: [
         {
           type: "prose",
-          html: "Linear regression has a closed form. Logistic regression does not, and neither does an SVM, a neural network, or anything you will meet after this course. For all of those, \"find the weights that minimise the loss\" is not a formula you evaluate — it is a search you run.<br><br>Gradient descent is that search, and it is almost embarrassingly simple: work out which way is downhill, take a small step that way, repeat. Everything sophisticated in modern training — Adam, momentum, learning-rate schedules — is a refinement of those two lines.",
+          html: 'Linear regression has a closed form. Logistic regression does not, and neither does an SVM, a neural network, or anything you will meet after this course. For all of those, "find the weights that minimise the loss" is not a formula you evaluate — it is a search you run.<br><br>Gradient descent is that search, and it is almost embarrassingly simple: work out which way is downhill, take a small step that way, repeat. Everything sophisticated in modern training — Adam, momentum, learning-rate schedules — is a refinement of those two lines.',
         },
       ],
     },
@@ -42,19 +42,24 @@ the change is −η L'(w)² ≤ 0. The loss can only go down (for small η).`,
         },
         {
           type: "prose",
-          html: "That justification is worth reading twice, because it is the whole guarantee and it is three lines. Take a first-order Taylor expansion of the loss. Substitute the step we intend to take. The resulting change is <i>minus</i> a positive number times a square — and a square is never negative. So the loss decreases. The only caveat is \"for small η\", because the Taylor approximation is only good nearby, and that caveat is exactly where divergence comes from.",
+          html: 'That justification is worth reading twice, because it is the whole guarantee and it is three lines. Take a first-order Taylor expansion of the loss. Substitute the step we intend to take. The resulting change is <i>minus</i> a positive number times a square — and a square is never negative. So the loss decreases. The only caveat is "for small η", because the Taylor approximation is only good nearby, and that caveat is exactly where divergence comes from.',
         },
         { type: "widget", lab: "gd" },
         {
           type: "memoryHook",
-          content: "The slope says which way. The learning rate says how big a stride.",
+          content:
+            "The slope says which way. The learning rate says how big a stride.",
           detail:
             "Too small: you're still walking at sunrise. Too big: you leap over the valley and bounce up the other side.",
         },
-        { type: "heading", level: 3, content: "More than one weight: partial derivatives and the gradient" },
+        {
+          type: "heading",
+          level: 3,
+          content: "More than one weight: partial derivatives and the gradient",
+        },
         {
           type: "prose",
-          html: "The lab has one weight. A real model has many — logistic regression on the cancer data has 25 weights and a bias. The loss is then a surface over many dimensions, and you need the slope in each direction separately. That slope is a <b>partial derivative</b>: change one weight, freeze all the others, measure how fast the loss changes. Collect one partial derivative per weight into a vector and you have the <b>gradient</b> ∇L, which points steepest uphill. The update becomes wᵢ ← wᵢ − η·∂L/∂wᵢ for every weight at once.<br><br>If derivatives are new to you, the <a href=\"/learn/calculus-for-ml/\">calculus chapter</a> builds them from scratch, with worked examples and labs for slopes, partial derivatives and the chain rule.",
+          html: 'The lab has one weight. A real model has many — logistic regression on the cancer data has 25 weights and a bias. The loss is then a surface over many dimensions, and you need the slope in each direction separately. That slope is a <b>partial derivative</b>: change one weight, freeze all the others, measure how fast the loss changes. Collect one partial derivative per weight into a vector and you have the <b>gradient</b> ∇L, which points steepest uphill. The update becomes wᵢ ← wᵢ − η·∂L/∂wᵢ for every weight at once.<br><br>If derivatives are new to you, the <a href="/learn/calculus-for-ml/">calculus chapter</a> builds them from scratch, with worked examples and labs for slopes, partial derivatives and the chain rule.',
         },
         {
           type: "widget",
@@ -72,9 +77,13 @@ Same shape: (prediction − truth) × input.`,
         },
         {
           type: "prose",
-          html: "The fact that these two are the same shape is not a coincidence, and it is the most useful thing in this chapter. Two completely different losses, applied to two different models, produce the same update form: <i>error times input</i>. A feature that was large on an example the model got badly wrong gets a large correction. A feature that was zero gets none.<br><br>This generalises. Backpropagation through a deep network is this same quantity, chained. If you understand \"error times input\" you have the shape of nearly all gradient-based learning.",
+          html: 'The fact that these two are the same shape is not a coincidence, and it is the most useful thing in this chapter. Two completely different losses, applied to two different models, produce the same update form: <i>error times input</i>. A feature that was large on an example the model got badly wrong gets a large correction. A feature that was zero gets none.<br><br>This generalises. Backpropagation through a deep network is this same quantity, chained. If you understand "error times input" you have the shape of nearly all gradient-based learning.',
         },
-        { type: "heading", level: 3, content: "When to stop, and where you land" },
+        {
+          type: "heading",
+          level: 3,
+          content: "When to stop, and where you land",
+        },
         {
           type: "prose",
           html: "<b>When to stop:</b> after a fixed number of iterations, or when the weights (or loss) barely change between two iterations.",
@@ -90,7 +99,11 @@ Same shape: (prediction − truth) × input.`,
           rows: [
             ["Batch GD", "All rows", "Smooth but slow on big data"],
             ["Stochastic GD", "One row", "Fast, noisy path"],
-            ["Mini-batch GD", "32 / 64 / 128 rows", "The default in deep learning"],
+            [
+              "Mini-batch GD",
+              "32 / 64 / 128 rows",
+              "The default in deep learning",
+            ],
           ],
         },
         {

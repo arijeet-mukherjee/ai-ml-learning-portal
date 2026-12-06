@@ -2,14 +2,19 @@ import type { Chapter } from "@/types/content";
 
 export const whyNeuralNetworks: Chapter = {
   slug: "why-neural-networks",
-  title: "Why neural networks, when we already have linear models, SVMs and trees?",
+  title:
+    "Why neural networks, when we already have linear models, SVMs and trees?",
   description:
     "The XOR problem, why stacking linear layers is pointless without ReLU, feature learning, and an honest side-by-side of every classifier in the course.",
   icon: "⧉",
   order: 2,
   moduleId: "m8",
   estimatedMinutes: 28,
-  prerequisites: ["calculus-for-ml", "the-artificial-neuron", "the-kernel-trick"],
+  prerequisites: [
+    "calculus-for-ml",
+    "the-artificial-neuron",
+    "the-kernel-trick",
+  ],
   sourceRefs: [
     "MODULE_2/feedforward_nn_and_backprop_demo.ipynb § Networks",
     "Deeper dive: XOR construction and model comparison written for this portal",
@@ -41,7 +46,11 @@ export const whyNeuralNetworks: Chapter = {
       kind: "how",
       title: "How a network gets its power",
       blocks: [
-        { type: "heading", level: 3, content: "Step 1 · A straight line can't solve XOR" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Step 1 · A straight line can't solve XOR",
+        },
         {
           type: "table",
           headers: ["x₁", "x₂", "XOR (1 if exactly one is on)"],
@@ -56,7 +65,11 @@ export const whyNeuralNetworks: Chapter = {
           type: "prose",
           html: "Put the four points on a square: the 1s sit on one diagonal, the 0s on the other. Try to draw <b>one straight line</b> with all the 1s on one side and all the 0s on the other. You can't — any line that separates (1,0) from (0,0) also has to deal with (1,1). Logistic regression, the perceptron and a linear SVM all draw exactly one straight line, so they all fail on four points. This is the problem that stalled neural-network research in 1969.",
         },
-        { type: "heading", level: 3, content: "Step 2 · One hidden layer fixes it" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Step 2 · One hidden layer fixes it",
+        },
         {
           type: "prose",
           html: "Add a middle (<b>hidden</b>) layer of two neurons with ReLU, and hand-pick the weights:",
@@ -76,7 +89,11 @@ out = h₁ − 2·h₂
           type: "prose",
           html: "Look at what the hidden layer did. It didn't classify anything. It <b>re-described</b> each input as a new pair of numbers (h₁, h₂). In that new description, (1,0) and (0,1) both become (1, 0), and (1,1) becomes (2, 1): the problem is now trivially separable by a line. <b>Hidden layers move the data into a space where a straight line works.</b> That is exactly the kernel trick's goal from Module 5 — except here the mapping is <i>learnt</i>, not chosen by you.",
         },
-        { type: "heading", level: 3, content: "Step 3 · Why the ReLU is non-negotiable" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Step 3 · Why the ReLU is non-negotiable",
+        },
         {
           type: "prose",
           html: "Delete the ReLU and each layer is just “multiply by a matrix, add a vector”. Two such layers in a row: W₂(W₁x + b₁) + b₂ = (W₂W₁)x + (W₂b₁ + b₂). That is <b>one</b> matrix and <b>one</b> vector — a single linear layer in disguise. Ten linear layers stacked are no more powerful than one. The non-linear activation is what puts a <i>bend</i> between layers, and bends are what let the boundary curve.",
@@ -95,30 +112,87 @@ with ReLU: y = W₂·ReLU(W₁x + b₁) + b₂                      (a bent, pie
           caption:
             "Try this order. (1) XOR with 0 hidden layers: stuck at 51.5%, because it can only draw a line. (2) The default, 1 hidden layer of 4 tanh neurons: 100% by about epoch 22. (3) Activation “linear” with 2 hidden layers of 8: back to 51.5% and a straight line. (4) The spiral: 4 neurons stall near 70%; 2 layers × 8 neurons gets there, after a long plateau. (The playground uses the Adam optimiser on the full batch so you don't wait for minutes — chapter 5 explains Adam.)",
         },
-        { type: "heading", level: 3, content: "Step 4 · Many bends make any shape" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Step 4 · Many bends make any shape",
+        },
         {
           type: "prose",
           html: "Each ReLU neuron contributes one “hinge” — a crease where the output switches from flat to sloped. Add enough hinges and you can approximate <i>any</i> smooth boundary, the way enough short straight segments can trace any curve. This is the <b>universal approximation theorem</b>: one hidden layer with enough neurons can approximate any continuous function. Deeper networks do it with far fewer neurons, because later layers reuse and combine the features of earlier ones (a loop detector built from curve detectors built from edge detectors).",
         },
         {
           type: "memoryHook",
-          content: "Neuron = mini logistic regression. Layer = a committee of them. Network = committees reporting to committees.",
+          content:
+            "Neuron = mini logistic regression. Layer = a committee of them. Network = committees reporting to committees.",
           detail:
             "The first layer finds simple patterns in the raw input, the next combines them into bigger patterns, and the output layer votes on the answer. Nobody labels the patterns — training discovers them.",
         },
-        { type: "heading", level: 3, content: "Every classifier in the course, side by side" },
+        {
+          type: "heading",
+          level: 3,
+          content: "Every classifier in the course, side by side",
+        },
         {
           type: "table",
-          headers: ["", "Logistic / linear SVM", "Kernel SVM (RBF)", "Decision tree / forest", "Neural network"],
+          headers: [
+            "",
+            "Logistic / linear SVM",
+            "Kernel SVM (RBF)",
+            "Decision tree / forest",
+            "Neural network",
+          ],
           rows: [
-            ["Boundary shape", "one straight line (hyperplane)", "curved, from similarity bubbles", "axis-aligned boxes; forest = smoothed boxes", "any shape, learnt"],
-            ["Who makes the features?", "you", "you choose the kernel (fixed formula)", "you (it picks among your columns)", "<b>it learns them</b>"],
-            ["Training cost as rows grow", "linear, very cheap", "≈ n² to n³ — impractical past ~10⁵ rows", "n log n, cheap", "linear per epoch, mini-batches on GPU"],
-            ["Small tabular data (≤ 10k rows)", "great baseline", "very good", "<b>usually best</b>", "often overkill, overfits"],
-            ["Images, audio, text", "poor on raw input", "OK on small sets", "poor on raw input", "<b>best by far</b>"],
+            [
+              "Boundary shape",
+              "one straight line (hyperplane)",
+              "curved, from similarity bubbles",
+              "axis-aligned boxes; forest = smoothed boxes",
+              "any shape, learnt",
+            ],
+            [
+              "Who makes the features?",
+              "you",
+              "you choose the kernel (fixed formula)",
+              "you (it picks among your columns)",
+              "<b>it learns them</b>",
+            ],
+            [
+              "Training cost as rows grow",
+              "linear, very cheap",
+              "≈ n² to n³ — impractical past ~10⁵ rows",
+              "n log n, cheap",
+              "linear per epoch, mini-batches on GPU",
+            ],
+            [
+              "Small tabular data (≤ 10k rows)",
+              "great baseline",
+              "very good",
+              "<b>usually best</b>",
+              "often overkill, overfits",
+            ],
+            [
+              "Images, audio, text",
+              "poor on raw input",
+              "OK on small sets",
+              "poor on raw input",
+              "<b>best by far</b>",
+            ],
             ["Needs feature scaling?", "yes", "yes (distances)", "no", "yes"],
-            ["Interpretability", "high (read the weights)", "low", "tree: very high; forest: medium", "low"],
-            ["Data needed", "little", "little–medium", "little–medium", "a lot"],
+            [
+              "Interpretability",
+              "high (read the weights)",
+              "low",
+              "tree: very high; forest: medium",
+              "low",
+            ],
+            [
+              "Data needed",
+              "little",
+              "little–medium",
+              "little–medium",
+              "a lot",
+            ],
           ],
           caption:
             "On MNIST specifically, an RBF-SVM is very competitive; neural networks win because they scale to millions of images and learn features (convolutions) that transfer to new tasks.",
@@ -162,7 +236,10 @@ with ReLU: y = W₂·ReLU(W₁x + b₁) + b₂                      (a bent, pie
       blocks: [
         {
           type: "result",
-          headers: ["Model (MNIST, 10 epochs, plain SGD, lr 0.01)", "Test accuracy"],
+          headers: [
+            "Model (MNIST, 10 epochs, plain SGD, lr 0.01)",
+            "Test accuracy",
+          ],
           rows: [
             ["2 layers × 4 neurons", "80.2%"],
             ["2 layers × 8 neurons", "89.5%"],
@@ -172,7 +249,8 @@ with ReLU: y = W₂·ReLU(W₁x + b₁) + b₂                      (a bent, pie
             ["4 layers × 12 neurons", "87.1%"],
             ["784 → 128 → 10 → 10 → 10, 25 epochs", "<b>93.9%</b>"],
           ],
-          caption: "From the AdjustableClassifier grid search and the first Classifier in feedforward_nn_and_backprop_demo.ipynb. “Layers” counts nn.Linear layers, so 2 layers = input → one hidden layer → output.",
+          caption:
+            "From the AdjustableClassifier grid search and the first Classifier in feedforward_nn_and_backprop_demo.ipynb. “Layers” counts nn.Linear layers, so 2 layers = input → one hidden layer → output.",
         },
         {
           type: "prose",

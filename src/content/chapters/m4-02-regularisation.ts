@@ -9,7 +9,11 @@ export const regularisation: Chapter = {
   order: 2,
   moduleId: "m4",
   estimatedMinutes: 24,
-  prerequisites: ["the-artificial-neuron", "norms-and-distance", "model-complexity"],
+  prerequisites: [
+    "the-artificial-neuron",
+    "norms-and-distance",
+    "model-complexity",
+  ],
   sourceRefs: [
     "Module 1 ML Notebook.html § m4-poly, m4-reg",
     "Assesments/Module_1/RidgeLassoElastic.ipynb",
@@ -86,7 +90,11 @@ Lasso:  minimise   (1/2n) Σ(y − ŷ)²  +  α Σ |wⱼ|`,
               "most features help a little, often correlated",
               "you suspect only a few features matter (genes, text words)",
             ],
-            ["Strength", "α larger = stronger penalty = simpler model", "α larger = stronger penalty = simpler model"],
+            [
+              "Strength",
+              "α larger = stronger penalty = simpler model",
+              "α larger = stronger penalty = simpler model",
+            ],
           ],
         },
         {
@@ -126,7 +134,7 @@ Lasso:  minimise   (1/2n) Σ(y − ŷ)²  +  α Σ |wⱼ|`,
         },
         {
           type: "genai",
-          html: "L2 regularisation in deep learning is \"weight decay\", a standard setting when fine-tuning LLMs.",
+          html: 'L2 regularisation in deep learning is "weight decay", a standard setting when fine-tuning LLMs.',
         },
         {
           type: "code",
@@ -215,6 +223,18 @@ print("weights switched off:", np.sum(lasso.coef_ == 0), "of", lasso.coef_.size)
               html: "<b>3. RidgeCV:</b> <code>make_pipeline(PolynomialFeatures(3, include_bias=False), StandardScaler(), RidgeCV(alphas=alphas))</code> fit on train. CV picks a smaller α than 10⁴ and test accuracy beats the hand-picked 90.4%.",
             },
           ],
+        },
+        {
+          type: "notebookRef",
+          slug: "ridge-lasso-elastic",
+          cells: "the whole notebook",
+          note: "Ridge, Lasso and Elastic Net fitted on the same features, with the surviving-weight counts.",
+        },
+        {
+          type: "notebookCells",
+          slug: "ridge-lasso-elastic",
+          cells: [1, 2],
+          note: "Ridge, Lasso and Elastic Net fitted on the same features, with the surviving-weight counts printed.",
         },
       ],
     },
