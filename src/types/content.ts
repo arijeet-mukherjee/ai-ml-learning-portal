@@ -44,14 +44,13 @@ export type LabId =
   | "rbf"
   | "treesplit"
   | "forest"
-  | "algoatlas";
+  | "algoatlas"
+  | "convolve"
+  | "convshape"
+  | "dropout"
+  | "schedulers";
 
-export type DatasetId =
-  | "employee"
-  | "students"
-  | "cancer"
-  | "camera"
-  | "churn";
+export type DatasetId = "employee" | "students" | "cancer" | "camera" | "churn";
 
 export interface CodeSpec {
   language: "python" | "text";
@@ -89,6 +88,18 @@ export type ContentBlock =
   | { type: "code"; code: CodeSpec }
   | { type: "widget"; lab: LabId; caption?: string }
   | { type: "datasetPreview"; dataset: DatasetId }
+  /**
+   * A link into the lecture notebook this chapter is drawn from, rendered as a
+   * card on the chapter page. `cells` names the relevant part in words.
+   */
+  | { type: "notebookRef"; slug: string; cells?: string; note?: string }
+  /**
+   * The lecture's own code cells, rendered inline with their real outputs.
+   * `cells` are 1-based code-cell numbers, matching the "In [n]" labels at
+   * /code/<slug>. This is the primary way code reaches the reader; notebookRef
+   * is only the provenance-and-download card.
+   */
+  | { type: "notebookCells"; slug: string; cells: number[]; note?: string }
   | { type: "vivaQuestions"; items: { q: string; a: string }[] }
   | { type: "deepDive"; summary: string; blocks: ContentBlock[] };
 
@@ -143,4 +154,5 @@ export type Motif =
   | "margin"
   | "branch"
   | "map"
-  | "network";
+  | "network"
+  | "conv";
