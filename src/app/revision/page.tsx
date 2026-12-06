@@ -24,8 +24,9 @@ export default function RevisionPage() {
           Revision
         </h1>
         <p className="mt-3 text-[17px]" style={{ color: "var(--muted)" }}>
-          The study guide&apos;s cheat sheet, the notebook&apos;s formula sheet, the six
-          likely viva questions and all {CARDS.length} of the professor&apos;s flashcards — on one page.
+          The study guide&apos;s cheat sheet, the notebook&apos;s formula sheet,
+          the six likely viva questions and all {CARDS.length} of the
+          professor&apos;s flashcards — on one page.
         </p>
       </header>
 
@@ -37,7 +38,9 @@ export default function RevisionPage() {
       </section>
 
       <section className="mt-12 max-w-[var(--measure)]">
-        <h2 className="mb-3 text-[21px] font-semibold tracking-[-0.02em]">Formula sheet</h2>
+        <h2 className="mb-3 text-[21px] font-semibold tracking-[-0.02em]">
+          Formula sheet
+        </h2>
         <ContentRenderer blocks={FORMULA_SHEET} />
       </section>
 
@@ -49,7 +52,9 @@ export default function RevisionPage() {
       </section>
 
       <section className="mt-12">
-        <h2 className="mb-3 text-[21px] font-semibold tracking-[-0.02em]">Flashcards</h2>
+        <h2 className="mb-3 text-[21px] font-semibold tracking-[-0.02em]">
+          Flashcards
+        </h2>
         <RevisionDeck />
       </section>
     </div>

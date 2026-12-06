@@ -283,3 +283,128 @@ a {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ===========================================================================
+   Notebook cells (/code) — rendered by src/lib/markdown.ts
+   =========================================================================== */
+.nb-markdown {
+  max-width: 72ch;
+  margin: 1.6rem 0;
+}
+
+.nb-markdown h3,
+.nb-markdown h4,
+.nb-markdown h5,
+.nb-markdown h6 {
+  margin: 1.8rem 0 0.6rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.nb-markdown h3 { font-size: 21px; }
+.nb-markdown h4 { font-size: 18px; }
+.nb-markdown h5,
+.nb-markdown h6 { font-size: 16px; color: var(--muted); }
+
+.nb-markdown p {
+  margin: 0 0 1em;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+.nb-markdown ul,
+.nb-markdown ol {
+  margin: 0 0 1em;
+  padding-left: 1.4rem;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+.nb-markdown ul { list-style: disc; }
+.nb-markdown ol { list-style: decimal; }
+.nb-markdown li { margin-bottom: 0.3em; }
+.nb-markdown li::marker { color: var(--accent); }
+
+.nb-markdown code {
+  font-family: var(--font-mono-stack);
+  font-size: 0.875em;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.1em 0.38em;
+}
+
+.nb-markdown a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nb-markdown blockquote {
+  margin: 1.2em 0;
+  padding: 0.6em 1em;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 15px;
+}
+
+.nb-markdown img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.2em auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+.nb-markdown .nb-pre {
+  overflow-x: auto;
+  margin: 1.2em 0;
+  padding: 0.9em 1em;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono-stack);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.nb-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  font-size: 14px;
+  display: block;
+  overflow-x: auto;
+}
+.nb-table th,
+.nb-table td {
+  border: 1px solid var(--line);
+  padding: 0.45em 0.75em;
+  text-align: left;
+  vertical-align: top;
+}
+.nb-table th {
+  background: var(--panel);
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Inline maths is shown as monospace rather than typeset — the formulas in
+   these notebooks are short, and a full typesetter is not worth the bundle. */
+.nb-math {
+  font-family: var(--font-mono-stack);
+  font-size: 0.9em;
+  background: var(--accent-2-soft);
+  border-radius: 4px;
+  padding: 0.05em 0.3em;
+}
+.nb-math-block {
+  display: block;
+  overflow-x: auto;
+  margin: 1em 0;
+  padding: 0.7em 0.9em;
+  white-space: pre-wrap;
+}

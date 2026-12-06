@@ -25,8 +25,9 @@ export default function LabsPage() {
           Labs
         </h1>
         <p className="mt-3 text-[17px]" style={{ color: "var(--muted)" }}>
-          Fifteen things to poke at. Each one appears inside the chapter it belongs to as
-          well — this page is for when you know which idea you want to play with.
+          Fifteen things to poke at. Each one appears inside the chapter it
+          belongs to as well — this page is for when you know which idea you
+          want to play with.
         </p>
       </header>
 

@@ -21,9 +21,9 @@ export default function QuizPage() {
           Quiz
         </h1>
         <p className="mt-3 text-[17px]" style={{ color: "var(--muted)" }}>
-          These are the professor&apos;s questions and the professor&apos;s explanations,
-          unchanged. They are the clearest signal you have about what he thinks is
-          testable.
+          These are the professor&apos;s questions and the professor&apos;s
+          explanations, unchanged. They are the clearest signal you have about
+          what he thinks is testable.
         </p>
       </header>
 

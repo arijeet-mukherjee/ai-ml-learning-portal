@@ -67,13 +67,18 @@ export default async function ModulePage({ params }: Props) {
       <ModuleProgress moduleId={mod.id} />
 
       <section className="mt-9 max-w-[var(--measure)]">
-        <h2 className="mb-4 text-[20px] font-semibold tracking-[-0.02em]">Chapters</h2>
+        <h2 className="mb-4 text-[20px] font-semibold tracking-[-0.02em]">
+          Chapters
+        </h2>
         {mod.chapters.length ? (
           <ol className="space-y-3">
             {mod.chapters.map((c, i) => (
               <Reveal key={c.slug} delay={i * 0.04}>
                 <li>
-                  <Link href={`/learn/${c.slug}`} className="panel group block p-4">
+                  <Link
+                    href={`/learn/${c.slug}`}
+                    className="panel group block p-4"
+                  >
                     <div className="flex items-baseline gap-3">
                       <span
                         className="font-mono text-[13px] tabular-nums"
@@ -85,12 +90,20 @@ export default async function ModulePage({ params }: Props) {
                         {c.title}
                       </h3>
                     </div>
-                    <p className="mt-1.5 text-[14.5px]" style={{ color: "var(--muted)" }}>
+                    <p
+                      className="mt-1.5 text-[14.5px]"
+                      style={{ color: "var(--muted)" }}
+                    >
                       {c.description}
                     </p>
-                    <p className="mt-2 font-mono text-[11.5px]" style={{ color: "var(--muted-2)" }}>
+                    <p
+                      className="mt-2 font-mono text-[11.5px]"
+                      style={{ color: "var(--muted-2)" }}
+                    >
                       {c.estimatedMinutes} min
-                      {c.islpChapters.length ? ` · ISLP ${c.islpChapters.join(", ")}` : ""}
+                      {c.islpChapters.length
+                        ? ` · ISLP ${c.islpChapters.join(", ")}`
+                        : ""}
                     </p>
                   </Link>
                 </li>
@@ -100,9 +113,9 @@ export default async function ModulePage({ params }: Props) {
         ) : (
           <div className="panel p-5">
             <p className="text-[15px]" style={{ color: "var(--muted)" }}>
-              No chapters written for this module yet. The structure, labs and datasets are
-              already wired up — adding chapters is a content-only change, documented in{" "}
-              <code>ADDING_NEW_MODULES.md</code>.
+              No chapters written for this module yet. The structure, labs and
+              datasets are already wired up — adding chapters is a content-only
+              change, documented in <code>ADDING_NEW_MODULES.md</code>.
             </p>
           </div>
         )}
@@ -110,12 +123,17 @@ export default async function ModulePage({ params }: Props) {
 
       {labs.length ? (
         <section className="mt-10 max-w-[var(--measure)]">
-          <h2 className="mb-3 text-[20px] font-semibold tracking-[-0.02em]">Labs in this module</h2>
+          <h2 className="mb-3 text-[20px] font-semibold tracking-[-0.02em]">
+            Labs in this module
+          </h2>
           <ul className="space-y-2">
             {labs.map((l) => (
               <li key={l.id} className="panel p-4">
                 <h3 className="text-[15.5px] font-medium">{l.title}</h3>
-                <p className="mt-1 text-[14px]" style={{ color: "var(--muted)" }}>
+                <p
+                  className="mt-1 text-[14px]"
+                  style={{ color: "var(--muted)" }}
+                >
                   {l.how}
                 </p>
               </li>
@@ -126,17 +144,25 @@ export default async function ModulePage({ params }: Props) {
 
       {datasets.length ? (
         <section className="mt-10 max-w-[var(--measure)]">
-          <h2 className="mb-3 text-[20px] font-semibold tracking-[-0.02em]">Dataset</h2>
+          <h2 className="mb-3 text-[20px] font-semibold tracking-[-0.02em]">
+            Dataset
+          </h2>
           <ul className="space-y-2">
             {datasets.map((d) => (
               <li key={d.id} className="panel p-4">
                 <h3 className="text-[15.5px] font-medium">
                   {d.title}{" "}
-                  <span className="font-mono text-[12px]" style={{ color: "var(--muted-2)" }}>
+                  <span
+                    className="font-mono text-[12px]"
+                    style={{ color: "var(--muted-2)" }}
+                  >
                     {d.rows} rows
                   </span>
                 </h3>
-                <p className="mt-1 text-[14px]" style={{ color: "var(--muted)" }}>
+                <p
+                  className="mt-1 text-[14px]"
+                  style={{ color: "var(--muted)" }}
+                >
                   {d.about}
                 </p>
               </li>

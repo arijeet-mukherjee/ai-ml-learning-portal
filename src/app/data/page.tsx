@@ -21,8 +21,8 @@ export default function DataPage() {
           Datasets
         </h1>
         <p className="mt-3 text-[17px]" style={{ color: "var(--muted)" }}>
-          Five CSVs, loaded and summarised in the browser. Pick a column to see its
-          distribution, its quartiles and how many values are missing.
+          Five CSVs, loaded and summarised in the browser. Pick a column to see
+          its distribution, its quartiles and how many values are missing.
         </p>
       </header>
 
