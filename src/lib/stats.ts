@@ -21,7 +21,10 @@ export function quantile(sorted: number[], q: number): number {
 }
 
 export function median(xs: number[]): number {
-  return quantile([...xs].sort((a, b) => a - b), 0.5);
+  return quantile(
+    [...xs].sort((a, b) => a - b),
+    0.5,
+  );
 }
 
 /** Φ(z) — standard normal CDF, Abramowitz & Stegun 7.1.26 via erf. */
@@ -35,7 +38,8 @@ export function erf(x: number): number {
   const t = 1 / (1 + 0.3275911 * ax);
   const y =
     1 -
-    ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t +
+    ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) *
+      t +
       0.254829592) *
       t *
       Math.exp(-ax * ax);

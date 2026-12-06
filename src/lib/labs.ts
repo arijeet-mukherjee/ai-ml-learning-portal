@@ -151,13 +151,38 @@ export const LABS: Record<LabId, LabMeta> = {
     title: "One tree vs a forest vote",
     moduleId: "m6",
     how: "Train 1 to 60 trees on bootstrap samples. Compare one jumpy tree with the forest's averaged vote on held-out points.",
-  },  algoatlas: {
+  },
+  algoatlas: {
     id: "algoatlas",
     title: "Algorithm atlas",
     moduleId: "m3",
     how: "Every algorithm in the course as model, loss and optimiser. Press Animate on a row to watch that optimiser push its loss down.",
   },
 
+  convolve: {
+    id: "convolve",
+    title: "Convolution, one window at a time",
+    moduleId: "m9",
+    how: "Pick an image and a kernel, then step the 3x3 window across it and watch each output number being built from nine multiply-adds.",
+  },
+  convshape: {
+    id: "convshape",
+    title: "Output size and receptive field",
+    moduleId: "m9",
+    how: "Turn kernel, stride, padding and depth, and read off the feature-map size, the receptive field and the parameter count.",
+  },
+  dropout: {
+    id: "dropout",
+    title: "Dropout, and the 1/(1-p) rescaling",
+    moduleId: "m8",
+    how: "Zero a fraction of a 128-unit layer each pass. Watch the mean activation hold steady, then switch to eval mode.",
+  },
+  schedulers: {
+    id: "schedulers",
+    title: "Learning-rate schedules compared",
+    moduleId: "m8",
+    how: "Constant, StepLR, cosine and exponential decay on one axis. Change the knobs and see what each one has left at the end.",
+  },
 };
 
 export const LAB_LIST = Object.values(LABS);

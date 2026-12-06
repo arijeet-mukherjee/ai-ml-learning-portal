@@ -44,7 +44,11 @@ const getServerSnapshot = (): ProgressState => EMPTY;
  * continue-card does not flash an empty state on first paint.
  */
 export function useProgress(): { progress: ProgressState; ready: boolean } {
-  const progress = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const progress = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
   const ready = useSyncExternalStore(
     subscribe,
     () => true,

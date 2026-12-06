@@ -96,7 +96,11 @@ export function saveScroll(slug: string, scroll: number): void {
   write(s);
 }
 
-export function recordQuiz(moduleId: string, correct: number, answered: number): void {
+export function recordQuiz(
+  moduleId: string,
+  correct: number,
+  answered: number,
+): void {
   const s = read();
   s.quiz[moduleId] = { correct, answered, updatedAt: Date.now() };
   write(s);

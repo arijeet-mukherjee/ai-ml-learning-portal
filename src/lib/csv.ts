@@ -27,7 +27,8 @@ export function parseCsv(text: string): Table {
   const numeric = new Set<string>();
   columns.forEach((col, i) => {
     const vals = rows.map((r) => r[i]).filter((v) => v !== null);
-    if (vals.length && vals.every((v) => typeof v === "number")) numeric.add(col);
+    if (vals.length && vals.every((v) => typeof v === "number"))
+      numeric.add(col);
   });
   return { columns, rows, numeric };
 }
