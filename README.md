@@ -19,7 +19,8 @@ Then open http://localhost:3000.
 | Command | What it does |
 |---|---|
 | `npm run dev` | Dev server |
-| `npm run build:index` | Regenerates `public/search-index.json` from the content |
+| `npm run build:notebooks` | Converts the course `.ipynb` files into `public/notebooks/` and regenerates `src/content/notebooks.ts` |
+| `npm run build:index` | Regenerates `public/search-index.json` from the chapters and the notebooks |
 | `npm run build` | Static export to `out/` (runs `build:index` first via `prebuild`) |
 | `npm run lint` | ESLint |
 | `npm run deploy` | Builds with the GitHub Pages base path and publishes `out/` with `gh-pages` |
@@ -35,6 +36,10 @@ Then open http://localhost:3000.
   SVM, the kernel trick, the bias–variance dartboard, entropy and information gain, and
   bootstrap sampling. All rebuilt as React components with live readouts and seeded
   randomness.
+- **The lecture code, inline.** 24 chapters embed the actual notebook cells — source and
+  the output they produced — next to the concept they implement, so you read the idea and
+  its code without leaving the page. The full notebooks are at `/code`, with a clean
+  runnable `.ipynb` download for each.
 - **The professor's own 42 quiz questions** with his explanations, and 89 flashcards.
 - **A dataset explorer** over the five real course CSVs, with per-column statistics,
   missing-value counts and a correlation heatmap computed in the browser.

@@ -229,6 +229,72 @@ Requirements for a new lab, so the set stays coherent:
 
 ---
 
+## 3b. Adding a lecture notebook
+
+Notebooks are rendered at `/code/<slug>` from the course's own `.ipynb` files — they are
+read in place, never copied into the repo.
+
+1. Add an entry to `scripts/notebooks.manifest.mjs`: `slug`, `title`, `src` (relative to
+   the `IITKGP_PG_ML_AI` folder), `moduleId`, `date` and a one-sentence `blurb`.
+2. Run `npm run build:notebooks`. This writes `public/notebooks/<slug>.json`, extracts
+   the figures, emits the clean download copy and regenerates `src/content/notebooks.ts`.
+3. Run `npm run build:index` so the notebook's cells become searchable.
+
+Then surface it in the chapters it belongs to. There are two blocks, and the first
+is the important one.
+
+### `notebookCells` — the lecture's code, inline (use this)
+
+```ts
+{
+  type: "notebookCells",
+  slug: "cnn-tutorial",
+  cells: [13, 14, 15],          // 1-based CODE-cell numbers, the "In [n]" labels
+  note: "One line on what these cells show.",
+}
+```
+
+This renders the real cells — source **and** the output they produced — in the body of
+the chapter, so the reader never has to leave the page to see the code. The cells come
+from the generated notebook JSON, not retyped, so they cannot drift from the notebook
+the professor ran.
+
+`note` is rendered as **plain text**, not HTML — write `the if-statement`, never
+`<code>if</code>`, or the tags appear literally on the page.
+
+Do not also hand-write a `code` block of the same cell in the same chapter. If the cell
+needs teaching comments the lecture does not have, put the explanation in a `prose`
+block above the embed and let the embed carry the code; two copies of one cell on one
+page reads as a mistake, however well annotated the first one is. A hand-written `code`
+block is for code the lecture never ran — a composite, a minimal example, a corrected
+version.
+
+Pick the numbers by opening `/code/<slug>` and reading the `In [n]` labels, or run:
+
+```bash
+node -e "const j=require('./public/notebooks/cnn-tutorial.json');let n=0;
+for(const c of j.cells){if(c.type!=='code')continue;n++;
+console.log(n, c.source.split('\n')[0].slice(0,70))}"
+```
+
+`npm run build:index` validates every reference and **fails the build** if a chapter
+points at a cell that does not exist — so renumbering a notebook can never leave a
+silent gap.
+
+### `notebookRef` — the provenance card
+
+```ts
+{
+  type: "notebookRef",
+  slug: "cnn-tutorial",
+  cells: "Model: Architecture and Model: Summary",   // free text, not numbers
+  note: "What the reader will find in the full notebook.",
+}
+```
+
+A small card naming the source notebook with a link and the download. Use it alongside
+the inline cells, not instead of them — reading comes first, downloading second.
+
 ## 4. Adding a dataset
 
 1. Put the CSV in `public/data/`.

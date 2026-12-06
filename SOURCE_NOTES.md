@@ -101,6 +101,61 @@ Extracted from the notebook's `DATASETS_RAW` (row counts verified against the CS
 | `camera_ratings_lecture.csv` | 100 | Rebuilt by the professor to match the lecture slide counts exactly | m6 entropy / trees |
 | `churn_practice_synthetic.csv` | 1000 | Synthetic stand-in for the 7,043-row IBM Telco data used in class (≈26% churn) | m5–m6 |
 
+## 3b. Module 2 lectures — optimization (22 Nov) and CNNs (29 Nov)
+
+Added in December. Source folders:
+`../ml-projects/GradientBoosting/Gradient_based_optimizers_and_regularization_for_neural_networks_resources/`
+and `../ml-projects/CNN/Convolutional_neural_networks_resources/` (the two notebooks
+also appear under `../ml-projects/MODULE_2/`).
+
+| File | What it gave the portal |
+|---|---|
+| `feedforward_nn_and_backprop_demo.ipynb` | 643 lines — tensors, autograd, DataLoaders, nn.Module, the hand-written training loop, the depth x width grid search |
+| `Optimization_and_Regularization_Reorganized_final.ipynb` | 1,186 lines — convex/non-convex playgrounds, LR sweep, batch-size and optimizer comparisons, schedulers, L1/L2/dropout/augmentation |
+| `cnn_tutorial_v01.ipynb` | 239 lines — the full MNIST CNN, 99.31% test accuracy |
+| `cnn_comparisons_v01.ipynb` | 275 lines — SimpleCNN / DeepCNN / ResNet18 on CIFAR-10, five runs with timings |
+| `Q-A-22nd-Nov.pdf`, `Q-A-29th-Nov.pdf` | Student questions, quoted in the `trap` and Q&A blocks of m8-07, m8-08 and all of m9 |
+| `optimization-final3-Annotated.pdf`, `CNN-Annotated.pdf` | Annotated slide decks — the figures inside the notebooks' markdown come from these |
+
+### Numbers quoted from these lectures
+
+- Feedforward MNIST: 25 epochs, lr 1e-2, batch 128, manual SGD → test accuracy **93.86%** (precision and recall also 0.9386). Model 784 → 128 → 10 → 10 → 10, **101,970** parameters.
+- Autograd demo: `z = x*y + y**2` at x=2, y=3 → z **15**, dz/dx **3**, dz/dy **8**.
+- Depth x width grid (10 epochs): (2 layers, 4 feat) **0.8023** · (2, 8) **0.8948** · (2, 12) **0.8962** · (3, 4) **0.6937**.
+- CNN on MNIST: 25 epochs, Adam 1e-3, batch 128 → **99.31%** accuracy, precision and recall. Validation loss bottoms at epoch 5 (0.0359) and rises at epoch 6 (0.0482).
+- CNN parameter split: four convolutions **65,056**; `Linear(3136, 1024)` alone **3,212,288**; total ≈ **4,337,578**.
+- CIFAR-10 comparison (10 epochs, Adam): SimpleCNN 128/1e-3 **66.01%** / 331.81s · DeepCNN 128/1e-3 **77.43%** / 376.65s · ResNet18 128/1e-3 **71.15%** / 457.35s · ResNet18 128/1e-5 **48.72%** / 461.11s · ResNet18 8/1e-5 **57.45%** / 1084.74s.
+- Dropout comparison: p = 0.0, 0.2, 0.5, 0.8. L1 λ = 0.002, L2 weight_decay = 0.01, both with Adam at 5e-3.
+- Schedulers: StepLR (step 10, γ 0.2), CosineAnnealingLR (T_max = epochs), ExponentialLR (γ 0.9), from lr₀ = 0.1 over 30 epochs.
+
+### A caveat recorded rather than smoothed over
+
+The CNN tutorial attaches the **same** shear augmentation to the test set as to the
+training set, so its 99.31% is measured on augmented test data. The portal says so in
+the `training-a-cnn` chapter rather than quoting the figure as clean-MNIST accuracy.
+
+## 3c. The notebook pipeline
+
+`scripts/build-notebooks.mjs` converts every notebook listed in
+`scripts/notebooks.manifest.mjs` into `public/notebooks/<slug>.json` for the `/code`
+routes, extracts the figures to `public/notebooks/img/`, and writes a clean runnable
+`.ipynb` (outputs stripped) for download. It also regenerates `src/content/notebooks.ts`.
+
+Three things it has to handle, each discovered the hard way:
+- The CNN notebooks paste slide images into markdown as data URIs, which is what makes
+  the originals 35 MB. Those are extracted to files.
+- One cell in the feedforward notebook carries **9 MB of embedded TensorBoard state** in
+  its `metadata`. Cell metadata is stripped to `tags` only.
+- A 25-epoch run emits hundreds of tqdm progress bars. Partial refreshes are dropped,
+  completed bars kept, and the remainder capped at 4,000 characters.
+
+Result: 3.3 MB on disk for 9 notebooks, down from 93 MB of raw copies.
+
+Chapters quote those cells inline through the `notebookCells` block, which takes 1-based
+code-cell numbers. `npm run build:index` resolves every reference against the generated
+JSON and exits non-zero if one is out of range, so the embeds cannot silently rot when a
+notebook is re-exported.
+
 ## 4. Other course material read
 
 - `../ml-projects/DAY_1/Python_Tool_Proficiency_Notebook.ipynb` + `.pptx` — m0.
