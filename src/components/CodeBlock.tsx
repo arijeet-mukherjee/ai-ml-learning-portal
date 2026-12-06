@@ -5,10 +5,38 @@ import { Check, Copy } from "lucide-react";
 import type { CodeSpec } from "@/types/content";
 
 const KEYWORDS = new Set([
-  "import", "from", "as", "def", "return", "if", "elif", "else", "for", "while",
-  "in", "not", "and", "or", "None", "True", "False", "print", "class", "with",
-  "lambda", "break", "continue", "try", "except", "raise", "pass", "yield",
-  "global", "assert", "del", "is",
+  "import",
+  "from",
+  "as",
+  "def",
+  "return",
+  "if",
+  "elif",
+  "else",
+  "for",
+  "while",
+  "in",
+  "not",
+  "and",
+  "or",
+  "None",
+  "True",
+  "False",
+  "print",
+  "class",
+  "with",
+  "lambda",
+  "break",
+  "continue",
+  "try",
+  "except",
+  "raise",
+  "pass",
+  "yield",
+  "global",
+  "assert",
+  "del",
+  "is",
 ]);
 
 type Tok = { text: string; kind: "cmt" | "str" | "kw" | "num" | "fn" | "txt" };
@@ -31,7 +59,10 @@ function tokenise(src: string): Tok[][] {
         break;
       }
 
-      const str = /^(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/.exec(rest);
+      const str =
+        /^(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/.exec(
+          rest,
+        );
       if (str) {
         out.push({ text: str[0], kind: "str" });
         i += str[0].length;
@@ -113,7 +144,11 @@ export default function CodeBlock({ spec }: { spec: CodeSpec }) {
             className="flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-[12px] transition-colors"
             style={{ color: copied ? "var(--good)" : "var(--muted)" }}
           >
-            {copied ? <Check size={13} aria-hidden /> : <Copy size={13} aria-hidden />}
+            {copied ? (
+              <Check size={13} aria-hidden />
+            ) : (
+              <Copy size={13} aria-hidden />
+            )}
             {copied ? "Copied" : "Copy"}
           </button>
         </div>
@@ -136,7 +171,10 @@ export default function CodeBlock({ spec }: { spec: CodeSpec }) {
         </pre>
       </div>
       {spec.caption ? (
-        <figcaption className="mt-2 text-[13.5px]" style={{ color: "var(--muted)" }}>
+        <figcaption
+          className="mt-2 text-[13.5px]"
+          style={{ color: "var(--muted)" }}
+        >
           {spec.caption}
         </figcaption>
       ) : null}

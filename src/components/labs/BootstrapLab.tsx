@@ -82,9 +82,17 @@ export default function BootstrapLab() {
               const x = (i % COLS) * cell + 3;
               const y = Math.floor(i / COLS) * cell + 3;
               const fill =
-                c === 0 ? "transparent" : c === 1 ? "var(--accent-soft)" : "var(--warn-soft)";
+                c === 0
+                  ? "transparent"
+                  : c === 1
+                    ? "var(--accent-soft)"
+                    : "var(--warn-soft)";
               const stroke =
-                c === 0 ? "var(--muted-2)" : c === 1 ? "var(--accent)" : "var(--warn)";
+                c === 0
+                  ? "var(--muted-2)"
+                  : c === 1
+                    ? "var(--accent)"
+                    : "var(--warn)";
               return (
                 <g key={i}>
                   <rect
@@ -114,17 +122,32 @@ export default function BootstrapLab() {
               );
             })}
           </svg>
-          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px]" style={{ color: "var(--muted)" }}>
+          <div
+            className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px]"
+            style={{ color: "var(--muted)" }}
+          >
             <span>
-              <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm" style={{ background: "var(--accent)" }} aria-hidden />
+              <span
+                className="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm"
+                style={{ background: "var(--accent)" }}
+                aria-hidden
+              />
               picked once — {picks.filter((c) => c === 1).length}
             </span>
             <span>
-              <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm" style={{ background: "var(--warn)" }} aria-hidden />
+              <span
+                className="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm"
+                style={{ background: "var(--warn)" }}
+                aria-hidden
+              />
               picked more than once — {picks.filter((c) => c > 1).length}
             </span>
             <span>
-              <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm border border-dashed" style={{ borderColor: "var(--muted-2)" }} aria-hidden />
+              <span
+                className="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm border border-dashed"
+                style={{ borderColor: "var(--muted-2)" }}
+                aria-hidden
+              />
               left out (out-of-bag) — {oob}
             </span>
           </div>
@@ -156,11 +179,27 @@ export default function BootstrapLab() {
       readout={
         <Readout
           items={[
-            { label: "Unique rows picked", value: `${unique} of ${n}`, tone: "accent" },
-            { label: "Share picked", value: `${fmt((unique / n) * 100, 1)}%`, tone: "good" },
-            { label: "Left out this draw", value: `${fmt(oobShare * 100, 1)}%`, tone: "warn" },
+            {
+              label: "Unique rows picked",
+              value: `${unique} of ${n}`,
+              tone: "accent",
+            },
+            {
+              label: "Share picked",
+              value: `${fmt((unique / n) * 100, 1)}%`,
+              tone: "good",
+            },
+            {
+              label: "Left out this draw",
+              value: `${fmt(oobShare * 100, 1)}%`,
+              tone: "warn",
+            },
             { label: "Draws so far", value: `${history.length || 1}` },
-            { label: "Average left out", value: `${fmt(average * 100, 1)}%`, tone: "good" },
+            {
+              label: "Average left out",
+              value: `${fmt(average * 100, 1)}%`,
+              tone: "good",
+            },
             { label: "(1 − 1/N)ᴺ", value: `${fmt(theoretical * 100, 1)}%` },
           ]}
         />

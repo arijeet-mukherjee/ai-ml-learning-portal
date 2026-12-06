@@ -55,7 +55,8 @@ export default function BiasVarianceDarts() {
     const gy = mean(darts.map((d) => d.y));
     const biasValue = Math.hypot(gx, gy);
     const variance =
-      darts.reduce((a, d) => a + (d.x - gx) ** 2 + (d.y - gy) ** 2, 0) / darts.length;
+      darts.reduce((a, d) => a + (d.x - gx) ** 2 + (d.y - gy) ** 2, 0) /
+      darts.length;
     return {
       biasValue,
       variance,
@@ -98,7 +99,12 @@ export default function BiasVarianceDarts() {
             className="overflow-hidden rounded-[var(--radius-sm)] border"
             style={{ borderColor: "var(--line)", background: "var(--ink-2)" }}
           >
-            <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full max-w-[320px]" role="img" aria-label={`A dartboard with ${count} model predictions; bias ${fmt(stats.biasValue, 2)}, variance ${fmt(stats.variance, 2)}`}>
+            <svg
+              viewBox={`0 0 ${W} ${H}`}
+              className="block h-auto w-full max-w-[320px]"
+              role="img"
+              aria-label={`A dartboard with ${count} model predictions; bias ${fmt(stats.biasValue, 2)}, variance ${fmt(stats.variance, 2)}`}
+            >
               {[4, 3, 2, 1].map((r) => (
                 <circle
                   key={r}
@@ -110,7 +116,13 @@ export default function BiasVarianceDarts() {
                 />
               ))}
               <circle cx={cx} cy={cy} r="6" fill="var(--good)" />
-              <text x={cx + 11} y={cy + 4} fontSize="10.5" fontFamily="monospace" fill="var(--good)">
+              <text
+                x={cx + 11}
+                y={cy + 4}
+                fontSize="10.5"
+                fontFamily="monospace"
+                fill="var(--good)"
+              >
                 truth
               </text>
 
@@ -135,7 +147,13 @@ export default function BiasVarianceDarts() {
 
               {darts.map((d, i) => (
                 <g key={i}>
-                  <circle cx={cx + d.x * scale} cy={cy - d.y * scale} r="4" fill="var(--accent)" opacity="0.85" />
+                  <circle
+                    cx={cx + d.x * scale}
+                    cy={cy - d.y * scale}
+                    r="4"
+                    fill="var(--accent)"
+                    opacity="0.85"
+                  />
                 </g>
               ))}
             </svg>
@@ -178,7 +196,9 @@ export default function BiasVarianceDarts() {
             display={`${count}`}
           />
           <div className="flex flex-wrap gap-2">
-            <LabButton onClick={() => setNudge((n) => n + 1)}>Resample</LabButton>
+            <LabButton onClick={() => setNudge((n) => n + 1)}>
+              Resample
+            </LabButton>
             <LabButton tone="plain" onClick={() => setLecture((v) => !v)}>
               {lecture ? "Back to the dartboard" : "Lecture example (Y = 12)"}
             </LabButton>
@@ -191,8 +211,16 @@ export default function BiasVarianceDarts() {
             items={[
               { label: "Predictions", value: LECTURE.join(", ") },
               { label: "Average g(X)", value: fmt(stats.meanPrediction, 2) },
-              { label: "Bias = Y − g(X)", value: fmt(stats.biasValue, 2), tone: "good" },
-              { label: "Variance", value: fmt(stats.variance, 2), tone: "warn" },
+              {
+                label: "Bias = Y − g(X)",
+                value: fmt(stats.biasValue, 2),
+                tone: "good",
+              },
+              {
+                label: "Variance",
+                value: fmt(stats.variance, 2),
+                tone: "warn",
+              },
               { label: "Bias² + Variance", value: fmt(stats.total, 2) },
               { label: "Reading", value: "low bias, modest variance" },
             ]}
@@ -200,10 +228,22 @@ export default function BiasVarianceDarts() {
         ) : (
           <Readout
             items={[
-              { label: "Bias (distance to truth)", value: fmt(stats.biasValue, 2), tone: "good" },
-              { label: "Variance", value: fmt(stats.variance, 2), tone: "warn" },
+              {
+                label: "Bias (distance to truth)",
+                value: fmt(stats.biasValue, 2),
+                tone: "good",
+              },
+              {
+                label: "Variance",
+                value: fmt(stats.variance, 2),
+                tone: "warn",
+              },
               { label: "Bias²", value: fmt(stats.biasValue ** 2, 2) },
-              { label: "Expected error ≈", value: fmt(stats.total, 2), tone: "danger" },
+              {
+                label: "Expected error ≈",
+                value: fmt(stats.total, 2),
+                tone: "danger",
+              },
               { label: "Models", value: `${count}` },
               { label: "Reading", value: verdict },
             ]}

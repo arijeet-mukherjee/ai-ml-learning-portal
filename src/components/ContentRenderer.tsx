@@ -7,6 +7,8 @@ import Callout from "./Callout";
 import CodeBlock from "./CodeBlock";
 import LabMount from "./LabMount";
 import DatasetPreview from "./DatasetPreview";
+import NotebookCells from "./NotebookCells";
+import NotebookRef from "./NotebookRef";
 import DeepDive from "./DeepDive";
 
 /**
@@ -24,7 +26,11 @@ function withBase(html: string): string {
   if (!BASE_PATH) return html;
   return html.replace(/href="\/(?!\/)/g, `href="${BASE_PATH}/`);
 }
-export default function ContentRenderer({ blocks }: { blocks: ContentBlock[] }) {
+export default function ContentRenderer({
+  blocks,
+}: {
+  blocks: ContentBlock[];
+}) {
   return (
     <div className="content">
       {blocks.map((block, i) => (
@@ -95,7 +101,9 @@ export function renderBlock(block: ContentBlock, key: number) {
         <Callout tone="hook">
           <span dangerouslySetInnerHTML={{ __html: withBase(block.content) }} />
           {block.detail ? (
-            <small dangerouslySetInnerHTML={{ __html: withBase(block.detail) }} />
+            <small
+              dangerouslySetInnerHTML={{ __html: withBase(block.detail) }}
+            />
           ) : null}
         </Callout>
       );
@@ -158,7 +166,10 @@ export function renderBlock(block: ContentBlock, key: number) {
                       key={i}
                       scope="col"
                       className="border-b px-3.5 py-2.5 text-left font-semibold whitespace-nowrap"
-                      style={{ borderColor: "var(--line)", color: "var(--muted)" }}
+                      style={{
+                        borderColor: "var(--line)",
+                        color: "var(--muted)",
+                      }}
                       dangerouslySetInnerHTML={{ __html: withBase(h) }}
                     />
                   ))}
@@ -166,7 +177,12 @@ export function renderBlock(block: ContentBlock, key: number) {
               </thead>
               <tbody>
                 {block.rows.map((row, ri) => (
-                  <tr key={ri} style={{ background: ri % 2 ? "var(--panel)" : "transparent" }}>
+                  <tr
+                    key={ri}
+                    style={{
+                      background: ri % 2 ? "var(--panel)" : "transparent",
+                    }}
+                  >
                     {row.map((cell, ci) => (
                       <td
                         key={ci}
@@ -185,7 +201,10 @@ export function renderBlock(block: ContentBlock, key: number) {
             </table>
           </div>
           {block.caption ? (
-            <figcaption className="mt-2 text-[13.5px]" style={{ color: "var(--muted)" }}>
+            <figcaption
+              className="mt-2 text-[13.5px]"
+              style={{ color: "var(--muted)" }}
+            >
               {block.caption}
             </figcaption>
           ) : null}
@@ -218,6 +237,20 @@ export function renderBlock(block: ContentBlock, key: number) {
     case "datasetPreview":
       return <DatasetPreview dataset={block.dataset} />;
 
+    case "notebookCells":
+      return (
+        <NotebookCells
+          slug={block.slug}
+          cells={block.cells}
+          note={block.note}
+        />
+      );
+
+    case "notebookRef":
+      return (
+        <NotebookRef slug={block.slug} cells={block.cells} note={block.note} />
+      );
+
     case "vivaQuestions":
       return (
         <div className="my-6 space-y-2.5">
@@ -228,7 +261,10 @@ export function renderBlock(block: ContentBlock, key: number) {
               style={{ borderColor: "var(--line)", background: "var(--panel)" }}
             >
               <summary className="cursor-pointer list-none font-medium marker:hidden">
-                <span style={{ color: "var(--accent-2)" }} className="mr-2 font-mono text-[13px]">
+                <span
+                  style={{ color: "var(--accent-2)" }}
+                  className="mr-2 font-mono text-[13px]"
+                >
                   Q{i + 1}
                 </span>
                 <span dangerouslySetInnerHTML={{ __html: withBase(item.q) }} />
@@ -244,7 +280,9 @@ export function renderBlock(block: ContentBlock, key: number) {
       );
 
     case "deepDive":
-      return <DeepDive summary={block.summary} blocks={block.blocks} keyBase={key} />;
+      return (
+        <DeepDive summary={block.summary} blocks={block.blocks} keyBase={key} />
+      );
 
     default: {
       // Exhaustiveness guard: a new block type must be handled above.

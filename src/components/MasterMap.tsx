@@ -20,8 +20,9 @@ const NODES: { id: string; x: number; y: number }[] = [
   { id: "m4", x: 670, y: 120 },
   { id: "m5", x: 670, y: 340 },
   { id: "m6", x: 860, y: 230 },
-  { id: "m7", x: 1040, y: 120 },
-  { id: "m8", x: 1040, y: 340 },
+  { id: "m7", x: 1030, y: 110 },
+  { id: "m8", x: 1020, y: 340 },
+  { id: "m9", x: 1200, y: 230 },
 ];
 
 const EDGES: [string, string][] = [
@@ -37,6 +38,7 @@ const EDGES: [string, string][] = [
   ["m6", "m7"],
   ["m4", "m8"],
   ["m6", "m8"],
+  ["m8", "m9"],
 ];
 
 const pos = (id: string) => NODES.find((n) => n.id === id)!;
@@ -49,7 +51,9 @@ export default function MasterMap() {
   const completion = (id: string) => {
     const m = modules.find((x) => x.id === id);
     if (!m || !m.chapters.length) return 0;
-    const done = m.chapters.filter((c) => progress.chapters[c.slug]?.completed).length;
+    const done = m.chapters.filter(
+      (c) => progress.chapters[c.slug]?.completed,
+    ).length;
     return done / m.chapters.length;
   };
 
@@ -67,8 +71,8 @@ export default function MasterMap() {
         }}
       >
         <svg
-          viewBox="0 0 1150 460"
-          className="block h-auto w-full min-w-[720px]"
+          viewBox="0 0 1310 460"
+          className="block h-auto w-full min-w-[820px]"
           role="img"
           aria-label="Map of the nine course modules and how they depend on each other"
         >
@@ -99,8 +103,15 @@ export default function MasterMap() {
                 key={n.id}
                 initial={reduce ? undefined : { opacity: 0, scale: 0.88 }}
                 animate={reduce ? undefined : { opacity: 1, scale: 1 }}
-                transition={{ delay: 0.05 * i, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                style={{ transformOrigin: `${n.x}px ${n.y}px`, cursor: "pointer" }}
+                transition={{
+                  delay: 0.05 * i,
+                  duration: 0.4,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                style={{
+                  transformOrigin: `${n.x}px ${n.y}px`,
+                  cursor: "pointer",
+                }}
                 onMouseEnter={() => setHover(n.id)}
                 onMouseLeave={() => setHover(null)}
               >
@@ -182,17 +193,26 @@ export default function MasterMap() {
               }}
             >
               <div className="flex items-baseline justify-between gap-2">
-                <span className="font-mono text-[12px]" style={{ color: "var(--accent)" }}>
+                <span
+                  className="font-mono text-[12px]"
+                  style={{ color: "var(--accent)" }}
+                >
                   M{m.number}
                 </span>
-                <span className="font-mono text-[11px]" style={{ color: "var(--muted-2)" }}>
+                <span
+                  className="font-mono text-[11px]"
+                  style={{ color: "var(--muted-2)" }}
+                >
                   {m.date}
                 </span>
               </div>
               <h3 className="mt-1 text-[15px] leading-snug font-semibold group-hover:underline">
                 {m.title}
               </h3>
-              <p className="mt-1.5 text-[13px] leading-snug" style={{ color: "var(--muted)" }}>
+              <p
+                className="mt-1.5 text-[13px] leading-snug"
+                style={{ color: "var(--muted)" }}
+              >
                 {m.tagline}
               </p>
               <div

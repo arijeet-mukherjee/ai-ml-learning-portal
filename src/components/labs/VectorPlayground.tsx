@@ -24,19 +24,22 @@ export default function VectorPlayground() {
   const sx = (v: number) => PAD + ((v + 1) / (RANGE + 1)) * (W - PAD * 2);
   const sy = (v: number) => H - PAD - ((v + 1) / (RANGE + 1)) * (H - PAD * 2);
 
-  const toData = useCallback((clientX: number, clientY: number): [number, number] => {
-    const svg = svgRef.current;
-    if (!svg) return [0, 0];
-    const rect = svg.getBoundingClientRect();
-    const px = ((clientX - rect.left) / rect.width) * W;
-    const py = ((clientY - rect.top) / rect.height) * H;
-    const x = ((px - PAD) / (W - PAD * 2)) * (RANGE + 1) - 1;
-    const y = ((H - PAD - py) / (H - PAD * 2)) * (RANGE + 1) - 1;
-    return [
-      clamp(Math.round(x * 2) / 2, -1, RANGE),
-      clamp(Math.round(y * 2) / 2, -1, RANGE),
-    ];
-  }, []);
+  const toData = useCallback(
+    (clientX: number, clientY: number): [number, number] => {
+      const svg = svgRef.current;
+      if (!svg) return [0, 0];
+      const rect = svg.getBoundingClientRect();
+      const px = ((clientX - rect.left) / rect.width) * W;
+      const py = ((clientY - rect.top) / rect.height) * H;
+      const x = ((px - PAD) / (W - PAD * 2)) * (RANGE + 1) - 1;
+      const y = ((H - PAD - py) / (H - PAD * 2)) * (RANGE + 1) - 1;
+      return [
+        clamp(Math.round(x * 2) / 2, -1, RANGE),
+        clamp(Math.round(y * 2) / 2, -1, RANGE),
+      ];
+    },
+    [],
+  );
 
   const onMove = (e: React.PointerEvent) => {
     if (!drag) return;
@@ -84,7 +87,12 @@ export default function VectorPlayground() {
     nudge(which, d[0], d[1]);
   };
 
-  const arrow = (v: [number, number], color: string, label: string, which: "a" | "b") => (
+  const arrow = (
+    v: [number, number],
+    color: string,
+    label: string,
+    which: "a" | "b",
+  ) => (
     <g>
       <line
         x1={sx(0)}
@@ -173,12 +181,38 @@ export default function VectorPlayground() {
 
               {Array.from({ length: RANGE + 2 }, (_, i) => i - 1).map((n) => (
                 <g key={n}>
-                  <line x1={sx(n)} x2={sx(n)} y1={PAD} y2={H - PAD} stroke="var(--line)" />
-                  <line x1={PAD} x2={W - PAD} y1={sy(n)} y2={sy(n)} stroke="var(--line)" />
+                  <line
+                    x1={sx(n)}
+                    x2={sx(n)}
+                    y1={PAD}
+                    y2={H - PAD}
+                    stroke="var(--line)"
+                  />
+                  <line
+                    x1={PAD}
+                    x2={W - PAD}
+                    y1={sy(n)}
+                    y2={sy(n)}
+                    stroke="var(--line)"
+                  />
                 </g>
               ))}
-              <line x1={sx(0)} x2={W - PAD} y1={sy(0)} y2={sy(0)} stroke="var(--line-strong)" strokeWidth="1.5" />
-              <line x1={sx(0)} x2={sx(0)} y1={PAD} y2={sy(0)} stroke="var(--line-strong)" strokeWidth="1.5" />
+              <line
+                x1={sx(0)}
+                x2={W - PAD}
+                y1={sy(0)}
+                y2={sy(0)}
+                stroke="var(--line-strong)"
+                strokeWidth="1.5"
+              />
+              <line
+                x1={sx(0)}
+                x2={sx(0)}
+                y1={PAD}
+                y2={sy(0)}
+                stroke="var(--line-strong)"
+                strokeWidth="1.5"
+              />
 
               {/* the angle between them */}
               <path
@@ -196,9 +230,9 @@ export default function VectorPlayground() {
       }
       controls={
         <p className="text-[13.5px]" style={{ color: "var(--muted)" }}>
-          Drag either arrow tip, or focus one with <kbd>Tab</kbd> and move it with the arrow
-          keys (<kbd>Shift</kbd> for whole steps). The shaded wedge is the angle θ whose
-          cosine you are reading.
+          Drag either arrow tip, or focus one with <kbd>Tab</kbd> and move it
+          with the arrow keys (<kbd>Shift</kbd> for whole steps). The shaded
+          wedge is the angle θ whose cosine you are reading.
         </p>
       }
       readout={
@@ -211,7 +245,12 @@ export default function VectorPlayground() {
             { label: "|b|₂", value: fmt(m.lb, 2) },
             {
               label: "sign",
-              value: m.d > 0.001 ? "same way" : m.d < -0.001 ? "opposing" : "perpendicular",
+              value:
+                m.d > 0.001
+                  ? "same way"
+                  : m.d < -0.001
+                    ? "opposing"
+                    : "perpendicular",
             },
             { label: "L2 distance", value: fmt(m.l2, 2) },
             { label: "L1 distance", value: fmt(m.l1, 2) },

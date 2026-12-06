@@ -43,10 +43,30 @@ type RacerId = "gd" | "sgd" | "mom" | "adam";
 type Batch = "1" | "16" | "128" | "full";
 
 const RACERS: { id: RacerId; name: string; color: string; rule: string }[] = [
-  { id: "gd", name: "GD", color: "var(--warn)", rule: "w ← w − η∇L  (exact gradient)" },
-  { id: "sgd", name: "SGD", color: "var(--danger)", rule: "same rule, ∇L from a mini-batch (noisy)" },
-  { id: "mom", name: "Momentum", color: "var(--accent-2)", rule: "v ← βv + ∇L;  w ← w − ηv   (β = 0.9)" },
-  { id: "adam", name: "Adam", color: "var(--violet)", rule: "m, v running averages;  w ← w − η·m̂/(√v̂+ε)" },
+  {
+    id: "gd",
+    name: "GD",
+    color: "var(--warn)",
+    rule: "w ← w − η∇L  (exact gradient)",
+  },
+  {
+    id: "sgd",
+    name: "SGD",
+    color: "var(--danger)",
+    rule: "same rule, ∇L from a mini-batch (noisy)",
+  },
+  {
+    id: "mom",
+    name: "Momentum",
+    color: "var(--accent-2)",
+    rule: "v ← βv + ∇L;  w ← w − ηv   (β = 0.9)",
+  },
+  {
+    id: "adam",
+    name: "Adam",
+    color: "var(--violet)",
+    rule: "m, v running averages;  w ← w − η·m̂/(√v̂+ε)",
+  },
 ];
 
 function loss([x, y]: Vec): number {
@@ -68,14 +88,25 @@ function grad([x, y]: Vec): Vec {
   return [gu * COS - gv * SIN, gu * SIN + gv * COS];
 }
 
-const noiseSd = (batch: Batch) => (batch === "full" ? 0 : SIGMA_ONE / Math.sqrt(Number(batch)));
-const blown = (p: Vec) => !Number.isFinite(p[0]) || Math.abs(p[0]) > BLOWN || Math.abs(p[1]) > BLOWN;
+const noiseSd = (batch: Batch) =>
+  batch === "full" ? 0 : SIGMA_ONE / Math.sqrt(Number(batch));
+const blown = (p: Vec) =>
+  !Number.isFinite(p[0]) || Math.abs(p[0]) > BLOWN || Math.abs(p[1]) > BLOWN;
 
 /** All four trajectories for STEPS steps. Pure: same inputs → same race. */
-function simulate(start: Vec, eta: number, batch: Batch): Record<RacerId, Vec[]> {
+function simulate(
+  start: Vec,
+  eta: number,
+  batch: Batch,
+): Record<RacerId, Vec[]> {
   const normal = gaussian(mulberry32(SEED));
   const sd = noiseSd(batch);
-  const out: Record<RacerId, Vec[]> = { gd: [start], sgd: [start], mom: [start], adam: [start] };
+  const out: Record<RacerId, Vec[]> = {
+    gd: [start],
+    sgd: [start],
+    mom: [start],
+    adam: [start],
+  };
   let gd: Vec = start;
   let sgd: Vec = start;
   let mom: Vec = start;
@@ -299,7 +330,12 @@ export default function OptimizerRace() {
                   return (
                     <polyline
                       key={r.id}
-                      points={pts.map((p) => `${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(" ")}
+                      points={pts
+                        .map(
+                          (p) =>
+                            `${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`,
+                        )
+                        .join(" ")}
                       fill="none"
                       stroke={r.color}
                       strokeWidth={r.id === "gd" ? 2 : 1.6}
@@ -312,12 +348,29 @@ export default function OptimizerRace() {
 
                 {/* the minimum */}
                 <g stroke="var(--text)" strokeWidth={2.2} strokeLinecap="round">
-                  <line x1={sx(MIN[0]) - 6} y1={sy(MIN[1]) - 6} x2={sx(MIN[0]) + 6} y2={sy(MIN[1]) + 6} />
-                  <line x1={sx(MIN[0]) - 6} y1={sy(MIN[1]) + 6} x2={sx(MIN[0]) + 6} y2={sy(MIN[1]) - 6} />
+                  <line
+                    x1={sx(MIN[0]) - 6}
+                    y1={sy(MIN[1]) - 6}
+                    x2={sx(MIN[0]) + 6}
+                    y2={sy(MIN[1]) + 6}
+                  />
+                  <line
+                    x1={sx(MIN[0]) - 6}
+                    y1={sy(MIN[1]) + 6}
+                    x2={sx(MIN[0]) + 6}
+                    y2={sy(MIN[1]) - 6}
+                  />
                 </g>
 
                 {/* start */}
-                <circle cx={sx(start[0])} cy={sy(start[1])} r={6} fill="none" stroke="var(--text)" strokeWidth={1.6} />
+                <circle
+                  cx={sx(start[0])}
+                  cy={sy(start[1])}
+                  r={6}
+                  fill="none"
+                  stroke="var(--text)"
+                  strokeWidth={1.6}
+                />
 
                 {RACERS.map((r) => {
                   const p = paths[r.id][step];
@@ -335,34 +388,75 @@ export default function OptimizerRace() {
                   );
                 })}
               </g>
-              <text x={10} y={20} fontSize="11" fontFamily="monospace" fill="var(--muted)">
+              <text
+                x={10}
+                y={20}
+                fontSize="11"
+                fontFamily="monospace"
+                fill="var(--muted)"
+              >
                 tap / click to move the start ○
               </text>
-              <text x={MAP - 10} y={MAP - 10} textAnchor="end" fontSize="11" fontFamily="monospace" fill="var(--muted)">
+              <text
+                x={MAP - 10}
+                y={MAP - 10}
+                textAnchor="end"
+                fontSize="11"
+                fontFamily="monospace"
+                fill="var(--muted)"
+              >
                 ✕ minimum · wall 100× steeper than floor
               </text>
             </svg>
           </div>
 
           <div className="flex min-w-0 flex-col gap-3">
-            <Stage viewBox={`0 0 ${CW} ${CH}`} label={`Loss versus step on a log scale for the four optimizers, step ${step} of ${STEPS}`}>
-              {Array.from({ length: LOG_HI - LOG_LO + 1 }, (_, i) => LOG_LO + i).map((lg) => (
+            <Stage
+              viewBox={`0 0 ${CW} ${CH}`}
+              label={`Loss versus step on a log scale for the four optimizers, step ${step} of ${STEPS}`}
+            >
+              {Array.from(
+                { length: LOG_HI - LOG_LO + 1 },
+                (_, i) => LOG_LO + i,
+              ).map((lg) => (
                 <g key={lg}>
-                  <line x1={CL} x2={CW - CR} y1={cy(10 ** lg)} y2={cy(10 ** lg)} stroke="var(--line)" />
+                  <line
+                    x1={CL}
+                    x2={CW - CR}
+                    y1={cy(10 ** lg)}
+                    y2={cy(10 ** lg)}
+                    stroke="var(--line)"
+                  />
                   {lg % 2 === 0 ? (
-                    <text x={CL - 6} y={cy(10 ** lg) + 4} textAnchor="end" fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+                    <text
+                      x={CL - 6}
+                      y={cy(10 ** lg) + 4}
+                      textAnchor="end"
+                      fontSize="11"
+                      fontFamily="monospace"
+                      fill="var(--muted-2)"
+                    >
                       {lg === 0 ? "1" : `1e${lg}`.replace("-", "−")}
                     </text>
                   ) : null}
                 </g>
               ))}
-              <line x1={cx(step)} x2={cx(step)} y1={CT} y2={CH - CB} stroke="var(--line-strong)" strokeDasharray="3 3" />
+              <line
+                x1={cx(step)}
+                x2={cx(step)}
+                y1={CT}
+                y2={CH - CB}
+                stroke="var(--line-strong)"
+                strokeDasharray="3 3"
+              />
               {RACERS.map((r) => (
                 <polyline
                   key={r.id}
                   points={paths[r.id]
                     .slice(0, step + 1)
-                    .map((p, k) => `${cx(k).toFixed(1)},${cy(loss(p)).toFixed(1)}`)
+                    .map(
+                      (p, k) => `${cx(k).toFixed(1)},${cy(loss(p)).toFixed(1)}`,
+                    )
                     .join(" ")}
                   fill="none"
                   stroke={r.color}
@@ -371,13 +465,33 @@ export default function OptimizerRace() {
                   strokeDasharray={r.id === "sgd" ? "5 3" : undefined}
                 />
               ))}
-              <text x={CL} y={CH - 7} fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+              <text
+                x={CL}
+                y={CH - 7}
+                fontSize="11"
+                fontFamily="monospace"
+                fill="var(--muted-2)"
+              >
                 0
               </text>
-              <text x={CW - CR} y={CH - 7} textAnchor="end" fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+              <text
+                x={CW - CR}
+                y={CH - 7}
+                textAnchor="end"
+                fontSize="11"
+                fontFamily="monospace"
+                fill="var(--muted-2)"
+              >
                 step {STEPS}
               </text>
-              <text x={(CL + CW) / 2} y={CH - 7} textAnchor="middle" fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+              <text
+                x={(CL + CW) / 2}
+                y={CH - 7}
+                textAnchor="middle"
+                fontSize="11"
+                fontFamily="monospace"
+                fill="var(--muted-2)"
+              >
                 loss (log scale) vs step
               </text>
             </Stage>
@@ -391,11 +505,20 @@ export default function OptimizerRace() {
                     aria-hidden
                   />
                   <span className="min-w-0">
-                    <span className="font-semibold" style={{ color: "var(--text)" }}>
+                    <span
+                      className="font-semibold"
+                      style={{ color: "var(--text)" }}
+                    >
                       {r.name}
-                      {r.id === "sgd" && batch === "full" ? " (= GD at full batch)" : ""}:
+                      {r.id === "sgd" && batch === "full"
+                        ? " (= GD at full batch)"
+                        : ""}
+                      :
                     </span>{" "}
-                    <span className="font-mono text-[12.5px]" style={{ color: "var(--muted)" }}>
+                    <span
+                      className="font-mono text-[12.5px]"
+                      style={{ color: "var(--muted)" }}
+                    >
                       {r.rule}
                     </span>
                   </span>
@@ -449,10 +572,17 @@ export default function OptimizerRace() {
               return {
                 label: `${r.name} loss`,
                 value: fmtLoss(l),
-                tone: dead ? ("danger" as const) : l === best ? ("good" as const) : undefined,
+                tone: dead
+                  ? ("danger" as const)
+                  : l === best
+                    ? ("good" as const)
+                    : undefined,
               };
             }),
-            { label: "Gradient noise σ", value: sd === 0 ? "0 (exact)" : fmt(sd, 3) },
+            {
+              label: "Gradient noise σ",
+              value: sd === 0 ? "0 (exact)" : fmt(sd, 3),
+            },
           ]}
         />
       }

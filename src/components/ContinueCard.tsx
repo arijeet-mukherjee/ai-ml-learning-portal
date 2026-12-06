@@ -12,7 +12,9 @@ export default function ContinueCard() {
 
   if (!ready) return null;
 
-  const completed = allChapters.filter((c) => progress.chapters[c.slug]?.completed).length;
+  const completed = allChapters.filter(
+    (c) => progress.chapters[c.slug]?.completed,
+  ).length;
   const last = progress.lastSlug ? getChapter(progress.lastSlug) : undefined;
   const nothingYet = !last && completed === 0;
 
@@ -26,7 +28,10 @@ export default function ContinueCard() {
       {nothingYet ? (
         <p className="text-[15px]" style={{ color: "var(--muted)" }}>
           Nothing read yet — start at{" "}
-          <Link href={`/learn/${allChapters[0]?.slug ?? ""}`} style={{ color: "var(--accent)" }}>
+          <Link
+            href={`/learn/${allChapters[0]?.slug ?? ""}`}
+            style={{ color: "var(--accent)" }}
+          >
             {allChapters[0]?.title}
           </Link>
           .
@@ -53,7 +58,8 @@ export default function ContinueCard() {
       <button
         type="button"
         onClick={() => {
-          if (window.confirm("Clear all reading progress on this device?")) resetProgress();
+          if (window.confirm("Clear all reading progress on this device?"))
+            resetProgress();
         }}
         className="flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[12.5px]"
         style={{ borderColor: "var(--line-strong)", color: "var(--muted-2)" }}

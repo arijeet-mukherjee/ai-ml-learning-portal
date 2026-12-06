@@ -15,7 +15,10 @@ export default function Header({
   return (
     <header
       className="sticky top-0 z-40 border-b backdrop-blur-xl"
-      style={{ borderColor: "var(--line)", background: "color-mix(in srgb, var(--ink) 86%, transparent)" }}
+      style={{
+        borderColor: "var(--line)",
+        background: "color-mix(in srgb, var(--ink) 86%, transparent)",
+      }}
     >
       <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-2 px-4">
         <button
@@ -23,7 +26,13 @@ export default function Header({
           onClick={onMenu}
           aria-label="Open course contents"
           className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md lg:hidden"
-          style={{ width: 36, height: 36, minWidth: 36, maxWidth: 36, color: "var(--muted)" }}
+          style={{
+            width: 36,
+            height: 36,
+            minWidth: 36,
+            maxWidth: 36,
+            color: "var(--muted)",
+          }}
         >
           <Menu size={18} aria-hidden />
         </button>
@@ -31,7 +40,14 @@ export default function Header({
         <Link href="/" className="flex min-w-0 items-center gap-2.5">
           <span
             className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[14px] leading-none font-bold"
-            style={{ width: 28, height: 28, minWidth: 28, maxWidth: 28, background: "var(--accent-soft)", color: "var(--accent)" }}
+            style={{
+              width: 28,
+              height: 28,
+              minWidth: 28,
+              maxWidth: 28,
+              background: "var(--accent-soft)",
+              color: "var(--accent)",
+            }}
             aria-hidden
           >
             {SITE.mark}

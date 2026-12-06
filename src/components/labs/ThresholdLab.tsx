@@ -65,7 +65,8 @@ export default function ThresholdLab() {
     }
     const precision = tp + fp ? tp / (tp + fp) : 0;
     const recall = tp + fn ? tp / (tp + fn) : 0;
-    const f1 = precision + recall ? (2 * precision * recall) / (precision + recall) : 0;
+    const f1 =
+      precision + recall ? (2 * precision * recall) / (precision + recall) : 0;
     return {
       tp,
       fp,
@@ -91,10 +92,22 @@ export default function ThresholdLab() {
           viewBox={`0 0 ${W} ${H}`}
           label={`Patient scores with the decision threshold at ${fmt(threshold, 2)}; ${m.tp} caught, ${m.fn} missed, ${m.fp} false alarms`}
         >
-          <text x={PAD} y={18} fontSize="11" fontFamily="monospace" fill="var(--danger)">
+          <text
+            x={PAD}
+            y={18}
+            fontSize="11"
+            fontFamily="monospace"
+            fill="var(--danger)"
+          >
             malignant (class 1)
           </text>
-          <text x={PAD} y={H - 48} fontSize="11" fontFamily="monospace" fill="var(--accent-2)">
+          <text
+            x={PAD}
+            y={H - 48}
+            fontSize="11"
+            fontFamily="monospace"
+            fill="var(--accent-2)"
+          >
             benign (class 0)
           </text>
 
@@ -149,7 +162,13 @@ export default function ThresholdLab() {
             );
           })}
 
-          <line x1={PAD} x2={W - PAD} y1={H - 38} y2={H - 38} stroke="var(--line-strong)" />
+          <line
+            x1={PAD}
+            x2={W - PAD}
+            y1={H - 38}
+            y2={H - 38}
+            stroke="var(--line-strong)"
+          />
           {[0, 0.25, 0.5, 0.75, 1].map((t) => (
             <text
               key={t}
@@ -189,7 +208,11 @@ export default function ThresholdLab() {
                 ["True negative", m.tn, "var(--accent-2)"],
               ] as [string, number, string][]
             ).map(([label, v, color]) => (
-              <div key={label} className="px-2 py-2" style={{ background: "var(--ink-2)" }}>
+              <div
+                key={label}
+                className="px-2 py-2"
+                style={{ background: "var(--ink-2)" }}
+              >
                 <div style={{ color: "var(--muted-2)" }}>{label}</div>
                 <div className="font-mono text-[16px]" style={{ color }}>
                   {v}
@@ -202,8 +225,16 @@ export default function ThresholdLab() {
       readout={
         <Readout
           items={[
-            { label: "Precision  TP/(TP+FP)", value: fmt(m.precision, 3), tone: "warn" },
-            { label: "Recall  TP/(TP+FN)", value: fmt(m.recall, 3), tone: "danger" },
+            {
+              label: "Precision  TP/(TP+FP)",
+              value: fmt(m.precision, 3),
+              tone: "warn",
+            },
+            {
+              label: "Recall  TP/(TP+FN)",
+              value: fmt(m.recall, 3),
+              tone: "danger",
+            },
             { label: "F1", value: fmt(m.f1, 3), tone: "good" },
             { label: "Accuracy", value: fmt(m.accuracy, 3) },
             { label: "Tumours missed", value: `${m.fn}`, tone: "danger" },

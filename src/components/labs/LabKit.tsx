@@ -46,7 +46,9 @@ export function LabFrame({
           >
             Live lab
           </div>
-          <h4 className="mt-0.5 text-[16.5px] font-semibold tracking-[-0.01em]">{title}</h4>
+          <h4 className="mt-0.5 text-[16.5px] font-semibold tracking-[-0.01em]">
+            {title}
+          </h4>
         </div>
         <button
           type="button"
@@ -104,10 +106,17 @@ export function Slider({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-[13.5px]" style={{ color: "var(--muted)" }}>
+        <label
+          htmlFor={id}
+          className="text-[13.5px]"
+          style={{ color: "var(--muted)" }}
+        >
           {label}
         </label>
-        <span className="font-mono text-[13px]" style={{ color: "var(--text)" }}>
+        <span
+          className="font-mono text-[13px]"
+          style={{ color: "var(--text)" }}
+        >
           {display ?? value}
         </span>
       </div>
@@ -152,7 +161,10 @@ export function Choice<T extends string>({
   const name = useId();
   return (
     <fieldset>
-      <legend className="mb-1.5 text-[13.5px]" style={{ color: "var(--muted)" }}>
+      <legend
+        className="mb-1.5 text-[13.5px]"
+        style={{ color: "var(--muted)" }}
+      >
         {label}
       </legend>
       <div className="flex flex-wrap gap-1.5">
@@ -216,7 +228,11 @@ export function LabButton({
 export function Readout({
   items,
 }: {
-  items: { label: string; value: string; tone?: "accent" | "good" | "warn" | "danger" }[];
+  items: {
+    label: string;
+    value: string;
+    tone?: "accent" | "good" | "warn" | "danger";
+  }[];
 }) {
   const color = (t?: string) =>
     t === "good"
@@ -234,7 +250,10 @@ export function Readout({
     >
       {items.map((it) => (
         <div key={it.label} className="min-w-0">
-          <dt className="truncate text-[12px]" style={{ color: "var(--muted-2)" }}>
+          <dt
+            className="truncate text-[12px]"
+            style={{ color: "var(--muted-2)" }}
+          >
             {it.label}
           </dt>
           <dd

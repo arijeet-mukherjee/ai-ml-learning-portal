@@ -11,9 +11,15 @@ import { fmt, quantile } from "@/lib/stats";
  * m1 · The IQR fence, run against the real course CSVs so the outliers found here
  * are the same rows the notebook flags.
  */
-type Source = "employee.salary" | "students.exam_score" | "employee.years_experience";
+type Source =
+  | "employee.salary"
+  | "students.exam_score"
+  | "employee.years_experience";
 
-const SOURCES: Record<Source, { file: string; column: string; label: string; unit: string }> = {
+const SOURCES: Record<
+  Source,
+  { file: string; column: string; label: string; unit: string }
+> = {
   "employee.salary": {
     file: DATASETS.employee.file,
     column: "salary",
@@ -39,8 +45,13 @@ export default function OutlierHunter() {
   const [mult, setMult] = useState(1.5);
   // Tagged with the file it belongs to: switching columns makes the old load
   // stale by derivation, so the effect never resets state synchronously.
-  const [loaded, setLoaded] = useState<{ file: string; table: Table } | null>(null);
-  const [failed, setFailed] = useState<{ file: string; message: string } | null>(null);
+  const [loaded, setLoaded] = useState<{ file: string; table: Table } | null>(
+    null,
+  );
+  const [failed, setFailed] = useState<{
+    file: string;
+    message: string;
+  } | null>(null);
 
   const spec = SOURCES[source];
   const table = loaded?.file === spec.file ? loaded.table : null;
@@ -50,7 +61,10 @@ export default function OutlierHunter() {
     let live = true;
     loadDataset(spec.file)
       .then((t) => live && setLoaded({ file: spec.file, table: t }))
-      .catch((e: Error) => live && setFailed({ file: spec.file, message: e.message }));
+      .catch(
+        (e: Error) =>
+          live && setFailed({ file: spec.file, message: e.message }),
+      );
     return () => {
       live = false;
     };
@@ -103,7 +117,10 @@ export default function OutlierHunter() {
         setSource("employee.salary");
       }}
       stage={
-        <Stage viewBox={`0 0 ${W} ${H}`} label={`Box plot of ${spec.label} with IQR fences`}>
+        <Stage
+          viewBox={`0 0 ${W} ${H}`}
+          label={`Box plot of ${spec.label} with IQR fences`}
+        >
           {error ? (
             <text x={padX} y={H / 2} fontSize="13" fill="var(--danger)">
               {error}
@@ -201,7 +218,13 @@ export default function OutlierHunter() {
                 );
               })}
 
-              <text x={padX} y={H - 8} fontSize="10.5" fontFamily="monospace" fill="var(--muted-2)">
+              <text
+                x={padX}
+                y={H - 8}
+                fontSize="10.5"
+                fontFamily="monospace"
+                fill="var(--muted-2)"
+              >
                 {fmt(Math.min(stats.min, stats.lo), 0)}
               </text>
               <text
@@ -248,16 +271,28 @@ export default function OutlierHunter() {
             { label: "Q3", value: stats ? fmt(stats.q3, 1) : "—" },
             { label: "IQR = Q3 − Q1", value: stats ? fmt(stats.iqr, 1) : "—" },
             { label: "Median", value: stats ? fmt(stats.median, 1) : "—" },
-            { label: "Lower fence", value: stats ? fmt(stats.lo, 1) : "—", tone: "danger" },
-            { label: "Upper fence", value: stats ? fmt(stats.hi, 1) : "—", tone: "danger" },
+            {
+              label: "Lower fence",
+              value: stats ? fmt(stats.lo, 1) : "—",
+              tone: "danger",
+            },
+            {
+              label: "Upper fence",
+              value: stats ? fmt(stats.hi, 1) : "—",
+              tone: "danger",
+            },
             {
               label: "Flagged outliers",
-              value: stats ? `${stats.out.length} of ${stats.vals.length}` : "—",
+              value: stats
+                ? `${stats.out.length} of ${stats.vals.length}`
+                : "—",
               tone: "warn",
             },
             {
               label: "Share flagged",
-              value: stats ? `${fmt((100 * stats.out.length) / stats.vals.length, 1)}%` : "—",
+              value: stats
+                ? `${fmt((100 * stats.out.length) / stats.vals.length, 1)}%`
+                : "—",
               tone: "warn",
             },
           ]}

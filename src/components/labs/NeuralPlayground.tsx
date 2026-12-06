@@ -50,19 +50,31 @@ export function makeDataset(id: DatasetId): Pt[] {
     ];
     centres.forEach(([cx, cy]) => {
       for (let i = 0; i < 50; i++) {
-        out.push({ x: cx + g() * 0.17, y: cy + g() * 0.17, label: cx * cy > 0 ? 1 : 0 });
+        out.push({
+          x: cx + g() * 0.17,
+          y: cy + g() * 0.17,
+          label: cx * cy > 0 ? 1 : 0,
+        });
       }
     });
   } else if (id === "circles") {
     for (let i = 0; i < 100; i++) {
       const t = rand() * Math.PI * 2;
       const r = 0.42 * Math.sqrt(rand());
-      out.push({ x: r * Math.cos(t) + g() * 0.03, y: r * Math.sin(t) + g() * 0.03, label: 1 });
+      out.push({
+        x: r * Math.cos(t) + g() * 0.03,
+        y: r * Math.sin(t) + g() * 0.03,
+        label: 1,
+      });
     }
     for (let i = 0; i < 100; i++) {
       const t = rand() * Math.PI * 2;
       const r = 0.68 + rand() * 0.27;
-      out.push({ x: r * Math.cos(t) + g() * 0.03, y: r * Math.sin(t) + g() * 0.03, label: 0 });
+      out.push({
+        x: r * Math.cos(t) + g() * 0.03,
+        y: r * Math.sin(t) + g() * 0.03,
+        label: 0,
+      });
     }
   } else if (id === "moons") {
     for (let i = 0; i < 100; i++) {
@@ -173,11 +185,17 @@ export function logit(
   return a[0];
 }
 
-export const predict = (m: Pick<Model, "sizes" | "act" | "W" | "b">, x: number, y: number): number =>
-  sigmoid(logit(m.sizes, m.act, m.W, m.b, x, y));
+export const predict = (
+  m: Pick<Model, "sizes" | "act" | "W" | "b">,
+  x: number,
+  y: number,
+): number => sigmoid(logit(m.sizes, m.act, m.W, m.b, x, y));
 
 /** Mean BCE and accuracy over the data set. */
-export function evaluate(m: Pick<Model, "sizes" | "act" | "W" | "b">, data: Pt[]): { loss: number; acc: number } {
+export function evaluate(
+  m: Pick<Model, "sizes" | "act" | "W" | "b">,
+  data: Pt[],
+): { loss: number; acc: number } {
   let loss = 0;
   let correct = 0;
   for (const p of data) {
@@ -219,7 +237,8 @@ export function gradients(
       }
       if (l > 0) {
         const z = zs[l - 1];
-        for (let i = 0; i < nIn; i++) prev[i] *= activateSlope(act, z[i], aIn[i]);
+        for (let i = 0; i < nIn; i++)
+          prev[i] *= activateSlope(act, z[i], aIn[i]);
       }
       delta = prev;
     }
@@ -228,16 +247,28 @@ export function gradients(
 }
 
 /** Fresh weights: He scaling for ReLU, Xavier/Glorot for tanh and linear. */
-export function initModel(sizes: number[], act: Act, seed: number, data: Pt[]): Model {
+export function initModel(
+  sizes: number[],
+  act: Act,
+  seed: number,
+  data: Pt[],
+): Model {
   const g = gaussian(mulberry32(seed * 7919 + 17));
   const W: number[][] = [];
   const b: number[][] = [];
   for (let l = 0; l < sizes.length - 1; l++) {
     const nIn = sizes[l];
     const nOut = sizes[l + 1];
-    const scale = act === "relu" && l < sizes.length - 2 ? Math.sqrt(2 / nIn) : Math.sqrt(2 / (nIn + nOut));
+    const scale =
+      act === "relu" && l < sizes.length - 2
+        ? Math.sqrt(2 / nIn)
+        : Math.sqrt(2 / (nIn + nOut));
     W.push(Array.from({ length: nIn * nOut }, () => g() * scale));
-    b.push(Array.from({ length: nOut }, () => (act === "relu" && l < sizes.length - 2 ? 0.1 : 0)));
+    b.push(
+      Array.from({ length: nOut }, () =>
+        act === "relu" && l < sizes.length - 2 ? 0.1 : 0,
+      ),
+    );
   }
   const zeros = (a: number[][]) => a.map((r) => r.map(() => 0));
   const base = { sizes, act, W, b };
@@ -263,7 +294,12 @@ const EPS = 1e-8;
 const HISTORY_CAP = 400;
 
 /** k epochs of full-batch Adam. Pure: returns a new model and leaves the old one untouched. */
-export function trainEpochs(m: Model, data: Pt[], lr: number, k: number): Model {
+export function trainEpochs(
+  m: Model,
+  data: Pt[],
+  lr: number,
+  k: number,
+): Model {
   const copy = (a: number[][]) => a.map((r) => r.slice());
   const W = copy(m.W);
   const b = copy(m.b);
@@ -277,7 +313,14 @@ export function trainEpochs(m: Model, data: Pt[], lr: number, k: number): Model 
   let stride = m.stride;
   let loss = m.loss;
   let acc = m.acc;
-  const adam = (p: number[], g: number[], mm: number[], vv: number[], c1: number, c2: number) => {
+  const adam = (
+    p: number[],
+    g: number[],
+    mm: number[],
+    vv: number[],
+    c1: number,
+    c2: number,
+  ) => {
     for (let i = 0; i < p.length; i++) {
       mm[i] = B1 * mm[i] + (1 - B1) * g[i];
       vv[i] = B2 * vv[i] + (1 - B2) * g[i] * g[i];
@@ -322,8 +365,15 @@ const DATASETS: { value: DatasetId; label: string }[] = [
 const LRS = [0.003, 0.005, 0.01, 0.02, 0.03, 0.05, 0.1, 0.2, 0.3, 0.5, 1];
 const DEFAULT_LR_IDX = 4; // 0.03
 /** Slow at first so the boundary can be seen bending, then faster for the long tail. */
-const epochsPerFrame = (epoch: number) => (epoch < 60 ? 1 : epoch < 400 ? 3 : 8);
-const DEFAULTS = { dataset: "xor" as DatasetId, layers: 1, neurons: 4, act: "tanh" as Act, seed: 1 };
+const epochsPerFrame = (epoch: number) =>
+  epoch < 60 ? 1 : epoch < 400 ? 3 : 8;
+const DEFAULTS = {
+  dataset: "xor" as DatasetId,
+  layers: 1,
+  neurons: 4,
+  act: "tanh" as Act,
+  seed: 1,
+};
 
 const CANVAS = 480; // internal pixels of the heatmap canvas
 const GRID = 96; // probability samples per side
@@ -346,7 +396,8 @@ function parseColor(raw: string, fallback: RGB): RGB {
   return fallback;
 }
 
-const rgbStr = ([r, g, b]: RGB, a = 1) => `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${a})`;
+const rgbStr = ([r, g, b]: RGB, a = 1) =>
+  `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${a})`;
 
 function drawHeatmap(canvas: HTMLCanvasElement, model: Model, data: Pt[]) {
   const ctx = canvas.getContext("2d");
@@ -469,9 +520,13 @@ function NetworkDiagram({ model }: { model: Model }) {
   const bottom = NH - 18;
   const left = 36;
   const right = NW - 36;
-  const colX = (l: number) => left + (cols === 1 ? 0 : (l * (right - left)) / (cols - 1));
+  const colX = (l: number) =>
+    left + (cols === 1 ? 0 : (l * (right - left)) / (cols - 1));
   const nodeY = (n: number, k: number) => {
-    const gap = Math.min(n <= 2 ? 70 : n <= 4 ? 44 : 30, (bottom - top) / Math.max(1, n));
+    const gap = Math.min(
+      n <= 2 ? 70 : n <= 4 ? 44 : 30,
+      (bottom - top) / Math.max(1, n),
+    );
     const mid = (top + bottom) / 2;
     return mid + (k - (n - 1) / 2) * gap;
   };
@@ -480,7 +535,8 @@ function NetworkDiagram({ model }: { model: Model }) {
   maxW = Math.max(maxW, 1);
   const r = sizes.some((s) => s > 6) ? 9 : 11;
 
-  const layerName = (l: number) => (l === 0 ? "input" : l === cols - 1 ? "output" : `hidden ${l}`);
+  const layerName = (l: number) =>
+    l === 0 ? "input" : l === cols - 1 ? "output" : `hidden ${l}`;
 
   return (
     <svg
@@ -528,7 +584,14 @@ function NetworkDiagram({ model }: { model: Model }) {
           >
             {layerName(l)}
           </text>
-          <text x={colX(l)} y={31} textAnchor="middle" fontSize="11.5" fontFamily="monospace" fill="var(--text)">
+          <text
+            x={colX(l)}
+            y={31}
+            textAnchor="middle"
+            fontSize="11.5"
+            fontFamily="monospace"
+            fill="var(--text)"
+          >
             {n}
           </text>
           {Array.from({ length: n }, (_, k) => (
@@ -538,7 +601,13 @@ function NetworkDiagram({ model }: { model: Model }) {
                 cy={nodeY(n, k)}
                 r={l === 0 || l === cols - 1 ? r + 3 : r}
                 fill="var(--panel)"
-                stroke={l === 0 ? "var(--muted)" : l === cols - 1 ? "var(--accent)" : "var(--line-strong)"}
+                stroke={
+                  l === 0
+                    ? "var(--muted)"
+                    : l === cols - 1
+                      ? "var(--accent)"
+                      : "var(--line-strong)"
+                }
                 strokeWidth="1.8"
               />
               {l === 0 || l === cols - 1 ? (
@@ -559,11 +628,25 @@ function NetworkDiagram({ model }: { model: Model }) {
       ))}
 
       <g fontSize="11" fontFamily="monospace">
-        <line x1={8} x2={24} y1={NH - 6} y2={NH - 6} stroke="var(--accent-2)" strokeWidth="3" />
+        <line
+          x1={8}
+          x2={24}
+          y1={NH - 6}
+          y2={NH - 6}
+          stroke="var(--accent-2)"
+          strokeWidth="3"
+        />
         <text x={28} y={NH - 2} fill="var(--muted-2)">
           + weight
         </text>
-        <line x1={100} x2={116} y1={NH - 6} y2={NH - 6} stroke="var(--warn)" strokeWidth="3" />
+        <line
+          x1={100}
+          x2={116}
+          y1={NH - 6}
+          y2={NH - 6}
+          stroke="var(--warn)"
+          strokeWidth="3"
+        />
         <text x={120} y={NH - 2} fill="var(--muted-2)">
           − weight
         </text>
@@ -602,17 +685,47 @@ function Sparkline({ model }: { model: Model }) {
       role="img"
       aria-label={`Loss over ${epoch} epochs, now ${fmt(model.loss, 3)}`}
     >
-      <text x={padL} y={15} fontSize="11.5" fontFamily="monospace" fill="var(--muted-2)">
+      <text
+        x={padL}
+        y={15}
+        fontSize="11.5"
+        fontFamily="monospace"
+        fill="var(--muted-2)"
+      >
         loss vs epoch
       </text>
-      <text x={SW - padR} y={15} textAnchor="end" fontSize="11.5" fontFamily="monospace" fill="var(--warn)">
+      <text
+        x={SW - padR}
+        y={15}
+        textAnchor="end"
+        fontSize="11.5"
+        fontFamily="monospace"
+        fill="var(--warn)"
+      >
         {fmt(model.loss, 3)}
       </text>
-      <line x1={padL} x2={SW - padR} y1={SH - padB} y2={SH - padB} stroke="var(--line-strong)" />
+      <line
+        x1={padL}
+        x2={SW - padR}
+        y1={SH - padB}
+        y2={SH - padB}
+        stroke="var(--line-strong)"
+      />
       {pts.length > 1 ? (
-        <polyline points={pts.join(" ")} fill="none" stroke="var(--warn)" strokeWidth="2" strokeLinejoin="round" />
+        <polyline
+          points={pts.join(" ")}
+          fill="none"
+          stroke="var(--warn)"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
       ) : (
-        <circle cx={padL} cy={SH - padB - (model.loss / max) * (SH - padT - padB)} r="3" fill="var(--warn)" />
+        <circle
+          cx={padL}
+          cy={SH - padB - (model.loss / max) * (SH - padT - padB)}
+          r="3"
+          fill="var(--warn)"
+        />
       )}
     </svg>
   );
@@ -634,7 +747,12 @@ export default function NeuralPlayground() {
 
   const data = useMemo(() => makeDataset(dataset), [dataset]);
   const [model, setModel] = useState<Model>(() =>
-    initModel(archSizes(DEFAULTS.layers, DEFAULTS.neurons), DEFAULTS.act, DEFAULTS.seed, makeDataset(DEFAULTS.dataset)),
+    initModel(
+      archSizes(DEFAULTS.layers, DEFAULTS.neurons),
+      DEFAULTS.act,
+      DEFAULTS.seed,
+      makeDataset(DEFAULTS.dataset),
+    ),
   );
   const lr = LRS[lrIdx];
 
@@ -647,7 +765,14 @@ export default function NeuralPlayground() {
     setAct(cfg.act);
     setSeed(cfg.seed);
     setRunning(false);
-    setModel(initModel(archSizes(cfg.layers, cfg.neurons), cfg.act, cfg.seed, makeDataset(cfg.dataset)));
+    setModel(
+      initModel(
+        archSizes(cfg.layers, cfg.neurons),
+        cfg.act,
+        cfg.seed,
+        makeDataset(cfg.dataset),
+      ),
+    );
   };
 
   // training loop: several epochs per animation frame while "Train" is on
@@ -665,7 +790,10 @@ export default function NeuralPlayground() {
   // redraw the heatmap when the theme flips
   useEffect(() => {
     const obs = new MutationObserver(() => setThemeTick((t) => t + 1));
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    obs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
     return () => obs.disconnect();
   }, []);
 
@@ -702,17 +830,29 @@ export default function NeuralPlayground() {
               role="img"
               aria-label={`Predicted probability over the plane for the ${dataset} data set; training accuracy ${fmt(model.acc * 100, 1)}%`}
             />
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2 text-[12.5px]" style={{ color: "var(--muted)" }}>
+            <div
+              className="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2 text-[12.5px]"
+              style={{ color: "var(--muted)" }}
+            >
               <span className="flex items-center gap-1.5">
-                <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: "var(--accent-2)" }} />
+                <span
+                  className="inline-block h-2.5 w-2.5 rounded-full"
+                  style={{ background: "var(--accent-2)" }}
+                />
                 class 1 (p → 1)
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: "var(--warn)" }} />
+                <span
+                  className="inline-block h-2.5 w-2.5 rounded-full"
+                  style={{ background: "var(--warn)" }}
+                />
                 class 0 (p → 0)
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="inline-block h-0.5 w-4" style={{ background: "var(--text)" }} />
+                <span
+                  className="inline-block h-0.5 w-4"
+                  style={{ background: "var(--text)" }}
+                />
                 p = 0.5 boundary
               </span>
             </div>
@@ -735,7 +875,12 @@ export default function NeuralPlayground() {
       }
       controls={
         <>
-          <Choice<DatasetId> label="Dataset" value={dataset} options={DATASETS} onChange={(d) => rebuild({ dataset: d })} />
+          <Choice<DatasetId>
+            label="Dataset"
+            value={dataset}
+            options={DATASETS}
+            onChange={(d) => rebuild({ dataset: d })}
+          />
           <Choice<"0" | "1" | "2">
             label="Hidden layers"
             value={String(layers) as "0" | "1" | "2"}
@@ -776,8 +921,14 @@ export default function NeuralPlayground() {
             hint="Log-spaced. Too high and the loss jumps around; too low and training crawls."
           />
           <div className="flex flex-wrap gap-2">
-            <LabButton onClick={() => setRunning((r) => !r)}>{running ? "Pause" : "Train"}</LabButton>
-            <LabButton tone="plain" onClick={() => setModel((m) => trainEpochs(m, data, lr, 1))} disabled={running}>
+            <LabButton onClick={() => setRunning((r) => !r)}>
+              {running ? "Pause" : "Train"}
+            </LabButton>
+            <LabButton
+              tone="plain"
+              onClick={() => setModel((m) => trainEpochs(m, data, lr, 1))}
+              disabled={running}
+            >
               Step (1 epoch)
             </LabButton>
             <LabButton tone="plain" onClick={() => rebuild({ seed: seed + 1 })}>
@@ -790,11 +941,20 @@ export default function NeuralPlayground() {
         <Readout
           items={[
             { label: "Epoch", value: `${model.epoch}` },
-            { label: "Loss (cross-entropy)", value: fmt(model.loss, 4), tone: "warn" },
+            {
+              label: "Loss (cross-entropy)",
+              value: fmt(model.loss, 4),
+              tone: "warn",
+            },
             {
               label: "Train accuracy",
               value: `${fmt(model.acc * 100, 1)}%`,
-              tone: model.acc >= 0.95 ? "good" : model.acc >= 0.75 ? "accent" : "danger",
+              tone:
+                model.acc >= 0.95
+                  ? "good"
+                  : model.acc >= 0.75
+                    ? "accent"
+                    : "danger",
             },
             { label: "Parameters (w + b)", value: `${params}` },
             { label: "Architecture", value: arch },

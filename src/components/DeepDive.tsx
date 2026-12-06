@@ -40,7 +40,10 @@ export default function DeepDive({
         <span className="text-[15px] font-medium">{summary}</span>
       </button>
       {open ? (
-        <div className="content border-t px-4 pt-1 pb-3" style={{ borderColor: "var(--line)" }}>
+        <div
+          className="content border-t px-4 pt-1 pb-3"
+          style={{ borderColor: "var(--line)" }}
+        >
           {blocks.map((b, i) => (
             <Fragment key={`${keyBase}-${i}`}>{renderBlock(b, i)}</Fragment>
           ))}

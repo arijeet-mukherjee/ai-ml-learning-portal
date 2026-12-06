@@ -14,7 +14,16 @@ import { fmt } from "@/lib/stats";
  */
 type Surface = "bowl" | "wavy";
 
-const SURFACE: Record<Surface, { L: (w: number) => number; dL: (w: number) => number; label: string; lo: number; hi: number }> = {
+const SURFACE: Record<
+  Surface,
+  {
+    L: (w: number) => number;
+    dL: (w: number) => number;
+    label: string;
+    lo: number;
+    hi: number;
+  }
+> = {
   bowl: {
     L: (w) => w * w,
     dL: (w) => 2 * w,
@@ -88,7 +97,9 @@ export default function GradientDescent() {
   );
   const sy = useCallback(
     (l: number) =>
-      H - PAD - ((l - lossRange.min) / (lossRange.max - lossRange.min)) * (H - PAD * 2),
+      H -
+      PAD -
+      ((l - lossRange.min) / (lossRange.max - lossRange.min)) * (H - PAD * 2),
     [lossRange.min, lossRange.max],
   );
 
@@ -96,12 +107,16 @@ export default function GradientDescent() {
     const pts: string[] = [];
     for (let i = 0; i <= 240; i++) {
       const v = fn.lo + ((fn.hi - fn.lo) * i) / 240;
-      pts.push(`${i === 0 ? "M" : "L"}${sx(v).toFixed(2)},${sy(fn.L(v)).toFixed(2)}`);
+      pts.push(
+        `${i === 0 ? "M" : "L"}${sx(v).toFixed(2)},${sy(fn.L(v)).toFixed(2)}`,
+      );
     }
     return pts.join(" ");
   }, [fn, sx, sy]);
 
-  const visible = path.filter((v) => Number.isFinite(v) && v >= fn.lo && v <= fn.hi);
+  const visible = path.filter(
+    (v) => Number.isFinite(v) && v >= fn.lo && v <= fn.hi,
+  );
 
   return (
     <LabFrame
@@ -119,11 +134,23 @@ export default function GradientDescent() {
           viewBox={`0 0 ${W} ${H}`}
           label={`Loss curve with ${path.length - 1} gradient-descent steps taken; current w is ${fmt(w, 3)}`}
         >
-          <text x={PAD} y={18} fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+          <text
+            x={PAD}
+            y={18}
+            fontSize="11"
+            fontFamily="monospace"
+            fill="var(--muted-2)"
+          >
             {fn.label}
           </text>
 
-          <line x1={PAD} x2={W - PAD} y1={H - PAD} y2={H - PAD} stroke="var(--line-strong)" />
+          <line
+            x1={PAD}
+            x2={W - PAD}
+            y1={H - PAD}
+            y2={H - PAD}
+            stroke="var(--line-strong)"
+          />
           <path d={curve} fill="none" stroke="var(--accent)" strokeWidth="2" />
 
           {/* the walk */}
@@ -148,7 +175,9 @@ export default function GradientDescent() {
               cx={sx(v)}
               cy={sy(fn.L(v))}
               r={i === visible.length - 1 ? 6 : 3}
-              fill={i === visible.length - 1 ? "var(--warn)" : "var(--warn-soft)"}
+              fill={
+                i === visible.length - 1 ? "var(--warn)" : "var(--warn-soft)"
+              }
               stroke="var(--warn)"
               strokeWidth="1.5"
             />
@@ -168,7 +197,13 @@ export default function GradientDescent() {
           ) : null}
 
           {diverged ? (
-            <text x={W / 2} y={H / 2} textAnchor="middle" fontSize="15" fill="var(--danger)">
+            <text
+              x={W / 2}
+              y={H / 2}
+              textAnchor="middle"
+              fontSize="15"
+              fill="var(--danger)"
+            >
               diverged — the step overshot the valley
             </text>
           ) : null}
@@ -226,9 +261,20 @@ export default function GradientDescent() {
           items={[
             { label: "Steps taken", value: `${path.length - 1}` },
             { label: "Current w", value: diverged ? "∞" : fmt(w, 4) },
-            { label: "Loss L(w)", value: diverged ? "∞" : fmt(loss, 4), tone: "warn" },
-            { label: "Gradient dL/dw", value: diverged ? "∞" : fmt(grad, 4), tone: "accent" },
-            { label: "Next step size", value: diverged ? "—" : fmt(-eta * grad, 4) },
+            {
+              label: "Loss L(w)",
+              value: diverged ? "∞" : fmt(loss, 4),
+              tone: "warn",
+            },
+            {
+              label: "Gradient dL/dw",
+              value: diverged ? "∞" : fmt(grad, 4),
+              tone: "accent",
+            },
+            {
+              label: "Next step size",
+              value: diverged ? "—" : fmt(-eta * grad, 4),
+            },
             {
               label: "Status",
               value: diverged
@@ -236,7 +282,11 @@ export default function GradientDescent() {
                 : Math.abs(grad) < 1e-3
                   ? "at a minimum"
                   : "still descending",
-              tone: diverged ? "danger" : Math.abs(grad) < 1e-3 ? "good" : "accent",
+              tone: diverged
+                ? "danger"
+                : Math.abs(grad) < 1e-3
+                  ? "good"
+                  : "accent",
             },
           ]}
         />

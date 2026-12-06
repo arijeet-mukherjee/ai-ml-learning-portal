@@ -33,7 +33,9 @@ export default function BellCurve() {
     const pts: string[] = [];
     for (let i = 0; i <= 200; i++) {
       const v = lo + ((hi - lo) * i) / 200;
-      pts.push(`${i === 0 ? "M" : "L"}${x(v).toFixed(2)},${y(normalPdf(v, mu, sigma)).toFixed(2)}`);
+      pts.push(
+        `${i === 0 ? "M" : "L"}${x(v).toFixed(2)},${y(normalPdf(v, mu, sigma)).toFixed(2)}`,
+      );
     }
     return pts.join(" ");
   }, [mu, sigma, lo, hi, x, y]);
@@ -126,15 +128,37 @@ export default function BellCurve() {
             />
           ))}
 
-          <text x={padX} y={padY - 8} fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+          <text
+            x={padX}
+            y={padY - 8}
+            fontSize="11"
+            fontFamily="monospace"
+            fill="var(--muted-2)"
+          >
             {`μ ± ${fmt(k, 1)}σ  →  ${fmt(area * 100, 1)}% of students`}
           </text>
         </Stage>
       }
       controls={
         <>
-          <Slider label="Mean μ" value={mu} min={40} max={95} step={1} onChange={setMu} display={`${mu} marks`} />
-          <Slider label="Spread σ" value={sigma} min={3} max={25} step={1} onChange={setSigma} display={`${sigma} marks`} />
+          <Slider
+            label="Mean μ"
+            value={mu}
+            min={40}
+            max={95}
+            step={1}
+            onChange={setMu}
+            display={`${mu} marks`}
+          />
+          <Slider
+            label="Spread σ"
+            value={sigma}
+            min={3}
+            max={25}
+            step={1}
+            onChange={setSigma}
+            display={`${sigma} marks`}
+          />
           <Slider
             label="Band width k"
             value={k}
@@ -150,12 +174,26 @@ export default function BellCurve() {
       readout={
         <Readout
           items={[
-            { label: "Band", value: `${fmt(mu - k * sigma, 1)} … ${fmt(mu + k * sigma, 1)}` },
-            { label: "Area inside", value: `${fmt(area * 100, 2)}%`, tone: "good" },
-            { label: "Area outside", value: `${fmt((1 - area) * 100, 2)}%`, tone: "warn" },
+            {
+              label: "Band",
+              value: `${fmt(mu - k * sigma, 1)} … ${fmt(mu + k * sigma, 1)}`,
+            },
+            {
+              label: "Area inside",
+              value: `${fmt(area * 100, 2)}%`,
+              tone: "good",
+            },
+            {
+              label: "Area outside",
+              value: `${fmt((1 - area) * 100, 2)}%`,
+              tone: "warn",
+            },
             { label: "Rule of thumb", value: reference },
             { label: "P(X ≤ μ + kσ)", value: fmt(normalCdf(k), 4) },
-            { label: "1 in how many outside", value: area >= 1 ? "—" : `${fmt(1 / (1 - area), 0)}` },
+            {
+              label: "1 in how many outside",
+              value: area >= 1 ? "—" : `${fmt(1 / (1 - area), 0)}`,
+            },
           ]}
         />
       }

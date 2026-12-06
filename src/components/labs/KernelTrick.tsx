@@ -55,7 +55,7 @@ export default function KernelTrick() {
   const liftR = (r: number) => PAD + (r / 3.2) * (PW - PAD * 2);
   const liftZ = (z: number) => PH - PAD - (z / maxZ) * (PH - PAD * 2);
 
-  const correct = lifted.filter((p) => (p.z < cut) === p.inner).length;
+  const correct = lifted.filter((p) => p.z < cut === p.inner).length;
   const accuracy = correct / lifted.length;
   const radiusOfCut = Math.sqrt(Math.max(0, cut));
 
@@ -71,12 +71,35 @@ export default function KernelTrick() {
             className="overflow-hidden rounded-[var(--radius-sm)] border"
             style={{ borderColor: "var(--line)", background: "var(--ink-2)" }}
           >
-            <svg viewBox={`0 0 ${PW} ${PH}`} className="block h-auto w-full" role="img" aria-label="Two concentric rings of points in two dimensions">
-              <text x={PAD} y={16} fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+            <svg
+              viewBox={`0 0 ${PW} ${PH}`}
+              className="block h-auto w-full"
+              role="img"
+              aria-label="Two concentric rings of points in two dimensions"
+            >
+              <text
+                x={PAD}
+                y={16}
+                fontSize="11"
+                fontFamily="monospace"
+                fill="var(--muted-2)"
+              >
                 original (x₁, x₂)
               </text>
-              <line x1={flatX(-3.2)} x2={flatX(3.2)} y1={flatY(0)} y2={flatY(0)} stroke="var(--line)" />
-              <line x1={flatX(0)} x2={flatX(0)} y1={flatY(-3.2)} y2={flatY(3.2)} stroke="var(--line)" />
+              <line
+                x1={flatX(-3.2)}
+                x2={flatX(3.2)}
+                y1={flatY(0)}
+                y2={flatY(0)}
+                stroke="var(--line)"
+              />
+              <line
+                x1={flatX(0)}
+                x2={flatX(0)}
+                y1={flatY(-3.2)}
+                y2={flatY(3.2)}
+                stroke="var(--line)"
+              />
               {/* where the cut lands back in 2D: a circle */}
               <circle
                 cx={flatX(0)}
@@ -104,12 +127,35 @@ export default function KernelTrick() {
             className="overflow-hidden rounded-[var(--radius-sm)] border"
             style={{ borderColor: "var(--line)", background: "var(--ink-2)" }}
           >
-            <svg viewBox={`0 0 ${PW} ${PH}`} className="block h-auto w-full" role="img" aria-label={`The same points lifted by z equals x1 squared plus x2 squared, with a cut at ${fmt(cut, 1)}`}>
-              <text x={PAD} y={16} fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+            <svg
+              viewBox={`0 0 ${PW} ${PH}`}
+              className="block h-auto w-full"
+              role="img"
+              aria-label={`The same points lifted by z equals x1 squared plus x2 squared, with a cut at ${fmt(cut, 1)}`}
+            >
+              <text
+                x={PAD}
+                y={16}
+                fontSize="11"
+                fontFamily="monospace"
+                fill="var(--muted-2)"
+              >
                 lifted — z = x₁² + x₂²
               </text>
-              <line x1={PAD} x2={PW - PAD} y1={liftZ(0)} y2={liftZ(0)} stroke="var(--line-strong)" />
-              <line x1={PAD} x2={PAD} y1={liftZ(maxZ)} y2={liftZ(0)} stroke="var(--line-strong)" />
+              <line
+                x1={PAD}
+                x2={PW - PAD}
+                y1={liftZ(0)}
+                y2={liftZ(0)}
+                stroke="var(--line-strong)"
+              />
+              <line
+                x1={PAD}
+                x2={PAD}
+                y1={liftZ(maxZ)}
+                y2={liftZ(0)}
+                stroke="var(--line-strong)"
+              />
 
               <rect
                 x={PAD}
@@ -139,7 +185,7 @@ export default function KernelTrick() {
 
               {lifted.map((p, i) => {
                 const r = Math.hypot(p.x, p.y);
-                const right = (p.z < cut) === p.inner;
+                const right = p.z < cut === p.inner;
                 return (
                   <circle
                     key={i}
@@ -153,7 +199,14 @@ export default function KernelTrick() {
                   />
                 );
               })}
-              <text x={PW - PAD} y={PH - 6} textAnchor="end" fontSize="10" fontFamily="monospace" fill="var(--muted-2)">
+              <text
+                x={PW - PAD}
+                y={PH - 6}
+                textAnchor="end"
+                fontSize="10"
+                fontFamily="monospace"
+                fill="var(--muted-2)"
+              >
                 distance from centre →
               </text>
             </svg>
@@ -175,12 +228,30 @@ export default function KernelTrick() {
       readout={
         <Readout
           items={[
-            { label: "Accuracy after lifting", value: `${fmt(accuracy * 100, 1)}%`, tone: "good" },
-            { label: "Misclassified", value: `${lifted.length - correct}`, tone: "warn" },
+            {
+              label: "Accuracy after lifting",
+              value: `${fmt(accuracy * 100, 1)}%`,
+              tone: "good",
+            },
+            {
+              label: "Misclassified",
+              value: `${lifted.length - correct}`,
+              tone: "warn",
+            },
             { label: "Cut radius √z", value: fmt(radiusOfCut, 2) },
-            { label: "Best achievable with a line in 2D", value: "≈ 56%", tone: "danger" },
-            { label: "Inner ring (class 1)", value: `${points.filter((p) => p.inner).length}` },
-            { label: "Outer ring (class 0)", value: `${points.filter((p) => !p.inner).length}` },
+            {
+              label: "Best achievable with a line in 2D",
+              value: "≈ 56%",
+              tone: "danger",
+            },
+            {
+              label: "Inner ring (class 1)",
+              value: `${points.filter((p) => p.inner).length}`,
+            },
+            {
+              label: "Outer ring (class 0)",
+              value: `${points.filter((p) => !p.inner).length}`,
+            },
           ]}
         />
       }

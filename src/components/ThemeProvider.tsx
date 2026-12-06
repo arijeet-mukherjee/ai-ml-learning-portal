@@ -15,17 +15,26 @@ import { useCallback, useSyncExternalStore, type ReactNode } from "react";
 import { THEME_KEY, type Theme } from "@/lib/theme";
 
 function read(): Theme {
-  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  return document.documentElement.getAttribute("data-theme") === "light"
+    ? "light"
+    : "dark";
 }
 
 function subscribe(onChange: () => void) {
   const mo = new MutationObserver(onChange);
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  mo.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
   return () => mo.disconnect();
 }
 
 export function useTheme() {
-  const resolvedTheme = useSyncExternalStore<Theme>(subscribe, read, () => "dark");
+  const resolvedTheme = useSyncExternalStore<Theme>(
+    subscribe,
+    read,
+    () => "dark",
+  );
 
   const setTheme = useCallback((t: Theme) => {
     const root = document.documentElement;

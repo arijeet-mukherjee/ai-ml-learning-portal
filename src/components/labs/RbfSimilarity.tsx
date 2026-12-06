@@ -62,8 +62,13 @@ function makeData(kind: Dataset): { train: Pt[]; test: Pt[] } {
   return { train: pts.slice(0, 60), test: pts.slice(60) };
 }
 
-const kernel = (gamma: number, a1: number, a2: number, b1: number, b2: number) =>
-  Math.exp(-gamma * ((a1 - b1) ** 2 + (a2 - b2) ** 2));
+const kernel = (
+  gamma: number,
+  a1: number,
+  a2: number,
+  b1: number,
+  b2: number,
+) => Math.exp(-gamma * ((a1 - b1) ** 2 + (a2 - b2) ** 2));
 
 interface Model {
   c: number[];
@@ -76,7 +81,9 @@ function fit(train: Pt[], gamma: number, C: number): Model {
   const lambda = 1 / C;
   const b = train.reduce((s, p) => s + p.y, 0) / n;
   const K = train.map((p, i) =>
-    train.map((q, j) => kernel(gamma, p.x1, p.x2, q.x1, q.x2) + (i === j ? lambda : 0)),
+    train.map(
+      (q, j) => kernel(gamma, p.x1, p.x2, q.x1, q.x2) + (i === j ? lambda : 0),
+    ),
   );
   const c = solve(
     K,
@@ -84,7 +91,8 @@ function fit(train: Pt[], gamma: number, C: number): Model {
   );
   const f = (x1: number, x2: number) => {
     let s = b;
-    for (let i = 0; i < n; i++) s += c[i] * kernel(gamma, train[i].x1, train[i].x2, x1, x2);
+    for (let i = 0; i < n; i++)
+      s += c[i] * kernel(gamma, train[i].x1, train[i].x2, x1, x2);
     return s;
   };
   return { c, b, f };
@@ -107,7 +115,8 @@ const cellCentre = (i: number) => LO + ((i + 0.5) * (HI - LO)) / G;
 function zeroContour(vals: Float64Array): string {
   const at = (i: number, j: number) => vals[j * G + i];
   const segs: string[] = [];
-  const P = (x: number, y: number) => `${toPx(x).toFixed(1)},${toPy(y).toFixed(1)}`;
+  const P = (x: number, y: number) =>
+    `${toPx(x).toFixed(1)},${toPy(y).toFixed(1)}`;
   for (let j = 0; j < G - 1; j++) {
     for (let i = 0; i < G - 1; i++) {
       const v00 = at(i, j);
@@ -120,10 +129,14 @@ function zeroContour(vals: Float64Array): string {
       const y1 = cellCentre(j + 1);
       const cross: [number, number][] = [];
       const lerp = (a: number, b: number) => a / (a - b);
-      if (v00 > 0 !== v10 > 0) cross.push([x0 + (x1 - x0) * lerp(v00, v10), y0]);
-      if (v10 > 0 !== v11 > 0) cross.push([x1, y0 + (y1 - y0) * lerp(v10, v11)]);
-      if (v01 > 0 !== v11 > 0) cross.push([x0 + (x1 - x0) * lerp(v01, v11), y1]);
-      if (v00 > 0 !== v01 > 0) cross.push([x0, y0 + (y1 - y0) * lerp(v00, v01)]);
+      if (v00 > 0 !== v10 > 0)
+        cross.push([x0 + (x1 - x0) * lerp(v00, v10), y0]);
+      if (v10 > 0 !== v11 > 0)
+        cross.push([x1, y0 + (y1 - y0) * lerp(v10, v11)]);
+      if (v01 > 0 !== v11 > 0)
+        cross.push([x0 + (x1 - x0) * lerp(v01, v11), y1]);
+      if (v00 > 0 !== v01 > 0)
+        cross.push([x0, y0 + (y1 - y0) * lerp(v00, v01)]);
       if (cross.length >= 2) segs.push(`M${P(...cross[0])}L${P(...cross[1])}`);
       if (cross.length === 4) segs.push(`M${P(...cross[2])}L${P(...cross[3])}`);
     }
@@ -132,13 +145,22 @@ function zeroContour(vals: Float64Array): string {
 }
 
 /** Resolve a CSS colour token to RGB via the canvas parser (handles hex and rgba). */
-function tokenRgb(ctx: CanvasRenderingContext2D, name: string): [number, number, number] {
-  const raw = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+function tokenRgb(
+  ctx: CanvasRenderingContext2D,
+  name: string,
+): [number, number, number] {
+  const raw = getComputedStyle(document.documentElement)
+    .getPropertyValue(name)
+    .trim();
   ctx.fillStyle = "#000000";
   ctx.fillStyle = raw || "#000000";
   const s = String(ctx.fillStyle);
   if (s.startsWith("#")) {
-    return [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+    return [
+      parseInt(s.slice(1, 3), 16),
+      parseInt(s.slice(3, 5), 16),
+      parseInt(s.slice(5, 7), 16),
+    ];
   }
   const m = s.match(/[\d.]+/g) ?? ["0", "0", "0"];
   return [Number(m[0]), Number(m[1]), Number(m[2])];
@@ -152,8 +174,10 @@ function fmtK(k: number): string {
   return k.toExponential(2).replace("e-", "e−");
 }
 
-const fmtGamma = (g: number) => (g < 1 ? fmt(g, 2) : g < 10 ? fmt(g, 1) : fmt(g, 0));
-const fmtC = (c: number) => (c < 1 ? fmt(c, 2) : c < 10 ? fmt(c, 1) : fmt(c, 0));
+const fmtGamma = (g: number) =>
+  g < 1 ? fmt(g, 2) : g < 10 ? fmt(g, 1) : fmt(g, 0);
+const fmtC = (c: number) =>
+  c < 1 ? fmt(c, 2) : c < 10 ? fmt(c, 1) : fmt(c, 0);
 
 /* ---- K(d) curve panel -------------------------------------------------- */
 const KW = 320;
@@ -187,7 +211,8 @@ export default function RbfSimilarity() {
   const grid = useMemo(() => {
     const vals = new Float64Array(G * G);
     for (let j = 0; j < G; j++) {
-      for (let i = 0; i < G; i++) vals[j * G + i] = model.f(cellCentre(i), cellCentre(j));
+      for (let i = 0; i < G; i++)
+        vals[j * G + i] = model.f(cellCentre(i), cellCentre(j));
     }
     return vals;
   }, [model]);
@@ -201,7 +226,10 @@ export default function RbfSimilarity() {
   // Redraw when the theme flips (dark ↔ light), since canvas pixels can't follow CSS variables.
   useEffect(() => {
     const mo = new MutationObserver(() => setThemeTick((t) => t + 1));
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
     return () => mo.disconnect();
   }, []);
 
@@ -242,7 +270,11 @@ export default function RbfSimilarity() {
         best = i;
       }
     });
-    return { p: data.train[best], d: bestD, k: Math.exp(-gamma * bestD * bestD) };
+    return {
+      p: data.train[best],
+      d: bestD,
+      k: Math.exp(-gamma * bestD * bestD),
+    };
   }, [cursor, data, gamma]);
 
   const track = (e: ReactPointerEvent<SVGSVGElement>) => {
@@ -258,7 +290,9 @@ export default function RbfSimilarity() {
     const pts: string[] = [];
     for (let i = 0; i <= 150; i++) {
       const d = (3 * i) / 150;
-      pts.push(`${i ? "L" : "M"}${kx(d).toFixed(1)},${ky(Math.exp(-gamma * d * d)).toFixed(1)}`);
+      pts.push(
+        `${i ? "L" : "M"}${kx(d).toFixed(1)},${ky(Math.exp(-gamma * d * d)).toFixed(1)}`,
+      );
     }
     return pts.join("");
   }, [gamma]);
@@ -286,23 +320,57 @@ export default function RbfSimilarity() {
                 viewBox={`0 0 ${KW} ${KH}`}
                 label={`Similarity K equals exp of minus gamma d squared, for gamma ${fmtGamma(gamma)}; it falls to one half at d = ${fmt(dHalf, 2)}`}
               >
-                <text x={KL} y={14} fontSize="11" fontFamily="monospace" fill="var(--muted)">
-                  K(d) = exp(−γ·d²),  γ = {fmtGamma(gamma)}
+                <text
+                  x={KL}
+                  y={14}
+                  fontSize="11"
+                  fontFamily="monospace"
+                  fill="var(--muted)"
+                >
+                  K(d) = exp(−γ·d²), γ = {fmtGamma(gamma)}
                 </text>
                 {[0, 0.5, 1].map((k) => (
                   <g key={k}>
-                    <line x1={KL} x2={KW - KR} y1={ky(k)} y2={ky(k)} stroke="var(--line)" />
-                    <text x={KL - 6} y={ky(k) + 4} textAnchor="end" fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+                    <line
+                      x1={KL}
+                      x2={KW - KR}
+                      y1={ky(k)}
+                      y2={ky(k)}
+                      stroke="var(--line)"
+                    />
+                    <text
+                      x={KL - 6}
+                      y={ky(k) + 4}
+                      textAnchor="end"
+                      fontSize="11"
+                      fontFamily="monospace"
+                      fill="var(--muted-2)"
+                    >
                       {k}
                     </text>
                   </g>
                 ))}
                 {[0, 1, 2, 3].map((d) => (
-                  <text key={d} x={kx(d)} y={KH - 10} textAnchor="middle" fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+                  <text
+                    key={d}
+                    x={kx(d)}
+                    y={KH - 10}
+                    textAnchor="middle"
+                    fontSize="11"
+                    fontFamily="monospace"
+                    fill="var(--muted-2)"
+                  >
                     {d}
                   </text>
                 ))}
-                <text x={KW - KR} y={KH - 10} textAnchor="end" fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+                <text
+                  x={KW - KR}
+                  y={KH - 10}
+                  textAnchor="end"
+                  fontSize="11"
+                  fontFamily="monospace"
+                  fill="var(--muted-2)"
+                >
                   d →
                 </text>
 
@@ -328,18 +396,37 @@ export default function RbfSimilarity() {
                     </text>
                   </g>
                 ) : (
-                  <text x={KW - KR} y={ky(0.5) - 6} textAnchor="end" fontSize="11" fontFamily="monospace" fill="var(--warn)">
+                  <text
+                    x={KW - KR}
+                    y={ky(0.5) - 6}
+                    textAnchor="end"
+                    fontSize="11"
+                    fontFamily="monospace"
+                    fill="var(--warn)"
+                  >
                     d½ = {fmt(dHalf, 2)} (off the chart) →
                   </text>
                 )}
 
-                <path d={curve} fill="none" stroke="var(--accent)" strokeWidth={2.2} />
+                <path
+                  d={curve}
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth={2.2}
+                />
 
                 {[0.5, 1, 2].map((d) => {
                   const k = Math.exp(-gamma * d * d);
                   return (
                     <g key={d}>
-                      <circle cx={kx(d)} cy={ky(k)} r={4.5} fill="var(--accent-2)" stroke="var(--ink-2)" strokeWidth={1.5} />
+                      <circle
+                        cx={kx(d)}
+                        cy={ky(k)}
+                        r={4.5}
+                        fill="var(--accent-2)"
+                        stroke="var(--ink-2)"
+                        strokeWidth={1.5}
+                      />
                       <text
                         x={kx(d)}
                         y={ky(k) - 9}
@@ -355,26 +442,50 @@ export default function RbfSimilarity() {
                 })}
 
                 {nearest && nearest.d <= 3 ? (
-                  <circle cx={kx(nearest.d)} cy={ky(nearest.k)} r={5} fill="none" stroke="var(--text)" strokeWidth={1.8} />
+                  <circle
+                    cx={kx(nearest.d)}
+                    cy={ky(nearest.k)}
+                    r={5}
+                    fill="none"
+                    stroke="var(--text)"
+                    strokeWidth={1.8}
+                  />
                 ) : null}
               </Stage>
-              <p className="font-mono text-[12.5px]" style={{ color: "var(--muted)" }}>
+              <p
+                className="font-mono text-[12.5px]"
+                style={{ color: "var(--muted)" }}
+              >
                 dots: K at d = 0.5, 1, 2 · ring: your cursor&apos;s distance
               </p>
-              <p className="font-mono text-[12.5px] leading-relaxed" style={{ color: "var(--muted)" }}>
-                <span style={{ color: "var(--text)" }}>Worked example</span> — a = (1, 2), b = (2, 0):
-                <br />‖a − b‖² = 1² + 2² = 5
+              <p
+                className="font-mono text-[12.5px] leading-relaxed"
+                style={{ color: "var(--muted)" }}
+              >
+                <span style={{ color: "var(--text)" }}>Worked example</span> — a
+                = (1, 2), b = (2, 0):
+                <br />
+                ‖a − b‖² = 1² + 2² = 5
                 <br />K = exp(−γ·5) = exp(−{fmt(5 * gamma, 2)}) ={" "}
-                <span style={{ color: "var(--accent-2)" }}>{fmtK(exampleK)}</span>
+                <span style={{ color: "var(--accent-2)" }}>
+                  {fmtK(exampleK)}
+                </span>
               </p>
             </div>
 
             <div className="min-w-0 space-y-2">
               <div
                 className="relative aspect-square w-full overflow-hidden rounded-[var(--radius-sm)] border"
-                style={{ borderColor: "var(--line)", background: "var(--ink-2)" }}
+                style={{
+                  borderColor: "var(--line)",
+                  background: "var(--ink-2)",
+                }}
               >
-                <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden />
+                <canvas
+                  ref={canvasRef}
+                  className="absolute inset-0 h-full w-full"
+                  aria-hidden
+                />
                 <svg
                   ref={svgRef}
                   viewBox={`0 0 ${BOX} ${BOX}`}
@@ -404,7 +515,12 @@ export default function RbfSimilarity() {
 
                   {nearest ? (
                     <g pointerEvents="none">
-                      <circle cx={toPx(nearest.p.x1)} cy={toPy(nearest.p.x2)} r={2 * bubbleR} fill="url(#rbf-bubble)" />
+                      <circle
+                        cx={toPx(nearest.p.x1)}
+                        cy={toPy(nearest.p.x2)}
+                        r={2 * bubbleR}
+                        fill="url(#rbf-bubble)"
+                      />
                       <circle
                         cx={toPx(nearest.p.x1)}
                         cy={toPy(nearest.p.x2)}
@@ -417,7 +533,13 @@ export default function RbfSimilarity() {
                     </g>
                   ) : null}
 
-                  <path d={boundary} fill="none" stroke="var(--text)" strokeWidth={2.2} strokeLinecap="round" />
+                  <path
+                    d={boundary}
+                    fill="none"
+                    stroke="var(--text)"
+                    strokeWidth={2.2}
+                    strokeLinecap="round"
+                  />
 
                   {data.test.map((p, i) => (
                     <circle
@@ -453,7 +575,12 @@ export default function RbfSimilarity() {
                         stroke="var(--warn)"
                         strokeWidth={1.6}
                       />
-                      <circle cx={toPx(cursor.x1)} cy={toPy(cursor.x2)} r={3.5} fill="var(--warn)" />
+                      <circle
+                        cx={toPx(cursor.x1)}
+                        cy={toPy(cursor.x2)}
+                        r={3.5}
+                        fill="var(--warn)"
+                      />
                       <text
                         x={clamp(toPx(cursor.x1) + 10, 6, BOX - 90)}
                         y={clamp(toPy(cursor.x2) - 10, 16, BOX - 6)}
@@ -484,21 +611,37 @@ export default function RbfSimilarity() {
                 </svg>
               </div>
               <p className="text-[12.5px]" style={{ color: "var(--muted)" }}>
-                Kernel classifier (kernel ridge — same K and same Σαᵢ K(xᵢ,x) form as an SVM; here cᵢ plays αᵢyᵢ).
-                Shading = sign and confidence of f; solid line = the f = 0 boundary.
+                Kernel classifier (kernel ridge — same K and same Σαᵢ K(xᵢ,x)
+                form as an SVM; here cᵢ plays αᵢyᵢ). Shading = sign and
+                confidence of f; solid line = the f = 0 boundary.
               </p>
-              <div className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px]" style={{ color: "var(--muted)" }}>
+              <div
+                className="flex flex-wrap gap-x-4 gap-y-1 text-[12.5px]"
+                style={{ color: "var(--muted)" }}
+              >
                 <span className="flex items-center gap-1.5">
-                  <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: "var(--accent-2)" }} aria-hidden />
+                  <span
+                    className="inline-block h-2.5 w-2.5 rounded-full"
+                    style={{ background: "var(--accent-2)" }}
+                    aria-hidden
+                  />
                   class +1
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: "var(--danger)" }} aria-hidden />
+                  <span
+                    className="inline-block h-2.5 w-2.5 rounded-full"
+                    style={{ background: "var(--danger)" }}
+                    aria-hidden
+                  />
                   class −1
                 </span>
                 <span>● train (60) · ○ held-out test (60)</span>
               </div>
-              <p className="font-mono text-[12.5px]" style={{ color: nearest ? "var(--warn)" : "var(--muted-2)" }} aria-live="polite">
+              <p
+                className="font-mono text-[12.5px]"
+                style={{ color: nearest ? "var(--warn)" : "var(--muted-2)" }}
+                aria-live="polite"
+              >
                 {nearest
                   ? `cursor → nearest training point: d = ${fmt(nearest.d, 2)}, K = exp(−${fmtGamma(gamma)}·${fmt(nearest.d, 2)}²) = ${fmtK(nearest.k)}`
                   : "Hover or tap the map to see the nearest training point's similarity bubble (dashed ring = d½)."}
@@ -549,12 +692,27 @@ export default function RbfSimilarity() {
           items={[
             { label: "γ", value: fmtGamma(gamma) },
             { label: "C", value: fmtC(C) },
-            { label: "Train accuracy", value: `${fmt(trainAcc * 100, 0)}%`, tone: "good" },
-            { label: "Test accuracy", value: `${fmt(testAcc * 100, 0)}%`, tone: testAcc < 0.75 ? "warn" : "good" },
-            { label: "Train − test gap", value: fmt(gap, 2), tone: gap > 0.15 ? "danger" : "accent" },
+            {
+              label: "Train accuracy",
+              value: `${fmt(trainAcc * 100, 0)}%`,
+              tone: "good",
+            },
+            {
+              label: "Test accuracy",
+              value: `${fmt(testAcc * 100, 0)}%`,
+              tone: testAcc < 0.75 ? "warn" : "good",
+            },
+            {
+              label: "Train − test gap",
+              value: fmt(gap, 2),
+              tone: gap > 0.15 ? "danger" : "accent",
+            },
             { label: "K at d = 1", value: fmtK(kAt1) },
             { label: "Influence radius d½", value: fmt(dHalf, 2) },
-            { label: "b (vote when nothing is similar)", value: fmt(model.b, 2) },
+            {
+              label: "b (vote when nothing is similar)",
+              value: fmt(model.b, 2),
+            },
           ]}
         />
       }

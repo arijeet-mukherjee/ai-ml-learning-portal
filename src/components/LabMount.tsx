@@ -38,38 +38,135 @@ function loading(title: string) {
 }
 
 const REGISTRY: Record<LabId, ComponentType> = {
-  axis: dynamic(() => import("./labs/AxisExplorer"), { loading: loading(LABS.axis.title), ssr: false }),
-  iqr: dynamic(() => import("./labs/OutlierHunter"), { loading: loading(LABS.iqr.title), ssr: false }),
-  normal: dynamic(() => import("./labs/BellCurve"), { loading: loading(LABS.normal.title), ssr: false }),
-  bayes: dynamic(() => import("./labs/BayesPeople"), { loading: loading(LABS.bayes.title), ssr: false }),
-  vectors: dynamic(() => import("./labs/VectorPlayground"), { loading: loading(LABS.vectors.title), ssr: false }),
-  pca: dynamic(() => import("./labs/FirstComponent"), { loading: loading(LABS.pca.title), ssr: false }),
-  threshold: dynamic(() => import("./labs/ThresholdLab"), { loading: loading(LABS.threshold.title), ssr: false }),
-  gd: dynamic(() => import("./labs/GradientDescent"), { loading: loading(LABS.gd.title), ssr: false }),
-  poly: dynamic(() => import("./labs/OverfitRidge"), { loading: loading(LABS.poly.title), ssr: false }),
-  sigmoid: dynamic(() => import("./labs/LogisticOneD"), { loading: loading(LABS.sigmoid.title), ssr: false }),
-  svm: dynamic(() => import("./labs/PerceptronVsSvm"), { loading: loading(LABS.svm.title), ssr: false }),
-  kernel: dynamic(() => import("./labs/KernelTrick"), { loading: loading(LABS.kernel.title), ssr: false }),
-  darts: dynamic(() => import("./labs/BiasVarianceDarts"), { loading: loading(LABS.darts.title), ssr: false }),
-  entropy: dynamic(() => import("./labs/EntropyGain"), { loading: loading(LABS.entropy.title), ssr: false }),
-  boot: dynamic(() => import("./labs/BootstrapLab"), { loading: loading(LABS.boot.title), ssr: false }),
-  derivative: dynamic(() => import("./labs/SlopeDetective"), { loading: loading(LABS.derivative.title), ssr: false }),
-  partial: dynamic(() => import("./labs/PartialDerivatives"), { loading: loading(LABS.partial.title), ssr: false }),
-  nnplay: dynamic(() => import("./labs/NeuralPlayground"), { loading: loading(LABS.nnplay.title), ssr: false }),
-  backprop: dynamic(() => import("./labs/BackpropStepper"), { loading: loading(LABS.backprop.title), ssr: false }),
-  optimizers: dynamic(() => import("./labs/OptimizerRace"), { loading: loading(LABS.optimizers.title), ssr: false }),
-  rbf: dynamic(() => import("./labs/RbfSimilarity"), { loading: loading(LABS.rbf.title), ssr: false }),
-  treesplit: dynamic(() => import("./labs/TreeSplitter"), { loading: loading(LABS.treesplit.title), ssr: false }),
-  forest: dynamic(() => import("./labs/ForestVote"), { loading: loading(LABS.forest.title), ssr: false }),
-  algoatlas: dynamic(() => import("./labs/AlgoAtlas"), { loading: loading(LABS.algoatlas.title), ssr: false }),
+  axis: dynamic(() => import("./labs/AxisExplorer"), {
+    loading: loading(LABS.axis.title),
+    ssr: false,
+  }),
+  iqr: dynamic(() => import("./labs/OutlierHunter"), {
+    loading: loading(LABS.iqr.title),
+    ssr: false,
+  }),
+  normal: dynamic(() => import("./labs/BellCurve"), {
+    loading: loading(LABS.normal.title),
+    ssr: false,
+  }),
+  bayes: dynamic(() => import("./labs/BayesPeople"), {
+    loading: loading(LABS.bayes.title),
+    ssr: false,
+  }),
+  vectors: dynamic(() => import("./labs/VectorPlayground"), {
+    loading: loading(LABS.vectors.title),
+    ssr: false,
+  }),
+  pca: dynamic(() => import("./labs/FirstComponent"), {
+    loading: loading(LABS.pca.title),
+    ssr: false,
+  }),
+  threshold: dynamic(() => import("./labs/ThresholdLab"), {
+    loading: loading(LABS.threshold.title),
+    ssr: false,
+  }),
+  gd: dynamic(() => import("./labs/GradientDescent"), {
+    loading: loading(LABS.gd.title),
+    ssr: false,
+  }),
+  poly: dynamic(() => import("./labs/OverfitRidge"), {
+    loading: loading(LABS.poly.title),
+    ssr: false,
+  }),
+  sigmoid: dynamic(() => import("./labs/LogisticOneD"), {
+    loading: loading(LABS.sigmoid.title),
+    ssr: false,
+  }),
+  svm: dynamic(() => import("./labs/PerceptronVsSvm"), {
+    loading: loading(LABS.svm.title),
+    ssr: false,
+  }),
+  kernel: dynamic(() => import("./labs/KernelTrick"), {
+    loading: loading(LABS.kernel.title),
+    ssr: false,
+  }),
+  darts: dynamic(() => import("./labs/BiasVarianceDarts"), {
+    loading: loading(LABS.darts.title),
+    ssr: false,
+  }),
+  entropy: dynamic(() => import("./labs/EntropyGain"), {
+    loading: loading(LABS.entropy.title),
+    ssr: false,
+  }),
+  boot: dynamic(() => import("./labs/BootstrapLab"), {
+    loading: loading(LABS.boot.title),
+    ssr: false,
+  }),
+  derivative: dynamic(() => import("./labs/SlopeDetective"), {
+    loading: loading(LABS.derivative.title),
+    ssr: false,
+  }),
+  partial: dynamic(() => import("./labs/PartialDerivatives"), {
+    loading: loading(LABS.partial.title),
+    ssr: false,
+  }),
+  nnplay: dynamic(() => import("./labs/NeuralPlayground"), {
+    loading: loading(LABS.nnplay.title),
+    ssr: false,
+  }),
+  backprop: dynamic(() => import("./labs/BackpropStepper"), {
+    loading: loading(LABS.backprop.title),
+    ssr: false,
+  }),
+  optimizers: dynamic(() => import("./labs/OptimizerRace"), {
+    loading: loading(LABS.optimizers.title),
+    ssr: false,
+  }),
+  rbf: dynamic(() => import("./labs/RbfSimilarity"), {
+    loading: loading(LABS.rbf.title),
+    ssr: false,
+  }),
+  treesplit: dynamic(() => import("./labs/TreeSplitter"), {
+    loading: loading(LABS.treesplit.title),
+    ssr: false,
+  }),
+  forest: dynamic(() => import("./labs/ForestVote"), {
+    loading: loading(LABS.forest.title),
+    ssr: false,
+  }),
+  algoatlas: dynamic(() => import("./labs/AlgoAtlas"), {
+    loading: loading(LABS.algoatlas.title),
+    ssr: false,
+  }),
+  convolve: dynamic(() => import("./labs/ConvolutionExplorer"), {
+    loading: loading(LABS.convolve.title),
+    ssr: false,
+  }),
+  convshape: dynamic(() => import("./labs/ConvShapeCalculator"), {
+    loading: loading(LABS.convshape.title),
+    ssr: false,
+  }),
+  dropout: dynamic(() => import("./labs/DropoutGrid"), {
+    loading: loading(LABS.dropout.title),
+    ssr: false,
+  }),
+  schedulers: dynamic(() => import("./labs/SchedulerCurves"), {
+    loading: loading(LABS.schedulers.title),
+    ssr: false,
+  }),
 };
 
-export default function LabMount({ lab, caption }: { lab: LabId; caption?: string }) {
+export default function LabMount({
+  lab,
+  caption,
+}: {
+  lab: LabId;
+  caption?: string;
+}) {
   const Lab = REGISTRY[lab];
   return (
     <div className="not-prose">
       {caption ? (
-        <p className="mt-6 mb-0 text-[14.5px]" style={{ color: "var(--muted)" }}>
+        <p
+          className="mt-6 mb-0 text-[14.5px]"
+          style={{ color: "var(--muted)" }}
+        >
           {caption}
         </p>
       ) : null}

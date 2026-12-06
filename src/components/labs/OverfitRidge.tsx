@@ -37,7 +37,9 @@ function fit(train: Pt[], degree: number, lambda: number): number[] {
   const n = degree + 1;
   const X = train.map((p) => Array.from({ length: n }, (_, j) => p.x ** j));
   const XtX = Array.from({ length: n }, (_, a) =>
-    Array.from({ length: n }, (_, b) => X.reduce((acc, row) => acc + row[a] * row[b], 0)),
+    Array.from({ length: n }, (_, b) =>
+      X.reduce((acc, row) => acc + row[a] * row[b], 0),
+    ),
   );
   // Ridge shrinks the slopes, never the intercept.
   for (let j = 1; j < n; j++) XtX[j][j] += lambda;
@@ -87,7 +89,9 @@ export default function OverfitRidge() {
     const pts: string[] = [];
     for (let i = 0; i <= 160; i++) {
       const x = -1.08 + (2.16 * i) / 160;
-      pts.push(`${i === 0 ? "M" : "L"}${sx(x).toFixed(2)},${sy(TRUE(x)).toFixed(2)}`);
+      pts.push(
+        `${i === 0 ? "M" : "L"}${sx(x).toFixed(2)},${sy(TRUE(x)).toFixed(2)}`,
+      );
     }
     return pts.join(" ");
   }, []);
@@ -108,9 +112,26 @@ export default function OverfitRidge() {
           viewBox={`0 0 ${W} ${H}`}
           label={`A degree ${degree} polynomial fitted to 12 training points with Ridge penalty ${fmt(lambda, 6)}`}
         >
-          <line x1={PAD} x2={W - PAD} y1={sy(0)} y2={sy(0)} stroke="var(--line)" />
-          <path d={truth} fill="none" stroke="var(--muted-2)" strokeWidth="1.5" strokeDasharray="5 4" />
-          <path d={curve} fill="none" stroke="var(--accent)" strokeWidth="2.5" />
+          <line
+            x1={PAD}
+            x2={W - PAD}
+            y1={sy(0)}
+            y2={sy(0)}
+            stroke="var(--line)"
+          />
+          <path
+            d={truth}
+            fill="none"
+            stroke="var(--muted-2)"
+            strokeWidth="1.5"
+            strokeDasharray="5 4"
+          />
+          <path
+            d={curve}
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="2.5"
+          />
 
           {test.map((p, i) => (
             <circle
@@ -124,10 +145,22 @@ export default function OverfitRidge() {
             />
           ))}
           {train.map((p, i) => (
-            <circle key={`tr-${i}`} cx={sx(p.x)} cy={sy(p.y)} r="4.5" fill="var(--accent-2)" />
+            <circle
+              key={`tr-${i}`}
+              cx={sx(p.x)}
+              cy={sy(p.y)}
+              r="4.5"
+              fill="var(--accent-2)"
+            />
           ))}
 
-          <text x={PAD} y={18} fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+          <text
+            x={PAD}
+            y={18}
+            fontSize="11"
+            fontFamily="monospace"
+            fill="var(--muted-2)"
+          >
             filled = train · hollow = test · dashed = the true function
           </text>
         </Stage>
@@ -166,7 +199,10 @@ export default function OverfitRidge() {
               value: fmt(gap, 4),
               tone: gap > 0.1 ? "danger" : "good",
             },
-            { label: "‖w‖ (slopes)", value: normW > 999 ? normW.toExponential(2) : fmt(normW, 2) },
+            {
+              label: "‖w‖ (slopes)",
+              value: normW > 999 ? normW.toExponential(2) : fmt(normW, 2),
+            },
             { label: "Weights fitted", value: `${w.length}` },
             {
               label: "Diagnosis",

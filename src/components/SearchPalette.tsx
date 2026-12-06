@@ -18,6 +18,8 @@ import { asset } from "@/lib/basePath";
  */
 interface Doc {
   id: string;
+  /** Where this result navigates to, built by the index generator. */
+  href: string;
   chapterSlug: string;
   chapterTitle: string;
   sectionId: string;
@@ -78,6 +80,7 @@ export default function SearchPalette({
     const ms = new MiniSearch<Doc>({
       fields: ["sectionTitle", "chapterTitle", "moduleTitle", "text"],
       storeFields: [
+        "href",
         "chapterSlug",
         "chapterTitle",
         "sectionId",
@@ -89,6 +92,16 @@ export default function SearchPalette({
         "kinds",
         "text",
       ],
+      /**
+       * A notebook document's sectionTitle is "Cell 31", which tokenises to the
+       * bare number 31 — so searching "99.31" was matching cell numbers instead
+       * of the figure in the output. Keep the title for display, drop it from
+       * the index.
+       */
+      extractField: (doc, fieldName) =>
+        fieldName === "sectionTitle" && doc.kinds?.includes("notebook")
+          ? ""
+          : (doc as unknown as Record<string, string>)[fieldName],
       searchOptions: {
         prefix: true,
         fuzzy: 0.2,
@@ -101,7 +114,14 @@ export default function SearchPalette({
 
   const results = useMemo(() => {
     if (!engine || query.trim().length < 2) return [];
-    return engine.search(query).slice(0, 24) as (SearchResult & Doc)[];
+    // A query that is mostly digits is a figure the reader remembers — 99.31,
+    // 36.8, 1.1328. Fuzzy matching turns those into unrelated numbers, so exact
+    // matching only.
+    const numeric = /^[\d.,%\s-]+$/.test(query.trim());
+    return engine.search(query, {
+      prefix: !numeric,
+      fuzzy: numeric ? false : 0.2,
+    }).slice(0, 24) as (SearchResult & Doc)[];
   }, [engine, query]);
 
   // Group by module so results read as "where in the course is this".
@@ -121,7 +141,7 @@ export default function SearchPalette({
   const go = (r: Doc) => {
     onClose();
     setQuery("");
-    router.push(`/learn/${r.chapterSlug}#${r.sectionId}`);
+    router.push(r.href);
   };
 
   if (!open) return null;
@@ -136,7 +156,9 @@ export default function SearchPalette({
     }
     const start = Math.max(0, at - 50);
     const raw = r.text.slice(start, start + 190);
-    return (start ? "..." : "") + raw + (r.text.length > start + 190 ? "..." : "");
+    return (
+      (start ? "..." : "") + raw + (r.text.length > start + 190 ? "..." : "")
+    );
   };
 
   return (
@@ -148,12 +170,17 @@ export default function SearchPalette({
     >
       <div
         className="absolute inset-0"
-        style={{ background: "color-mix(in srgb, var(--ink) 72%, transparent)" }}
+        style={{
+          background: "color-mix(in srgb, var(--ink) 72%, transparent)",
+        }}
         onClick={onClose}
       />
       <div
         className="relative w-full max-w-[640px] overflow-hidden rounded-[var(--radius)] border shadow-[var(--shadow-2)]"
-        style={{ borderColor: "var(--line-strong)", background: "var(--panel)" }}
+        style={{
+          borderColor: "var(--line-strong)",
+          background: "var(--panel)",
+        }}
       >
         <input
           ref={inputRef}
@@ -184,20 +211,32 @@ export default function SearchPalette({
 
         <div className="max-h-[56vh] overflow-y-auto">
           {error ? (
-            <p className="px-4 py-6 text-[14px]" style={{ color: "var(--danger)" }}>
+            <p
+              className="px-4 py-6 text-[14px]"
+              style={{ color: "var(--danger)" }}
+            >
               {error}
             </p>
           ) : !docs ? (
-            <p className="px-4 py-6 text-[14px]" style={{ color: "var(--muted-2)" }}>
+            <p
+              className="px-4 py-6 text-[14px]"
+              style={{ color: "var(--muted-2)" }}
+            >
               Loading the index...
             </p>
           ) : query.trim().length < 2 ? (
-            <p className="px-4 py-6 text-[14px]" style={{ color: "var(--muted-2)" }}>
-              Type at least two characters. Try <code>bayes</code>, <code>hinge</code>,{" "}
-              <code>36.8</code> or <code>loc vs iloc</code>.
+            <p
+              className="px-4 py-6 text-[14px]"
+              style={{ color: "var(--muted-2)" }}
+            >
+              Type at least two characters. Try <code>bayes</code>,{" "}
+              <code>hinge</code>, <code>36.8</code> or <code>loc vs iloc</code>.
             </p>
           ) : !flat.length ? (
-            <p className="px-4 py-6 text-[14px]" style={{ color: "var(--muted-2)" }}>
+            <p
+              className="px-4 py-6 text-[14px]"
+              style={{ color: "var(--muted-2)" }}
+            >
               Nothing matched &ldquo;{query}&rdquo;.
             </p>
           ) : (
@@ -212,7 +251,8 @@ export default function SearchPalette({
                 {rs.map((r) => {
                   const idx = flat.indexOf(r);
                   const Icon =
-                    KIND_ICON[r.kinds[0]] ?? (r.sectionKind === "recap" ? Hash : FileText);
+                    KIND_ICON[r.kinds[0]] ??
+                    (r.sectionKind === "recap" ? Hash : FileText);
                   return (
                     <button
                       key={r.id}
@@ -221,7 +261,8 @@ export default function SearchPalette({
                       onMouseEnter={() => setActive(idx)}
                       className="flex w-full items-start gap-3 px-4 py-2.5 text-left"
                       style={{
-                        background: idx === active ? "var(--accent-soft)" : "transparent",
+                        background:
+                          idx === active ? "var(--accent-soft)" : "transparent",
                       }}
                     >
                       <Icon
@@ -233,7 +274,10 @@ export default function SearchPalette({
                       <span className="min-w-0">
                         <span className="block truncate text-[14.5px] font-medium">
                           {r.sectionTitle}
-                          <span className="ml-2 font-normal" style={{ color: "var(--muted-2)" }}>
+                          <span
+                            className="ml-2 font-normal"
+                            style={{ color: "var(--muted-2)" }}
+                          >
                             {r.chapterTitle}
                           </span>
                         </span>
@@ -264,7 +308,9 @@ export default function SearchPalette({
           <span>up/down move</span>
           <span>enter open</span>
           <span>esc close</span>
-          {docs ? <span className="ml-auto">{docs.length} sections indexed</span> : null}
+          {docs ? (
+            <span className="ml-auto">{docs.length} sections indexed</span>
+          ) : null}
         </div>
       </div>
     </div>

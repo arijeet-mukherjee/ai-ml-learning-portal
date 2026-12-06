@@ -27,7 +27,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
 
-    const drawer = drawerFor !== null && drawerFor === pathname;
+  const drawer = drawerFor !== null && drawerFor === pathname;
   const setDrawer = useCallback(
     (open: boolean) => setDrawerFor(open ? pathname : null),
     [pathname],
@@ -41,8 +41,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     const y = window.scrollY + 90;
     const idx = headings.findIndex((h) => h.offsetTop > y + 2);
     const currentIdx = idx === -1 ? headings.length - 1 : Math.max(0, idx - 1);
-    const target = headings[Math.min(headings.length - 1, Math.max(0, currentIdx + dir))];
-    if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: "smooth" });
+    const target =
+      headings[Math.min(headings.length - 1, Math.max(0, currentIdx + dir))];
+    if (target)
+      window.scrollTo({ top: target.offsetTop - 80, behavior: "smooth" });
   }, []);
 
   useEffect(() => {
@@ -128,10 +130,17 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Mobile drawer */}
       {drawer ? (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Course contents">
+        <div
+          className="fixed inset-0 z-50 lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Course contents"
+        >
           <div
             className="absolute inset-0"
-            style={{ background: "color-mix(in srgb, var(--ink) 70%, transparent)" }}
+            style={{
+              background: "color-mix(in srgb, var(--ink) 70%, transparent)",
+            }}
             onClick={() => setDrawer(false)}
           />
           <div
@@ -144,7 +153,13 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 onClick={() => setDrawer(false)}
                 aria-label="Close course contents"
                 className="inline-flex shrink-0 h-9 w-9 items-center justify-center rounded-md"
-                style={{ width: 36, height: 36, minWidth: 36, maxWidth: 36, color: "var(--muted)" }}
+                style={{
+                  width: 36,
+                  height: 36,
+                  minWidth: 36,
+                  maxWidth: 36,
+                  color: "var(--muted)",
+                }}
               >
                 <X size={18} aria-hidden />
               </button>

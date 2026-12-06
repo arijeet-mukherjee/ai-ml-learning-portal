@@ -34,8 +34,24 @@ const SEED = 5;
 const N_POINTS = 40;
 
 const FEAT = [
-  { name: "tenure (months)", short: "tenure", min: 0, max: 72, pre: "", ticks: [0, 12, 24, 36, 48, 60, 72], def: 24 },
-  { name: "monthly charge ($)", short: "charge", min: 20, max: 120, pre: "$", ticks: [20, 40, 60, 80, 100, 120], def: 70 },
+  {
+    name: "tenure (months)",
+    short: "tenure",
+    min: 0,
+    max: 72,
+    pre: "",
+    ticks: [0, 12, 24, 36, 48, 60, 72],
+    def: 24,
+  },
+  {
+    name: "monthly charge ($)",
+    short: "charge",
+    min: 20,
+    max: 120,
+    pre: "$",
+    ticks: [20, 40, 60, 80, 100, 120],
+    def: 70,
+  },
 ] as const;
 
 const DEFAULTS = {
@@ -104,14 +120,25 @@ function scoreSplit(pts: Pt[], f: Feat, t: number, crit: Crit): SplitScore {
   const iL = impurity(left, crit);
   const iR = impurity(right, crit);
   const weighted = n ? (L.length / n) * iL + (R.length / n) * iR : 0;
-  return { left, right, nL: L.length, nR: R.length, iP, iL, iR, weighted, gain: iP - weighted };
+  return {
+    left,
+    right,
+    nL: L.length,
+    nR: R.length,
+    iP,
+    iL,
+    iR,
+    weighted,
+    gain: iP - weighted,
+  };
 }
 
 /** Midpoints between consecutive distinct values of one feature. */
 function candidateThresholds(pts: Pt[], f: Feat): number[] {
   const vals = [...new Set(pts.map((p) => p.v[f]))].sort((a, b) => a - b);
   const out: number[] = [];
-  for (let i = 0; i + 1 < vals.length; i++) out.push((vals[i] + vals[i + 1]) / 2);
+  for (let i = 0; i + 1 < vals.length; i++)
+    out.push((vals[i] + vals[i + 1]) / 2);
   return out;
 }
 
@@ -122,7 +149,12 @@ interface Best {
 }
 
 /** Greedy search: every feature × every midpoint; first strictly-better wins ties. */
-function bestSplit(pts: Pt[], crit: Crit, minLeaf: number, feats: Feat[] = [0, 1]): Best | null {
+function bestSplit(
+  pts: Pt[],
+  crit: Crit,
+  minLeaf: number,
+  feats: Feat[] = [0, 1],
+): Best | null {
   let best: Best | null = null;
   for (const f of feats) {
     for (const t of candidateThresholds(pts, f)) {
@@ -145,31 +177,64 @@ interface TNode {
   right?: TNode;
 }
 
-function growTree(pts: Pt[], crit: Crit, maxDepth: number, minLeaf: number): TNode {
-  const rec = (sub: Pt[], depth: number, id: string, bounds: TNode["bounds"]): TNode => {
+function growTree(
+  pts: Pt[],
+  crit: Crit,
+  maxDepth: number,
+  minLeaf: number,
+): TNode {
+  const rec = (
+    sub: Pt[],
+    depth: number,
+    id: string,
+    bounds: TNode["bounds"],
+  ): TNode => {
     const counts = countClasses(sub);
-    const node: TNode = { id, depth, counts, imp: impurity(counts, crit), bounds };
+    const node: TNode = {
+      id,
+      depth,
+      counts,
+      imp: impurity(counts, crit),
+      bounds,
+    };
     if (depth >= maxDepth || counts[0] === 0 || counts[1] === 0) return node;
     const b = bestSplit(sub, crit, minLeaf);
     if (!b) return node;
     node.split = b;
     const [x0, x1, y0, y1] = bounds;
-    const lb: TNode["bounds"] = b.f === 0 ? [x0, b.t, y0, y1] : [x0, x1, y0, b.t];
-    const rb: TNode["bounds"] = b.f === 0 ? [b.t, x1, y0, y1] : [x0, x1, b.t, y1];
-    node.left = rec(sub.filter((p) => p.v[b.f] < b.t), depth + 1, `${id}L`, lb);
-    node.right = rec(sub.filter((p) => p.v[b.f] >= b.t), depth + 1, `${id}R`, rb);
+    const lb: TNode["bounds"] =
+      b.f === 0 ? [x0, b.t, y0, y1] : [x0, x1, y0, b.t];
+    const rb: TNode["bounds"] =
+      b.f === 0 ? [b.t, x1, y0, y1] : [x0, x1, b.t, y1];
+    node.left = rec(
+      sub.filter((p) => p.v[b.f] < b.t),
+      depth + 1,
+      `${id}L`,
+      lb,
+    );
+    node.right = rec(
+      sub.filter((p) => p.v[b.f] >= b.t),
+      depth + 1,
+      `${id}R`,
+      rb,
+    );
     return node;
   };
   return rec(pts, 0, "", [FEAT[0].min, FEAT[0].max, FEAT[1].min, FEAT[1].max]);
 }
 
 function allNodes(n: TNode): TNode[] {
-  return n.left && n.right ? [n, ...allNodes(n.left), ...allNodes(n.right)] : [n];
+  return n.left && n.right
+    ? [n, ...allNodes(n.left), ...allNodes(n.right)]
+    : [n];
 }
 const leavesOf = (n: TNode) => allNodes(n).filter((x) => !x.split);
 
 function trainAccuracy(tree: TNode, total: number): number {
-  return leavesOf(tree).reduce((a, l) => a + Math.max(l.counts[0], l.counts[1]), 0) / total;
+  return (
+    leavesOf(tree).reduce((a, l) => a + Math.max(l.counts[0], l.counts[1]), 0) /
+    total
+  );
 }
 
 const tLabel = (f: Feat, t: number) =>
@@ -184,8 +249,10 @@ const PL = 46;
 const PR = 12;
 const PT = 28;
 const PB = 42;
-const sx = (v: number) => PL + ((v - FEAT[0].min) / (FEAT[0].max - FEAT[0].min)) * (SW - PL - PR);
-const sy = (v: number) => SH - PB - ((v - FEAT[1].min) / (FEAT[1].max - FEAT[1].min)) * (SH - PT - PB);
+const sx = (v: number) =>
+  PL + ((v - FEAT[0].min) / (FEAT[0].max - FEAT[0].min)) * (SW - PL - PR);
+const sy = (v: number) =>
+  SH - PB - ((v - FEAT[1].min) / (FEAT[1].max - FEAT[1].min)) * (SH - PT - PB);
 const STAY = "var(--accent-2)";
 const CHURN = "var(--danger)";
 
@@ -204,7 +271,14 @@ function Marker({ p }: { p: Pt }) {
       strokeWidth="1.2"
     />
   ) : (
-    <circle cx={x} cy={y} r="5" fill={STAY} stroke="var(--ink-2)" strokeWidth="1.2" />
+    <circle
+      cx={x}
+      cy={y}
+      r="5"
+      fill={STAY}
+      stroke="var(--ink-2)"
+      strokeWidth="1.2"
+    />
   );
 }
 
@@ -213,21 +287,53 @@ function Axes() {
     <g>
       {FEAT[0].ticks.map((t) => (
         <g key={`x${t}`}>
-          <line x1={sx(t)} x2={sx(t)} y1={PT} y2={SH - PB} stroke="var(--line)" />
-          <text x={sx(t)} y={SH - PB + 15} textAnchor="middle" fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+          <line
+            x1={sx(t)}
+            x2={sx(t)}
+            y1={PT}
+            y2={SH - PB}
+            stroke="var(--line)"
+          />
+          <text
+            x={sx(t)}
+            y={SH - PB + 15}
+            textAnchor="middle"
+            fontSize="11"
+            fontFamily="monospace"
+            fill="var(--muted-2)"
+          >
             {t}
           </text>
         </g>
       ))}
       {FEAT[1].ticks.map((t) => (
         <g key={`y${t}`}>
-          <line x1={PL} x2={SW - PR} y1={sy(t)} y2={sy(t)} stroke="var(--line)" />
-          <text x={PL - 6} y={sy(t) + 4} textAnchor="end" fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+          <line
+            x1={PL}
+            x2={SW - PR}
+            y1={sy(t)}
+            y2={sy(t)}
+            stroke="var(--line)"
+          />
+          <text
+            x={PL - 6}
+            y={sy(t) + 4}
+            textAnchor="end"
+            fontSize="11"
+            fontFamily="monospace"
+            fill="var(--muted-2)"
+          >
             {t}
           </text>
         </g>
       ))}
-      <text x={(PL + SW - PR) / 2} y={SH - 8} textAnchor="middle" fontSize="11.5" fill="var(--muted)">
+      <text
+        x={(PL + SW - PR) / 2}
+        y={SH - 8}
+        textAnchor="middle"
+        fontSize="11.5"
+        fill="var(--muted)"
+      >
         tenure (months) →
       </text>
       <text
@@ -244,9 +350,27 @@ function Axes() {
   );
 }
 
-function Counts({ c, x, y, anchor = "middle", size = 11.5 }: { c: [number, number]; x: number; y: number; anchor?: "middle" | "start"; size?: number }) {
+function Counts({
+  c,
+  x,
+  y,
+  anchor = "middle",
+  size = 11.5,
+}: {
+  c: [number, number];
+  x: number;
+  y: number;
+  anchor?: "middle" | "start";
+  size?: number;
+}) {
   return (
-    <text x={x} y={y} textAnchor={anchor} fontSize={size} fontFamily="monospace">
+    <text
+      x={x}
+      y={y}
+      textAnchor={anchor}
+      fontSize={size}
+      fontFamily="monospace"
+    >
       <tspan fill={STAY}>{c[0]} stay</tspan>
       <tspan fill="var(--muted-2)"> · </tspan>
       <tspan fill={CHURN}>{c[1]} churn</tspan>
@@ -266,7 +390,11 @@ interface Placed {
   y: number;
 }
 
-function layoutTree(root: TNode): { placed: Placed[]; width: number; height: number } {
+function layoutTree(root: TNode): {
+  placed: Placed[];
+  width: number;
+  height: number;
+} {
   const leaves = leavesOf(root);
   const width = Math.max(620, leaves.length * SLOT + 16);
   const offset = (width - leaves.length * SLOT) / 2;
@@ -284,7 +412,11 @@ function layoutTree(root: TNode): { placed: Placed[]; width: number; height: num
   const nodes = allNodes(root);
   const maxD = nodes.reduce((m, n) => Math.max(m, n.depth), 0);
   return {
-    placed: nodes.map((node) => ({ node, x: pos.get(node.id) ?? 0, y: 16 + node.depth * LEVEL_H })),
+    placed: nodes.map((node) => ({
+      node,
+      x: pos.get(node.id) ?? 0,
+      y: 16 + node.depth * LEVEL_H,
+    })),
     width,
     height: 16 + maxD * LEVEL_H + BOX_H + 14,
   };
@@ -333,30 +465,46 @@ export default function TreeSplitter() {
   };
 
   /* ---- mode 1: one split ---- */
-  const score = useMemo(() => scoreSplit(points, feat, threshold, crit), [points, feat, threshold, crit]);
-  const bestHere = useMemo(() => bestSplit(points, crit, 1, [feat]), [points, crit, feat]);
+  const score = useMemo(
+    () => scoreSplit(points, feat, threshold, crit),
+    [points, feat, threshold, crit],
+  );
+  const bestHere = useMemo(
+    () => bestSplit(points, crit, 1, [feat]),
+    [points, crit, feat],
+  );
   const bestAny = useMemo(() => bestSplit(points, crit, 1), [points, crit]);
   const curve = useMemo(() => {
     const { min, max } = FEAT[feat];
     const out: { t: number; g: number }[] = [];
-    for (let t = min; t <= max + 1e-9; t += 0.5) out.push({ t, g: scoreSplit(points, feat, t, crit).gain });
+    for (let t = min; t <= max + 1e-9; t += 0.5)
+      out.push({ t, g: scoreSplit(points, feat, t, crit).gain });
     return out;
   }, [points, feat, crit]);
 
   /* ---- mode 2: greedy tree ---- */
-  const tree = useMemo(() => growTree(points, crit, depth, minLeaf), [points, crit, depth, minLeaf]);
+  const tree = useMemo(
+    () => growTree(points, crit, depth, minLeaf),
+    [points, crit, depth, minLeaf],
+  );
   const prevTree = useMemo(
     () => growTree(points, crit, Math.min(anim.from, depth), minLeaf),
     [points, crit, anim.from, depth, minLeaf],
   );
   const leaves = leavesOf(tree);
   const acc = trainAccuracy(tree, points.length);
-  const pureLeaves = leaves.filter((l) => l.counts[0] === 0 || l.counts[1] === 0).length;
+  const pureLeaves = leaves.filter(
+    (l) => l.counts[0] === 0 || l.counts[1] === 0,
+  ).length;
   const byDepth = useMemo(
     () =>
       [0, 1, 2, 3, 4, 5].map((d) => {
         const t = growTree(points, crit, d, minLeaf);
-        return { d, acc: trainAccuracy(t, points.length), leaves: leavesOf(t).length };
+        return {
+          d,
+          acc: trainAccuracy(t, points.length),
+          leaves: leavesOf(t).length,
+        };
       }),
     [points, crit, minLeaf],
   );
@@ -366,7 +514,10 @@ export default function TreeSplitter() {
   const fade = (n: TNode) => (isNew(n) ? progress : 1);
 
   /* ---- pointer: drag the threshold on the scatter, or click the curve ---- */
-  const setFromPointer = (e: ReactPointerEvent<SVGSVGElement>, kind: "scatter" | "curve") => {
+  const setFromPointer = (
+    e: ReactPointerEvent<SVGSVGElement>,
+    kind: "scatter" | "curve",
+  ) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const f = FEAT[feat];
     let v: number;
@@ -410,7 +561,15 @@ export default function TreeSplitter() {
           ? `Scatter of 40 customers split at ${f.short} < ${tLabel(feat, threshold)}`
           : `Scatter of 40 customers carved into ${leaves.length} boxes by a depth-${depth} tree`
       }
-      style={{ touchAction: mode === "score" ? "none" : "manipulation", cursor: mode === "score" ? (feat === 0 ? "ew-resize" : "ns-resize") : "default" }}
+      style={{
+        touchAction: mode === "score" ? "none" : "manipulation",
+        cursor:
+          mode === "score"
+            ? feat === 0
+              ? "ew-resize"
+              : "ns-resize"
+            : "default",
+      }}
       onPointerDown={(e) => {
         if (mode !== "score") return;
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -426,13 +585,37 @@ export default function TreeSplitter() {
       {mode === "score" ? (
         feat === 0 ? (
           <>
-            <rect x={PL} y={PT} width={Math.max(0, lineX - PL)} height={SH - PT - PB} fill="var(--accent-soft)" />
-            <rect x={lineX} y={PT} width={Math.max(0, SW - PR - lineX)} height={SH - PT - PB} fill="var(--violet-soft)" />
+            <rect
+              x={PL}
+              y={PT}
+              width={Math.max(0, lineX - PL)}
+              height={SH - PT - PB}
+              fill="var(--accent-soft)"
+            />
+            <rect
+              x={lineX}
+              y={PT}
+              width={Math.max(0, SW - PR - lineX)}
+              height={SH - PT - PB}
+              fill="var(--violet-soft)"
+            />
           </>
         ) : (
           <>
-            <rect x={PL} y={lineY} width={SW - PL - PR} height={Math.max(0, SH - PB - lineY)} fill="var(--accent-soft)" />
-            <rect x={PL} y={PT} width={SW - PL - PR} height={Math.max(0, lineY - PT)} fill="var(--violet-soft)" />
+            <rect
+              x={PL}
+              y={lineY}
+              width={SW - PL - PR}
+              height={Math.max(0, SH - PB - lineY)}
+              fill="var(--accent-soft)"
+            />
+            <rect
+              x={PL}
+              y={PT}
+              width={SW - PL - PR}
+              height={Math.max(0, lineY - PT)}
+              fill="var(--violet-soft)"
+            />
           </>
         )
       ) : (
@@ -456,16 +639,48 @@ export default function TreeSplitter() {
               const k = n.depth >= anim.from ? progress : 1;
               const ln =
                 s.f === 0
-                  ? { x1: sx(s.t), x2: sx(s.t), y1: sy(y0), y2: sy(y0) + (sy(y1) - sy(y0)) * k }
-                  : { x1: sx(x0), x2: sx(x0) + (sx(x1) - sx(x0)) * k, y1: sy(s.t), y2: sy(s.t) };
-              return <line key={`s${n.id}`} {...ln} stroke="var(--text)" strokeOpacity="0.7" strokeWidth={n.depth === 0 ? 2.4 : 1.6} />;
+                  ? {
+                      x1: sx(s.t),
+                      x2: sx(s.t),
+                      y1: sy(y0),
+                      y2: sy(y0) + (sy(y1) - sy(y0)) * k,
+                    }
+                  : {
+                      x1: sx(x0),
+                      x2: sx(x0) + (sx(x1) - sx(x0)) * k,
+                      y1: sy(s.t),
+                      y2: sy(s.t),
+                    };
+              return (
+                <line
+                  key={`s${n.id}`}
+                  {...ln}
+                  stroke="var(--text)"
+                  strokeOpacity="0.7"
+                  strokeWidth={n.depth === 0 ? 2.4 : 1.6}
+                />
+              );
             })
         : null}
 
       {mode === "score" && feat === 1 ? (
         <g>
-            {SH - PB - lineY > 20 ? <Tag x={SW - PR - 24} y={lineY + 16} text={`yes ↓ < ${tLabel(1, threshold)}`} color="var(--accent)" /> : null}
-            {lineY - PT > 20 ? <Tag x={SW - PR - 24} y={lineY - 9} text="no ↑" color="var(--violet)" /> : null}
+          {SH - PB - lineY > 20 ? (
+            <Tag
+              x={SW - PR - 24}
+              y={lineY + 16}
+              text={`yes ↓ < ${tLabel(1, threshold)}`}
+              color="var(--accent)"
+            />
+          ) : null}
+          {lineY - PT > 20 ? (
+            <Tag
+              x={SW - PR - 24}
+              y={lineY - 9}
+              text="no ↑"
+              color="var(--violet)"
+            />
+          ) : null}
         </g>
       ) : null}
 
@@ -476,22 +691,49 @@ export default function TreeSplitter() {
       {mode === "score" ? (
         feat === 0 ? (
           <g>
-            <line x1={lineX} x2={lineX} y1={PT - 13} y2={SH - PB} stroke="var(--warn)" strokeWidth="2.5" />
+            <line
+              x1={lineX}
+              x2={lineX}
+              y1={PT - 13}
+              y2={SH - PB}
+              stroke="var(--warn)"
+              strokeWidth="2.5"
+            />
             <circle cx={lineX} cy={PT - 13} r="6" fill="var(--warn)" />
             {lineX - PL > 64 ? (
-              <text x={lineX - 12} y={PT - 9} textAnchor="end" fontSize="11.5" fontFamily="monospace" fill="var(--accent)">
+              <text
+                x={lineX - 12}
+                y={PT - 9}
+                textAnchor="end"
+                fontSize="11.5"
+                fontFamily="monospace"
+                fill="var(--accent)"
+              >
                 yes ← &lt; {tLabel(0, threshold)}
               </text>
             ) : null}
             {SW - PR - lineX > 44 ? (
-              <text x={lineX + 12} y={PT - 9} fontSize="11.5" fontFamily="monospace" fill="var(--violet)">
+              <text
+                x={lineX + 12}
+                y={PT - 9}
+                fontSize="11.5"
+                fontFamily="monospace"
+                fill="var(--violet)"
+              >
                 ≥ → no
               </text>
             ) : null}
           </g>
         ) : (
           <g>
-            <line x1={PL} x2={SW - PR} y1={lineY} y2={lineY} stroke="var(--warn)" strokeWidth="2.5" />
+            <line
+              x1={PL}
+              x2={SW - PR}
+              y1={lineY}
+              y2={lineY}
+              stroke="var(--warn)"
+              strokeWidth="2.5"
+            />
             <circle cx={SW - PR - 10} cy={lineY} r="6" fill="var(--warn)" />
           </g>
         )
@@ -501,13 +743,39 @@ export default function TreeSplitter() {
 
   const splitPanel = (
     <div className="space-y-2">
-      <svg viewBox="0 0 400 206" className="block h-auto w-full" role="img" aria-label={`Parent node and two children; gain ${fmt(score.gain, 3)}`}>
-        <rect x="110" y="6" width="180" height="56" rx="8" fill="var(--panel-2)" stroke="var(--line-strong)" />
-        <text x="200" y="24" textAnchor="middle" fontSize="11.5" fill="var(--muted)">
+      <svg
+        viewBox="0 0 400 206"
+        className="block h-auto w-full"
+        role="img"
+        aria-label={`Parent node and two children; gain ${fmt(score.gain, 3)}`}
+      >
+        <rect
+          x="110"
+          y="6"
+          width="180"
+          height="56"
+          rx="8"
+          fill="var(--panel-2)"
+          stroke="var(--line-strong)"
+        />
+        <text
+          x="200"
+          y="24"
+          textAnchor="middle"
+          fontSize="11.5"
+          fill="var(--muted)"
+        >
           parent · all {points.length}
         </text>
         <Counts c={countClasses(points)} x={200} y={40} />
-        <text x="200" y="55" textAnchor="middle" fontSize="11.5" fontFamily="monospace" fill="var(--text)">
+        <text
+          x="200"
+          y="55"
+          textAnchor="middle"
+          fontSize="11.5"
+          fontFamily="monospace"
+          fill="var(--text)"
+        >
           {cs} = {fmt(score.iP, 3)}
         </text>
 
@@ -516,27 +784,79 @@ export default function TreeSplitter() {
 
         {(
           [
-            [100, `yes: ${f.short} < ${tLabel(feat, threshold)}`, score.left, score.nL, score.iL, "var(--accent)"],
-            [300, `no: ${f.short} ≥ ${tLabel(feat, threshold)}`, score.right, score.nR, score.iR, "var(--violet)"],
+            [
+              100,
+              `yes: ${f.short} < ${tLabel(feat, threshold)}`,
+              score.left,
+              score.nL,
+              score.iL,
+              "var(--accent)",
+            ],
+            [
+              300,
+              `no: ${f.short} ≥ ${tLabel(feat, threshold)}`,
+              score.right,
+              score.nR,
+              score.iR,
+              "var(--violet)",
+            ],
           ] as [number, string, [number, number], number, number, string][]
         ).map(([x, title, c, n, imp, col]) => (
           <g key={title}>
-            <rect x={x - 96} y="88" width="192" height="58" rx="8" fill="var(--panel-2)" stroke={col} />
-            <text x={x} y="105" textAnchor="middle" fontSize="11.5" fontFamily="monospace" fill={col}>
+            <rect
+              x={x - 96}
+              y="88"
+              width="192"
+              height="58"
+              rx="8"
+              fill="var(--panel-2)"
+              stroke={col}
+            />
+            <text
+              x={x}
+              y="105"
+              textAnchor="middle"
+              fontSize="11.5"
+              fontFamily="monospace"
+              fill={col}
+            >
               {title}
             </text>
             <Counts c={c} x={x} y={121} />
-            <text x={x} y="138" textAnchor="middle" fontSize="11.5" fontFamily="monospace" fill="var(--text)">
+            <text
+              x={x}
+              y="138"
+              textAnchor="middle"
+              fontSize="11.5"
+              fontFamily="monospace"
+              fill="var(--text)"
+            >
               n={n} · {cs} = {fmt(imp, 3)}
             </text>
           </g>
         ))}
 
-        <text x="200" y="168" textAnchor="middle" fontSize="11.5" fontFamily="monospace" fill="var(--muted)">
-          weighted = {score.nL}/{points.length}×{fmt(score.iL, 3)} + {score.nR}/{points.length}×{fmt(score.iR, 3)} = {fmt(score.weighted, 3)}
+        <text
+          x="200"
+          y="168"
+          textAnchor="middle"
+          fontSize="11.5"
+          fontFamily="monospace"
+          fill="var(--muted)"
+        >
+          weighted = {score.nL}/{points.length}×{fmt(score.iL, 3)} + {score.nR}/
+          {points.length}×{fmt(score.iR, 3)} = {fmt(score.weighted, 3)}
         </text>
-        <text x="200" y="190" textAnchor="middle" fontSize="12.5" fontFamily="monospace" fill="var(--good)">
-          gain = {fmt(score.iP, 3)} − {fmt(score.weighted, 3)} = {fmt(score.gain, 3)}
+        <text
+          x="200"
+          y="190"
+          textAnchor="middle"
+          fontSize="12.5"
+          fontFamily="monospace"
+          fill="var(--good)"
+        >
+          gain = {fmt(score.iP, 3)} − {fmt(score.weighted, 3)} ={" "}
+          {fmt(score.gain, 3)}
         </text>
       </svg>
       <GainCurve
@@ -551,7 +871,12 @@ export default function TreeSplitter() {
   );
 
   const accChart = (
-    <svg viewBox={`0 0 ${SW} ${SH}`} className="block h-auto w-full" role="img" aria-label={`Training accuracy by depth; current depth ${depth} gives ${fmt(acc * 100, 1)}%`}>
+    <svg
+      viewBox={`0 0 ${SW} ${SH}`}
+      className="block h-auto w-full"
+      role="img"
+      aria-label={`Training accuracy by depth; current depth ${depth} gives ${fmt(acc * 100, 1)}%`}
+    >
       <text x="16" y="22" fontSize="12" fill="var(--muted)">
         training accuracy by depth (min leaf {minLeaf})
       </text>
@@ -560,7 +885,14 @@ export default function TreeSplitter() {
         return (
           <g key={g}>
             <line x1="44" x2="388" y1={y} y2={y} stroke="var(--line)" />
-            <text x="38" y={y + 4} textAnchor="end" fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+            <text
+              x="38"
+              y={y + 4}
+              textAnchor="end"
+              fontSize="11"
+              fontFamily="monospace"
+              fill="var(--muted-2)"
+            >
               {g}%
             </text>
           </g>
@@ -586,23 +918,58 @@ export default function TreeSplitter() {
               width="42"
               height={h}
               rx="4"
-              fill={on ? (perfect ? "var(--warn)" : "var(--accent)") : perfect ? "var(--warn-soft)" : "var(--accent-soft)"}
+              fill={
+                on
+                  ? perfect
+                    ? "var(--warn)"
+                    : "var(--accent)"
+                  : perfect
+                    ? "var(--warn-soft)"
+                    : "var(--accent-soft)"
+              }
               stroke={perfect ? "var(--warn)" : "var(--accent)"}
               strokeOpacity={on ? 1 : 0.5}
             />
-            <text x={x + 21} y={244 - h} textAnchor="middle" fontSize="11" fontFamily="monospace" fill={on ? "var(--text)" : "var(--muted-2)"}>
+            <text
+              x={x + 21}
+              y={244 - h}
+              textAnchor="middle"
+              fontSize="11"
+              fontFamily="monospace"
+              fill={on ? "var(--text)" : "var(--muted-2)"}
+            >
               {Number((b.acc * 100).toFixed(1))}%
             </text>
-            <text x={x + 21} y="268" textAnchor="middle" fontSize="11.5" fontFamily="monospace" fill={on ? "var(--text)" : "var(--muted)"}>
+            <text
+              x={x + 21}
+              y="268"
+              textAnchor="middle"
+              fontSize="11.5"
+              fontFamily="monospace"
+              fill={on ? "var(--text)" : "var(--muted)"}
+            >
               d{b.d}
             </text>
-            <text x={x + 21} y="284" textAnchor="middle" fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+            <text
+              x={x + 21}
+              y="284"
+              textAnchor="middle"
+              fontSize="11"
+              fontFamily="monospace"
+              fill="var(--muted-2)"
+            >
               {b.leaves}
             </text>
           </g>
         );
       })}
-      <text x="200" y="308" textAnchor="middle" fontSize="11" fill="var(--warn)">
+      <text
+        x="200"
+        y="308"
+        textAnchor="middle"
+        fontSize="11"
+        fill="var(--warn)"
+      >
         100% here only means the tree memorised these 40 rows.
       </text>
     </svg>
@@ -631,7 +998,14 @@ export default function TreeSplitter() {
                 const my = (y1 + c.y) / 2;
                 return (
                   <g key={`e${ch.id}`} opacity={fade(ch)}>
-                    <line x1={x1} y1={y1} x2={c.x} y2={c.y} stroke="var(--line-strong)" strokeWidth="1.4" />
+                    <line
+                      x1={x1}
+                      y1={y1}
+                      x2={c.x}
+                      y2={c.y}
+                      stroke="var(--line-strong)"
+                      strokeWidth="1.4"
+                    />
                     <text
                       x={mx + (i === 0 ? -6 : 6)}
                       y={my}
@@ -653,21 +1027,46 @@ export default function TreeSplitter() {
           const col = maj ? CHURN : STAY;
           const k = fade(node);
           return (
-            <g key={`n${node.id}`} opacity={k} transform={`translate(0 ${(1 - k) * -12})`}>
+            <g
+              key={`n${node.id}`}
+              opacity={k}
+              transform={`translate(0 ${(1 - k) * -12})`}
+            >
               <rect
                 x={x - BOX_W / 2}
                 y={y}
                 width={BOX_W}
                 height={BOX_H}
                 rx="7"
-                fill={leaf ? (maj ? "var(--danger-soft)" : "var(--accent-2-soft)") : "var(--panel-2)"}
+                fill={
+                  leaf
+                    ? maj
+                      ? "var(--danger-soft)"
+                      : "var(--accent-2-soft)"
+                    : "var(--panel-2)"
+                }
                 stroke={leaf ? col : "var(--accent)"}
                 strokeWidth={leaf ? 1.4 : 1.2}
               />
-              <text x={x} y={y + 16} textAnchor="middle" fontSize="11.5" fontFamily="monospace" fill={leaf ? col : "var(--text)"}>
-                {node.split ? `${FEAT[node.split.f].short} < ${tLabel(node.split.f, node.split.t)}?` : `→ ${maj ? "churn" : "stay"}`}
+              <text
+                x={x}
+                y={y + 16}
+                textAnchor="middle"
+                fontSize="11.5"
+                fontFamily="monospace"
+                fill={leaf ? col : "var(--text)"}
+              >
+                {node.split
+                  ? `${FEAT[node.split.f].short} < ${tLabel(node.split.f, node.split.t)}?`
+                  : `→ ${maj ? "churn" : "stay"}`}
               </text>
-              <text x={x} y={y + 32} textAnchor="middle" fontSize="11" fontFamily="monospace">
+              <text
+                x={x}
+                y={y + 32}
+                textAnchor="middle"
+                fontSize="11"
+                fontFamily="monospace"
+              >
                 <tspan fill={STAY}>{node.counts[0]}</tspan>
                 <tspan fill="var(--muted-2)">/</tspan>
                 <tspan fill={CHURN}>{node.counts[1]}</tspan>
@@ -707,12 +1106,25 @@ export default function TreeSplitter() {
             {txt}
           </span>
         ))}
-        <span className="ml-auto flex items-center gap-3" style={{ color: "var(--muted)" }}>
+        <span
+          className="ml-auto flex items-center gap-3"
+          style={{ color: "var(--muted)" }}
+        >
           <span className="flex items-center gap-1">
-            <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: STAY }} aria-hidden /> stay
+            <span
+              className="inline-block h-2.5 w-2.5 rounded-full"
+              style={{ background: STAY }}
+              aria-hidden
+            />{" "}
+            stay
           </span>
           <span className="flex items-center gap-1">
-            <span className="inline-block h-2.5 w-2.5 rotate-45" style={{ background: CHURN }} aria-hidden /> churn
+            <span
+              className="inline-block h-2.5 w-2.5 rotate-45"
+              style={{ background: CHURN }}
+              aria-hidden
+            />{" "}
+            churn
           </span>
         </span>
       </div>
@@ -720,7 +1132,10 @@ export default function TreeSplitter() {
         <div className={panel} style={panelStyle}>
           {scatter}
         </div>
-        <div className={`${panel} ${mode === "score" ? "p-2" : ""}`} style={panelStyle}>
+        <div
+          className={`${panel} ${mode === "score" ? "p-2" : ""}`}
+          style={panelStyle}
+        >
           {mode === "score" ? splitPanel : accChart}
         </div>
       </div>
@@ -815,23 +1230,51 @@ export default function TreeSplitter() {
       <Readout
         items={[
           { label: `Parent ${cs}`, value: fmt(score.iP, 3) },
-          { label: `Left (yes) ${cs}`, value: fmt(score.iL, 3), tone: "accent" },
-          { label: `Right (no) ${cs}`, value: fmt(score.iR, 3), tone: "accent" },
-          { label: "Weighted children", value: fmt(score.weighted, 3), tone: "warn" },
-          { label: "Gain (impurity drop)", value: fmt(score.gain, 3), tone: "good" },
+          {
+            label: `Left (yes) ${cs}`,
+            value: fmt(score.iL, 3),
+            tone: "accent",
+          },
+          {
+            label: `Right (no) ${cs}`,
+            value: fmt(score.iR, 3),
+            tone: "accent",
+          },
+          {
+            label: "Weighted children",
+            value: fmt(score.weighted, 3),
+            tone: "warn",
+          },
+          {
+            label: "Gain (impurity drop)",
+            value: fmt(score.gain, 3),
+            tone: "good",
+          },
           {
             label: "Best gain, any split",
-            value: bestAny ? `${fmt(bestAny.gain, 3)} @ ${FEAT[bestAny.f].short} < ${tLabel(bestAny.f, bestAny.t)}` : "—",
-            tone: bestAny && Math.abs(bestAny.gain - score.gain) < 1e-9 ? "good" : undefined,
+            value: bestAny
+              ? `${fmt(bestAny.gain, 3)} @ ${FEAT[bestAny.f].short} < ${tLabel(bestAny.f, bestAny.t)}`
+              : "—",
+            tone:
+              bestAny && Math.abs(bestAny.gain - score.gain) < 1e-9
+                ? "good"
+                : undefined,
           },
         ]}
       />
     ) : (
       <Readout
         items={[
-          { label: "Depth reached", value: `${allNodes(tree).reduce((m, n) => Math.max(m, n.depth), 0)} (max ${depth})` },
+          {
+            label: "Depth reached",
+            value: `${allNodes(tree).reduce((m, n) => Math.max(m, n.depth), 0)} (max ${depth})`,
+          },
           { label: "Leaves", value: `${leaves.length}`, tone: "accent" },
-          { label: "Training accuracy", value: `${fmt(acc * 100, 1)}%`, tone: acc >= 1 - 1e-9 ? "warn" : "good" },
+          {
+            label: "Training accuracy",
+            value: `${fmt(acc * 100, 1)}%`,
+            tone: acc >= 1 - 1e-9 ? "warn" : "good",
+          },
           { label: "Pure leaves", value: `${pureLeaves} of ${leaves.length}` },
         ]}
       />
@@ -851,12 +1294,37 @@ export default function TreeSplitter() {
 }
 
 /** A right-aligned label on a small backing pill so it stays legible over points. */
-function Tag({ x, y, text, color }: { x: number; y: number; text: string; color: string }) {
+function Tag({
+  x,
+  y,
+  text,
+  color,
+}: {
+  x: number;
+  y: number;
+  text: string;
+  color: string;
+}) {
   const w = text.length * 7 + 10;
   return (
     <g>
-      <rect x={x - w} y={y - 12} width={w} height="17" rx="4" fill="var(--panel-2)" fillOpacity="0.92" />
-      <text x={x - 5} y={y} textAnchor="end" fontSize="11.5" fontFamily="monospace" fill={color}>
+      <rect
+        x={x - w}
+        y={y - 12}
+        width={w}
+        height="17"
+        rx="4"
+        fill="var(--panel-2)"
+        fillOpacity="0.92"
+      />
+      <text
+        x={x - 5}
+        y={y}
+        textAnchor="end"
+        fontSize="11.5"
+        fontFamily="monospace"
+        fill={color}
+      >
         {text}
       </text>
     </g>
@@ -910,7 +1378,10 @@ function GainCurve({
   curve.forEach((c, i) => {
     d += i === 0 ? `M${cx(c.t)},${cy(c.g)}` : `H${cx(c.t)}V${cy(c.g)}`;
   });
-  const cur = curve.reduce((a, c) => (Math.abs(c.t - threshold) < Math.abs(a.t - threshold) ? c : a), curve[0]);
+  const cur = curve.reduce(
+    (a, c) => (Math.abs(c.t - threshold) < Math.abs(a.t - threshold) ? c : a),
+    curve[0],
+  );
   return (
     <svg
       viewBox={`0 0 ${SW} ${CH}`}
@@ -922,20 +1393,46 @@ function GainCurve({
       <text x={CL} y="13" fontSize="11.5" fill="var(--muted)">
         {unit} vs threshold on {FEAT[feat].short}
       </text>
-      <line x1={CL} x2={SW - CR} y1={CH - CB} y2={CH - CB} stroke="var(--line-strong)" />
+      <line
+        x1={CL}
+        x2={SW - CR}
+        y1={CH - CB}
+        y2={CH - CB}
+        stroke="var(--line-strong)"
+      />
       {ticks.map((t) => (
-        <text key={t} x={cx(t)} y={CH - CB + 14} textAnchor="middle" fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+        <text
+          key={t}
+          x={cx(t)}
+          y={CH - CB + 14}
+          textAnchor="middle"
+          fontSize="11"
+          fontFamily="monospace"
+          fill="var(--muted-2)"
+        >
           {t}
         </text>
       ))}
-      <text x={CL - 6} y={cy(0) + 4} textAnchor="end" fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+      <text
+        x={CL - 6}
+        y={cy(0) + 4}
+        textAnchor="end"
+        fontSize="11"
+        fontFamily="monospace"
+        fill="var(--muted-2)"
+      >
         0
       </text>
       <path d={`${d}V${cy(0)}H${cx(curve[0].t)}Z`} fill="var(--good-soft)" />
       <path d={d} fill="none" stroke="var(--good)" strokeWidth="1.6" />
       {best ? (
         <g>
-          <circle cx={cx(best.t)} cy={cy(best.gain)} r="4.5" fill="var(--good)" />
+          <circle
+            cx={cx(best.t)}
+            cy={cy(best.gain)}
+            r="4.5"
+            fill="var(--good)"
+          />
           <text
             x={clamp(cx(best.t), CL + 50, SW - CR - 50)}
             y={cy(best.gain) - 8}
@@ -948,8 +1445,23 @@ function GainCurve({
           </text>
         </g>
       ) : null}
-      <line x1={cx(threshold)} x2={cx(threshold)} y1={CT} y2={CH - CB} stroke="var(--warn)" strokeWidth="1.6" strokeDasharray="4 3" />
-      <circle cx={cx(threshold)} cy={cy(cur.g)} r="4.5" fill="var(--warn)" stroke="var(--ink-2)" strokeWidth="1.2" />
+      <line
+        x1={cx(threshold)}
+        x2={cx(threshold)}
+        y1={CT}
+        y2={CH - CB}
+        stroke="var(--warn)"
+        strokeWidth="1.6"
+        strokeDasharray="4 3"
+      />
+      <circle
+        cx={cx(threshold)}
+        cy={cy(cur.g)}
+        r="4.5"
+        fill="var(--warn)"
+        stroke="var(--ink-2)"
+        strokeWidth="1.2"
+      />
     </svg>
   );
 }

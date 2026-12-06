@@ -17,9 +17,16 @@ export default function DatasetExplorer() {
   const [id, setId] = useState<DatasetId>("employee");
   // State is tagged with the file it belongs to, so a dataset switch makes the
   // previous load stale by derivation rather than by a setState in an effect.
-  const [loaded, setLoaded] = useState<{ file: string; table: Table } | null>(null);
-  const [failed, setFailed] = useState<{ file: string; message: string } | null>(null);
-  const [picked, setPicked] = useState<{ file: string; column: string } | null>(null);
+  const [loaded, setLoaded] = useState<{ file: string; table: Table } | null>(
+    null,
+  );
+  const [failed, setFailed] = useState<{
+    file: string;
+    message: string;
+  } | null>(null);
+  const [picked, setPicked] = useState<{ file: string; column: string } | null>(
+    null,
+  );
 
   const meta = DATASETS[id];
   const table = loaded?.file === meta.file ? loaded.table : null;
@@ -29,7 +36,10 @@ export default function DatasetExplorer() {
     let live = true;
     loadDataset(meta.file)
       .then((t) => live && setLoaded({ file: meta.file, table: t }))
-      .catch((e: Error) => live && setFailed({ file: meta.file, message: e.message }));
+      .catch(
+        (e: Error) =>
+          live && setFailed({ file: meta.file, message: e.message }),
+      );
     return () => {
       live = false;
     };
@@ -69,7 +79,9 @@ export default function DatasetExplorer() {
       q3,
       max: sorted[sorted.length - 1],
       iqr: q3 - q1,
-      outliers: vals.filter((v) => v < q1 - 1.5 * (q3 - q1) || v > q3 + 1.5 * (q3 - q1)).length,
+      outliers: vals.filter(
+        (v) => v < q1 - 1.5 * (q3 - q1) || v > q3 + 1.5 * (q3 - q1),
+      ).length,
       vals,
       sorted,
     };
@@ -101,7 +113,10 @@ export default function DatasetExplorer() {
         const ib = table.columns.indexOf(cols[b]);
         const pairs = table.rows
           .map((r) => [r[ia], r[ib]])
-          .filter((p): p is [number, number] => typeof p[0] === "number" && typeof p[1] === "number");
+          .filter(
+            (p): p is [number, number] =>
+              typeof p[0] === "number" && typeof p[1] === "number",
+          );
         if (pairs.length < 3) return 0;
         const xs = pairs.map((p) => p[0]);
         const ys = pairs.map((p) => p[1]);
@@ -140,14 +155,20 @@ export default function DatasetExplorer() {
         <p className="text-[14.5px]" style={{ color: "var(--muted)" }}>
           {meta.about}
         </p>
-        <p className="mt-2 font-mono text-[12px]" style={{ color: "var(--muted-2)" }}>
+        <p
+          className="mt-2 font-mono text-[12px]"
+          style={{ color: "var(--muted-2)" }}
+        >
           {meta.file} · {meta.rows} rows · {meta.from}
         </p>
         <a
           href={asset(`/data/${meta.file}`)}
           download
           className="mt-3 inline-block rounded-md border px-3 py-1.5 text-[13px] font-medium"
-          style={{ borderColor: "var(--accent)", background: "var(--accent-soft)" }}
+          style={{
+            borderColor: "var(--accent)",
+            background: "var(--accent-soft)",
+          }}
         >
           Download CSV
         </a>
@@ -174,7 +195,10 @@ export default function DatasetExplorer() {
             <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
               <div
                 className="overflow-hidden rounded-[var(--radius)] border"
-                style={{ borderColor: "var(--line)", background: "var(--ink-2)" }}
+                style={{
+                  borderColor: "var(--line)",
+                  background: "var(--ink-2)",
+                }}
               >
                 <svg
                   viewBox={`0 0 ${BW} ${BH}`}
@@ -199,8 +223,20 @@ export default function DatasetExplorer() {
                       />
                     );
                   })}
-                  <line x1={20} x2={BW - 20} y1={BH - 24} y2={BH - 24} stroke="var(--line-strong)" />
-                  <text x={20} y={BH - 8} fontSize="10.5" fontFamily="monospace" fill="var(--muted-2)">
+                  <line
+                    x1={20}
+                    x2={BW - 20}
+                    y1={BH - 24}
+                    y2={BH - 24}
+                    stroke="var(--line-strong)"
+                  />
+                  <text
+                    x={20}
+                    y={BH - 8}
+                    fontSize="10.5"
+                    fontFamily="monospace"
+                    fill="var(--muted-2)"
+                  >
                     {fmt(stats.min, 1)}
                   </text>
                   <text
@@ -213,7 +249,13 @@ export default function DatasetExplorer() {
                   >
                     {fmt(stats.max, 1)}
                   </text>
-                  <text x={20} y={16} fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+                  <text
+                    x={20}
+                    y={16}
+                    fontSize="11"
+                    fontFamily="monospace"
+                    fill="var(--muted-2)"
+                  >
                     {column}
                   </text>
                 </svg>
@@ -221,7 +263,10 @@ export default function DatasetExplorer() {
 
               <dl
                 className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-[var(--radius)] border p-4"
-                style={{ borderColor: "var(--line)", background: "var(--panel)" }}
+                style={{
+                  borderColor: "var(--line)",
+                  background: "var(--panel)",
+                }}
               >
                 {(
                   [
@@ -236,14 +281,26 @@ export default function DatasetExplorer() {
                     ["max", fmt(stats.max, 2)],
                     ["IQR", fmt(stats.iqr, 2)],
                     ["outliers (1.5×IQR)", `${stats.outliers}`],
-                    ["skew hint", stats.mean > stats.median ? "right tail" : stats.mean < stats.median ? "left tail" : "symmetric"],
+                    [
+                      "skew hint",
+                      stats.mean > stats.median
+                        ? "right tail"
+                        : stats.mean < stats.median
+                          ? "left tail"
+                          : "symmetric",
+                    ],
                   ] as [string, string][]
                 ).map(([k, v]) => (
                   <div key={k}>
-                    <dt className="text-[12px]" style={{ color: "var(--muted-2)" }}>
+                    <dt
+                      className="text-[12px]"
+                      style={{ color: "var(--muted-2)" }}
+                    >
                       {k}
                     </dt>
-                    <dd className="font-mono text-[14.5px] tabular-nums">{v}</dd>
+                    <dd className="font-mono text-[14.5px] tabular-nums">
+                      {v}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -252,7 +309,9 @@ export default function DatasetExplorer() {
 
           {corr && corr.cols.length > 1 ? (
             <section className="mt-8">
-              <h2 className="mb-3 text-[18px] font-semibold">Correlation heatmap</h2>
+              <h2 className="mb-3 text-[18px] font-semibold">
+                Correlation heatmap
+              </h2>
               <div className="overflow-x-auto">
                 <table className="border-collapse text-[11px]">
                   <thead>
@@ -262,7 +321,10 @@ export default function DatasetExplorer() {
                         <th
                           key={c}
                           className="px-1 pb-1 font-mono font-normal"
-                          style={{ color: "var(--muted-2)", writingMode: "vertical-rl" }}
+                          style={{
+                            color: "var(--muted-2)",
+                            writingMode: "vertical-rl",
+                          }}
                         >
                           {c}
                         </th>
@@ -289,7 +351,10 @@ export default function DatasetExplorer() {
                                 v >= 0
                                   ? `color-mix(in srgb, var(--accent) ${Math.abs(v) * 70}%, transparent)`
                                   : `color-mix(in srgb, var(--danger) ${Math.abs(v) * 70}%, transparent)`,
-                              color: Math.abs(v) > 0.6 ? "var(--text)" : "var(--muted)",
+                              color:
+                                Math.abs(v) > 0.6
+                                  ? "var(--text)"
+                                  : "var(--muted)",
                             }}
                           >
                             {fmt(v, 2).replace("0.", ".")}
@@ -300,9 +365,12 @@ export default function DatasetExplorer() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-2 text-[13px]" style={{ color: "var(--muted-2)" }}>
-                Pearson, computed on rows where both columns have a value. Blue rises
-                together, red moves opposite.
+              <p
+                className="mt-2 text-[13px]"
+                style={{ color: "var(--muted-2)" }}
+              >
+                Pearson, computed on rows where both columns have a value. Blue
+                rises together, red moves opposite.
               </p>
             </section>
           ) : null}

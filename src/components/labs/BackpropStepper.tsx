@@ -31,7 +31,17 @@ export interface Params {
 }
 export type ParamKey = keyof Params;
 
-export const INITIAL: Params = { w11: 0.5, w12: -0.3, b1: 0.1, w21: -0.4, w22: 0.9, b2: 0.2, v1: 0.7, v2: -0.5, c: -0.1 };
+export const INITIAL: Params = {
+  w11: 0.5,
+  w12: -0.3,
+  b1: 0.1,
+  w21: -0.4,
+  w22: 0.9,
+  b2: 0.2,
+  v1: 0.7,
+  v2: -0.5,
+  c: -0.1,
+};
 
 export interface Fwd {
   z1: number;
@@ -58,9 +68,22 @@ export function forward(p: Params, x1: number, x2: number, y: number): Fwd {
   return { z1, h1, z2, h2, z, yhat, L };
 }
 
-export type Grads = Params & { dyhat: number; dz: number; dh1: number; dh2: number; dz1: number; dz2: number };
+export type Grads = Params & {
+  dyhat: number;
+  dz: number;
+  dh1: number;
+  dh2: number;
+  dz1: number;
+  dz2: number;
+};
 
-export function backward(p: Params, f: Fwd, x1: number, x2: number, y: number): Grads {
+export function backward(
+  p: Params,
+  f: Fwd,
+  x1: number,
+  x2: number,
+  y: number,
+): Grads {
   const dyhat = -y / f.yhat + (1 - y) / (1 - f.yhat); // ∂L/∂ŷ (shown, but not needed)
   const dz = f.yhat - y; // sigmoid + BCE collapse to this
   const v1 = dz * f.h1;
@@ -89,7 +112,17 @@ export function backward(p: Params, f: Fwd, x1: number, x2: number, y: number): 
   };
 }
 
-export const PARAM_KEYS: ParamKey[] = ["w11", "w12", "b1", "w21", "w22", "b2", "v1", "v2", "c"];
+export const PARAM_KEYS: ParamKey[] = [
+  "w11",
+  "w12",
+  "b1",
+  "w21",
+  "w22",
+  "b2",
+  "v1",
+  "v2",
+  "c",
+];
 
 export function applyUpdate(p: Params, g: Grads, eta: number): Params {
   const out = { ...p };
@@ -100,7 +133,13 @@ export function applyUpdate(p: Params, g: Grads, eta: number): Params {
 export const EPS = 1e-4;
 
 /** Centred finite difference: nudge one parameter both ways and re-run the forward pass. */
-export function numericalGrad(p: Params, key: ParamKey, x1: number, x2: number, y: number) {
+export function numericalGrad(
+  p: Params,
+  key: ParamKey,
+  x1: number,
+  x2: number,
+  y: number,
+) {
   const plus = forward({ ...p, [key]: p[key] + EPS }, x1, x2, y).L;
   const minus = forward({ ...p, [key]: p[key] - EPS }, x1, x2, y).L;
   return { plus, minus, est: (plus - minus) / (2 * EPS) };
@@ -147,7 +186,8 @@ type StepId = (typeof STEPS)[number];
 const N = STEPS.length - 1; // 16
 const idx = (id: StepId) => STEPS.indexOf(id);
 
-const phaseOf = (k: number) => (k === 0 ? "ready" : k <= idx("L") ? "forward" : k < N ? "backward" : "update");
+const phaseOf = (k: number) =>
+  k === 0 ? "ready" : k <= idx("L") ? "forward" : k < N ? "backward" : "update";
 
 const SYM: Record<ParamKey, string> = {
   w11: "w₁₁",
@@ -188,7 +228,10 @@ function fromCircle(c: Pt, r: number, to: Pt): Pt {
   const d = Math.hypot(dx, dy);
   return { x: c.x + (dx / d) * r, y: c.y + (dy / d) * r };
 }
-const along = (a: Pt, b: Pt, t: number): Pt => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+const along = (a: Pt, b: Pt, t: number): Pt => ({
+  x: a.x + (b.x - a.x) * t,
+  y: a.y + (b.y - a.y) * t,
+});
 
 type EdgeId = "w11" | "w12" | "w21" | "w22" | "v1" | "v2" | "out";
 const EDGES: Record<EdgeId, { a: Pt; b: Pt; t: number }> = {
@@ -204,7 +247,8 @@ const EDGES: Record<EdgeId, { a: Pt; b: Pt; t: number }> = {
 /** Which edges carry the pulse on each step, and in which direction. */
 type Seg = [Pt, Pt];
 function pulseSegments(id: StepId): Seg[] {
-  const e = (k: EdgeId, rev = false): Seg => (rev ? [EDGES[k].b, EDGES[k].a] : [EDGES[k].a, EDGES[k].b]);
+  const e = (k: EdgeId, rev = false): Seg =>
+    rev ? [EDGES[k].b, EDGES[k].a] : [EDGES[k].a, EDGES[k].b];
   switch (id) {
     case "z1":
       return [e("w11"), e("w12")];
@@ -292,7 +336,11 @@ function Pill({
         {top}
       </text>
       {bottom ? (
-        <text x={at.x} y={at.y - h / 2 + 28} fill={bottomTone === "new" ? "var(--good)" : "var(--warn)"}>
+        <text
+          x={at.x}
+          y={at.y - h / 2 + 28}
+          fill={bottomTone === "new" ? "var(--good)" : "var(--warn)"}
+        >
           {bottom}
         </text>
       ) : null}
@@ -321,7 +369,10 @@ export default function BackpropStepper() {
   const [pulse, setPulse] = useState(1);
 
   const fw = useMemo(() => forward(params, x1, x2, y), [params, x1, x2, y]);
-  const g = useMemo(() => backward(params, fw, x1, x2, y), [params, fw, x1, x2, y]);
+  const g = useMemo(
+    () => backward(params, fw, x1, x2, y),
+    [params, fw, x1, x2, y],
+  );
   const next = useMemo(() => applyUpdate(params, g, eta), [params, g, eta]);
   const nextLoss = useMemo(() => forward(next, x1, x2, y).L, [next, x1, x2, y]);
 
@@ -389,9 +440,17 @@ export default function BackpropStepper() {
 
   /* ---------- formula panel ---------- */
   const fwdDone = at("L");
-  const lossTrail = [...history, ...(fwdDone ? [fw.L] : []), ...(step === N ? [nextLoss] : [])];
+  const lossTrail = [
+    ...history,
+    ...(fwdDone ? [fw.L] : []),
+    ...(step === N ? [nextLoss] : []),
+  ];
   const trailText = lossTrail.length
-    ? (lossTrail.length > 4 ? "… → " : "") + lossTrail.slice(-4).map((v) => v.toFixed(3)).join(" → ")
+    ? (lossTrail.length > 4 ? "… → " : "") +
+      lossTrail
+        .slice(-4)
+        .map((v) => v.toFixed(3))
+        .join(" → ")
     : "—";
 
   const relu1 = fw.z1 > 0 ? 1 : 0;
@@ -399,10 +458,22 @@ export default function BackpropStepper() {
   const P = params;
 
   /** "∂L/∂w₁₁ = ∂L/∂z₁ × ∂z₁/∂w₁₁ = (−0.2962) × x₁(2) = −0.5924" */
-  const weightLine = (key: ParamKey, node: "z" | "z₁" | "z₂", upstream: number, slope: string) =>
+  const weightLine = (
+    key: ParamKey,
+    node: "z" | "z₁" | "z₂",
+    upstream: number,
+    slope: string,
+  ) =>
     `∂L/∂${SYM[key]} = ∂L/∂${node} × ∂${node}/∂${SYM[key]} = ${par(f4(upstream))} × ${slope} = ${f4(g[key])}`;
 
-  type Panel = { title: string; words: string; sym?: string; num?: string; lines?: string[]; checks?: ParamKey[] };
+  type Panel = {
+    title: string;
+    words: string;
+    sym?: string;
+    num?: string;
+    lines?: string[];
+    checks?: ParamKey[];
+  };
   const panel: Panel = (() => {
     switch (id) {
       case "start":
@@ -415,14 +486,16 @@ export default function BackpropStepper() {
       case "z1":
         return {
           title: "Forward 1 · weighted sum into hidden neuron 1",
-          words: "Multiply each input by the weight on its edge, add them up, then add the bias.",
+          words:
+            "Multiply each input by the weight on its edge, add them up, then add the bias.",
           sym: "z₁ = w₁₁·x₁ + w₁₂·x₂ + b₁",
           num: `= ${pn(P.w11)} × ${par(pn(x1))} + ${par(pn(P.w12))} × ${par(pn(x2))} + ${par(pn(P.b1))} = ${f4(fw.z1)}`,
         };
       case "h1":
         return {
           title: "Forward 2 · neuron 1 fires (or not)",
-          words: "ReLU keeps a positive number as it is and turns a negative one into 0.",
+          words:
+            "ReLU keeps a positive number as it is and turns a negative one into 0.",
           sym: "h₁ = ReLU(z₁) = max(0, z₁)",
           num: `= max(0, ${f4(fw.z1)}) = ${f4(fw.h1)}`,
         };
@@ -453,7 +526,8 @@ export default function BackpropStepper() {
       case "yhat":
         return {
           title: "Forward 6 · squash to a probability",
-          words: "The sigmoid maps any number into (0, 1), so ŷ reads as “the probability that y = 1”.",
+          words:
+            "The sigmoid maps any number into (0, 1), so ŷ reads as “the probability that y = 1”.",
           sym: "ŷ = σ(z) = 1 / (1 + e^(−z))",
           num: `= 1 / (1 + e^(${f4(-fw.z)})) = ${f4(fw.yhat)}`,
         };
@@ -488,7 +562,8 @@ export default function BackpropStepper() {
       case "dh1":
         return {
           title: "Backward 3 · pass the blame back to h₁",
-          words: "h₁ reaches the loss only through z, and ∂z/∂h₁ = v₁ — the weight on that edge.",
+          words:
+            "h₁ reaches the loss only through z, and ∂z/∂h₁ = v₁ — the weight on that edge.",
           sym: "∂L/∂h₁ = ∂L/∂z × ∂z/∂h₁ = ∂L/∂z × v₁",
           num: `= (${f4(g.dz)}) × ${par(pn(P.v1))} = ${f4(g.dh1)}`,
         };
@@ -505,7 +580,8 @@ export default function BackpropStepper() {
       case "dw1":
         return {
           title: "Backward 5 · blame for neuron 1’s weights",
-          words: "z₁ = w₁₁x₁ + w₁₂x₂ + b₁, so the local slopes are the inputs themselves (and 1 for the bias).",
+          words:
+            "z₁ = w₁₁x₁ + w₁₂x₂ + b₁, so the local slopes are the inputs themselves (and 1 for the bias).",
           lines: [
             weightLine("w11", "z₁", g.dz1, `x₁(${pn(x1)})`),
             weightLine("w12", "z₁", g.dz1, `x₂(${pn(x2)})`),
@@ -516,7 +592,8 @@ export default function BackpropStepper() {
       case "dh2":
         return {
           title: "Backward 6 · pass the blame back to h₂",
-          words: "Same move on the other branch: multiply by the weight v₂ on the edge.",
+          words:
+            "Same move on the other branch: multiply by the weight v₂ on the edge.",
           sym: "∂L/∂h₂ = ∂L/∂z × ∂z/∂h₂ = ∂L/∂z × v₂",
           num: `= (${f4(g.dz)}) × ${par(pn(P.v2))} = ${f4(g.dh2)}`,
         };
@@ -547,7 +624,8 @@ export default function BackpropStepper() {
           words: `p ← p − η·∂L/∂p with η = ${pn(eta)}. A negative gradient means “increasing p lowers the loss”, so p goes up; a positive one sends p down.`,
           lines: [
             ...PARAM_KEYS.map(
-              (k) => `${SYM[k]}: ${pn(P[k])} − ${pn(eta)} × ${par(f4(g[k]))} = ${pn(next[k])}`,
+              (k) =>
+                `${SYM[k]}: ${pn(P[k])} − ${pn(eta)} × ${par(f4(g[k]))} = ${pn(next[k])}`,
             ),
             `Loss on this example with the new weights: ${f4(fw.L)} → ${f4(nextLoss)}`,
           ],
@@ -558,14 +636,28 @@ export default function BackpropStepper() {
   /* ---------- graph ---------- */
   const hotEdges = new Set(STEP_EDGES[id] ?? []);
   const backwardish = phase === "backward";
-  const hotColor = backwardish ? "var(--warn)" : phase === "update" ? "var(--good)" : "var(--accent-2)";
+  const hotColor = backwardish
+    ? "var(--warn)"
+    : phase === "update"
+      ? "var(--good)"
+      : "var(--accent-2)";
   const segs = reduce ? [] : pulseSegments(id);
-  const ease = pulse < 0.5 ? 2 * pulse * pulse : 1 - Math.pow(-2 * pulse + 2, 2) / 2;
+  const ease =
+    pulse < 0.5 ? 2 * pulse * pulse : 1 - Math.pow(-2 * pulse + 2, 2) / 2;
 
-  const edgeLabel = (k: Exclude<EdgeId, "out">, key: ParamKey, gradStep: StepId) => {
+  const edgeLabel = (
+    k: Exclude<EdgeId, "out">,
+    key: ParamKey,
+    gradStep: StepId,
+  ) => {
     const e = EDGES[k];
     const atPt = along(e.a, e.b, e.t);
-    const bottom = step === N ? `→ ${pn(next[key])}` : at(gradStep) ? `∂ ${f4(g[key])}` : undefined;
+    const bottom =
+      step === N
+        ? `→ ${pn(next[key])}`
+        : at(gradStep)
+          ? `∂ ${f4(g[key])}`
+          : undefined;
     return (
       <Pill
         key={k}
@@ -580,10 +672,22 @@ export default function BackpropStepper() {
 
   const biasPill = (box: Pt, key: ParamKey, gradStep: StepId) => {
     const pos = { x: box.x, y: box.y - BH / 2 - 26 };
-    const bottom = step === N ? `→ ${pn(next[key])}` : at(gradStep) ? `∂ ${f4(g[key])}` : undefined;
+    const bottom =
+      step === N
+        ? `→ ${pn(next[key])}`
+        : at(gradStep)
+          ? `∂ ${f4(g[key])}`
+          : undefined;
     return (
       <g>
-        <line x1={box.x} x2={box.x} y1={pos.y + 10} y2={box.y - BH / 2} stroke="var(--line-strong)" strokeDasharray="3 3" />
+        <line
+          x1={box.x}
+          x2={box.x}
+          y1={pos.y + 10}
+          y2={box.y - BH / 2}
+          stroke="var(--line-strong)"
+          strokeDasharray="3 3"
+        />
         <Pill
           at={pos}
           top={`${SYM[key]} = ${pn(P[key])}`}
@@ -634,23 +738,44 @@ export default function BackpropStepper() {
             <text x={cx} y={c.y - 9} fontSize="12" fill="var(--muted)">
               {name}
             </text>
-            <text x={cx} y={c.y + 8} fontSize="12" fill={shown ? "var(--accent-2)" : "var(--muted-2)"}>
+            <text
+              x={cx}
+              y={c.y + 8}
+              fontSize="12"
+              fill={shown ? "var(--accent-2)" : "var(--muted-2)"}
+            >
               {val(shown, v)}
             </text>
           </g>
         );
       })}
-      <line x1={c.x} x2={c.x} y1={c.y - BH / 2 + 8} y2={c.y + BH / 2 - 16} stroke="var(--line)" />
+      <line
+        x1={c.x}
+        x2={c.x}
+        y1={c.y - BH / 2 + 8}
+        y2={c.y + BH / 2 - 16}
+        stroke="var(--line)"
+      />
       <text x={c.x} y={c.y + BH / 2 - 5} fontSize="11" fill="var(--muted-2)">
         {fn}
       </text>
       {gradsBelow.map(([name, shown, v], i) =>
         shown ? (
           <g key={name}>
-            <text x={i === 0 ? zHalf(c).x : hHalf(c).x} y={c.y + BH / 2 + 15} fontSize="11" fill="var(--muted-2)">
+            <text
+              x={i === 0 ? zHalf(c).x : hHalf(c).x}
+              y={c.y + BH / 2 + 15}
+              fontSize="11"
+              fill="var(--muted-2)"
+            >
               {name}
             </text>
-            <text x={i === 0 ? zHalf(c).x : hHalf(c).x} y={c.y + BH / 2 + 29} fontSize="11.5" fill="var(--warn)">
+            <text
+              x={i === 0 ? zHalf(c).x : hHalf(c).x}
+              y={c.y + BH / 2 + 29}
+              fontSize="11.5"
+              fill="var(--warn)"
+            >
               {f4(v)}
             </text>
           </g>
@@ -661,7 +786,14 @@ export default function BackpropStepper() {
 
   const inputNode = (c: Pt, name: string, v: number) => (
     <g fontFamily="monospace" textAnchor="middle">
-      <circle cx={c.x} cy={c.y} r={R_IN} fill="var(--panel)" stroke="var(--muted)" strokeWidth="1.6" />
+      <circle
+        cx={c.x}
+        cy={c.y}
+        r={R_IN}
+        fill="var(--panel)"
+        stroke="var(--muted)"
+        strokeWidth="1.6"
+      />
       <text x={c.x} y={c.y - 4} fontSize="12" fill="var(--muted)">
         {name}
       </text>
@@ -689,7 +821,10 @@ export default function BackpropStepper() {
       }}
       stage={
         <div className="space-y-3">
-          <Stage viewBox={`0 0 ${VW} ${VH}`} label={`Computational graph of a 2-2-1 network, step ${step} of ${N}: ${panel.title}`}>
+          <Stage
+            viewBox={`0 0 ${VW} ${VH}`}
+            label={`Computational graph of a 2-2-1 network, step ${step} of ${N}: ${panel.title}`}
+          >
             {/* edges */}
             {(Object.keys(EDGES) as EdgeId[]).map((k) => {
               const e = EDGES[k];
@@ -710,22 +845,45 @@ export default function BackpropStepper() {
             {inputNode(X1, "x₁", x1)}
             {inputNode(X2, "x₂", x2)}
 
-            {box(N1, ["z₁", at("z1"), fw.z1, id === "z1" || id === "dz1"], ["h₁", at("h1"), fw.h1, id === "h1" || id === "dh1"], "ReLU", [
-              ["∂L/∂z₁", at("dz1"), g.dz1],
-              ["∂L/∂h₁", at("dh1"), g.dh1],
-            ])}
-            {box(N2, ["z₂", at("z2"), fw.z2, id === "z2" || id === "dz2"], ["h₂", at("h2"), fw.h2, id === "h2" || id === "dh2"], "ReLU", [
-              ["∂L/∂z₂", at("dz2"), g.dz2],
-              ["∂L/∂h₂", at("dh2"), g.dh2],
-            ])}
-            {box(OUT, ["z", at("z"), fw.z, id === "z" || id === "dz"], ["ŷ", at("yhat"), fw.yhat, id === "yhat"], "σ", [
-              ["∂L/∂z", at("dz"), g.dz],
-              ["∂L/∂ŷ", at("dz"), g.dyhat],
-            ])}
+            {box(
+              N1,
+              ["z₁", at("z1"), fw.z1, id === "z1" || id === "dz1"],
+              ["h₁", at("h1"), fw.h1, id === "h1" || id === "dh1"],
+              "ReLU",
+              [
+                ["∂L/∂z₁", at("dz1"), g.dz1],
+                ["∂L/∂h₁", at("dh1"), g.dh1],
+              ],
+            )}
+            {box(
+              N2,
+              ["z₂", at("z2"), fw.z2, id === "z2" || id === "dz2"],
+              ["h₂", at("h2"), fw.h2, id === "h2" || id === "dh2"],
+              "ReLU",
+              [
+                ["∂L/∂z₂", at("dz2"), g.dz2],
+                ["∂L/∂h₂", at("dh2"), g.dh2],
+              ],
+            )}
+            {box(
+              OUT,
+              ["z", at("z"), fw.z, id === "z" || id === "dz"],
+              ["ŷ", at("yhat"), fw.yhat, id === "yhat"],
+              "σ",
+              [
+                ["∂L/∂z", at("dz"), g.dz],
+                ["∂L/∂ŷ", at("dz"), g.dyhat],
+              ],
+            )}
 
             {/* loss node */}
             <g fontFamily="monospace" textAnchor="middle">
-              <text x={LN.x} y={LN.y - R_L - 10} fontSize="11.5" fill="var(--muted)">
+              <text
+                x={LN.x}
+                y={LN.y - R_L - 10}
+                fontSize="11.5"
+                fill="var(--muted)"
+              >
                 target y = {y}
               </text>
               <circle
@@ -739,10 +897,20 @@ export default function BackpropStepper() {
               <text x={LN.x} y={LN.y - 4} fontSize="12" fill="var(--muted)">
                 L
               </text>
-              <text x={LN.x} y={LN.y + 12} fontSize="11" fill={at("L") ? "var(--accent-2)" : "var(--muted-2)"}>
+              <text
+                x={LN.x}
+                y={LN.y + 12}
+                fontSize="11"
+                fill={at("L") ? "var(--accent-2)" : "var(--muted-2)"}
+              >
                 {at("L") ? f4(fw.L) : "?"}
               </text>
-              <text x={LN.x} y={LN.y + R_L + 15} fontSize="11" fill="var(--muted-2)">
+              <text
+                x={LN.x}
+                y={LN.y + R_L + 15}
+                fontSize="11"
+                fill="var(--muted-2)"
+              >
                 BCE
               </text>
             </g>
@@ -797,26 +965,48 @@ export default function BackpropStepper() {
             aria-live="polite"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <div className="text-[14px] font-semibold" style={{ color: "var(--text)" }}>
+              <div
+                className="text-[14px] font-semibold"
+                style={{ color: "var(--text)" }}
+              >
                 {panel.title}
               </div>
               <div
                 className="font-mono text-[11.5px] uppercase tracking-[0.14em]"
-                style={{ color: phase === "backward" ? "var(--warn)" : phase === "update" ? "var(--good)" : "var(--accent-2)" }}
+                style={{
+                  color:
+                    phase === "backward"
+                      ? "var(--warn)"
+                      : phase === "update"
+                        ? "var(--good)"
+                        : "var(--accent-2)",
+                }}
               >
                 step {step} / {N} · {phase}
               </div>
             </div>
-            <p className="mt-1.5 text-[13.5px]" style={{ color: "var(--muted)" }}>
+            <p
+              className="mt-1.5 text-[13.5px]"
+              style={{ color: "var(--muted)" }}
+            >
               {panel.words}
             </p>
             {panel.sym ? (
-              <p className="mt-2 font-mono text-[13px]" style={{ color: "var(--text)" }}>
+              <p
+                className="mt-2 font-mono text-[13px]"
+                style={{ color: "var(--text)" }}
+              >
                 {panel.sym}
               </p>
             ) : null}
             {panel.num ? (
-              <p className="mt-0.5 break-words font-mono text-[13px]" style={{ color: phase === "backward" ? "var(--warn)" : "var(--accent-2)" }}>
+              <p
+                className="mt-0.5 break-words font-mono text-[13px]"
+                style={{
+                  color:
+                    phase === "backward" ? "var(--warn)" : "var(--accent-2)",
+                }}
+              >
                 {panel.num}
               </p>
             ) : null}
@@ -841,21 +1031,45 @@ export default function BackpropStepper() {
               </ul>
             ) : null}
             {panel.checks ? (
-              <div className="mt-2.5 border-t pt-2" style={{ borderColor: "var(--line)" }}>
-                <div className="text-[12.5px]" style={{ color: "var(--muted)" }}>
-                  Numerical check — what a partial derivative <em>means</em>: nudge one weight by ±ε = 0.0001, keep everything else
-                  fixed, re-run the forward pass and measure how much L moved.
+              <div
+                className="mt-2.5 border-t pt-2"
+                style={{ borderColor: "var(--line)" }}
+              >
+                <div
+                  className="text-[12.5px]"
+                  style={{ color: "var(--muted)" }}
+                >
+                  Numerical check — what a partial derivative <em>means</em>:
+                  nudge one weight by ±ε = 0.0001, keep everything else fixed,
+                  re-run the forward pass and measure how much L moved.
                 </div>
                 <ul className="mt-1 space-y-0.5 font-mono text-[12px]">
                   {panel.checks.map((k) => {
                     const n = numericalGrad(P, k, x1, x2, y);
-                    const ok = Math.abs(n.est - g[k]) < 1e-6 + 1e-4 * Math.abs(g[k]);
+                    const ok =
+                      Math.abs(n.est - g[k]) < 1e-6 + 1e-4 * Math.abs(g[k]);
                     return (
-                      <li key={k} className="break-words" style={{ color: "var(--text)" }}>
-                        [L({SYM[k]}+ε) − L({SYM[k]}−ε)] / 2ε = ({n.plus.toFixed(8)} − {n.minus.toFixed(8)}) / 0.0002 ={" "}
-                        <span style={{ color: "var(--warn)" }}>{n.est.toFixed(6).replace("-", "−")}</span> ≈ analytic{" "}
-                        <span style={{ color: "var(--warn)" }}>{g[k].toFixed(6).replace("-", "−")}</span>{" "}
-                        <span style={{ color: ok ? "var(--good)" : "var(--danger)" }}>{ok ? "✓" : "✗"}</span>
+                      <li
+                        key={k}
+                        className="break-words"
+                        style={{ color: "var(--text)" }}
+                      >
+                        [L({SYM[k]}+ε) − L({SYM[k]}−ε)] / 2ε = (
+                        {n.plus.toFixed(8)} − {n.minus.toFixed(8)}) / 0.0002 ={" "}
+                        <span style={{ color: "var(--warn)" }}>
+                          {n.est.toFixed(6).replace("-", "−")}
+                        </span>{" "}
+                        ≈ analytic{" "}
+                        <span style={{ color: "var(--warn)" }}>
+                          {g[k].toFixed(6).replace("-", "−")}
+                        </span>{" "}
+                        <span
+                          style={{
+                            color: ok ? "var(--good)" : "var(--danger)",
+                          }}
+                        >
+                          {ok ? "✓" : "✗"}
+                        </span>
                       </li>
                     );
                   })}
@@ -887,7 +1101,11 @@ export default function BackpropStepper() {
             >
               Next step ▶
             </LabButton>
-            <LabButton tone="plain" onClick={runCycle} disabled={step === N || playing}>
+            <LabButton
+              tone="plain"
+              onClick={runCycle}
+              disabled={step === N || playing}
+            >
               {playing ? "Running…" : "Run whole cycle"}
             </LabButton>
           </div>
@@ -946,7 +1164,12 @@ export default function BackpropStepper() {
             {
               label: "Phase",
               value: phase,
-              tone: phase === "backward" ? "warn" : phase === "update" ? "good" : "accent",
+              tone:
+                phase === "backward"
+                  ? "warn"
+                  : phase === "update"
+                    ? "good"
+                    : "accent",
             },
             { label: "Prediction ŷ", value: at("yhat") ? f4(fw.yhat) : "—" },
             { label: "Loss L", value: at("L") ? f4(fw.L) : "—", tone: "warn" },

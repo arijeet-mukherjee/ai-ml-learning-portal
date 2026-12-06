@@ -8,7 +8,9 @@ export default function ModuleProgress({ moduleId }: { moduleId: string }) {
   const mod = getModule(moduleId);
   if (!ready || !mod || !mod.chapters.length) return null;
 
-  const done = mod.chapters.filter((c) => progress.chapters[c.slug]?.completed).length;
+  const done = mod.chapters.filter(
+    (c) => progress.chapters[c.slug]?.completed,
+  ).length;
   const pct = (done / mod.chapters.length) * 100;
 
   return (
@@ -21,10 +23,16 @@ export default function ModuleProgress({ moduleId }: { moduleId: string }) {
           {Math.round(pct)}%
         </span>
       </div>
-      <div className="mt-1.5 h-[4px] overflow-hidden rounded-full" style={{ background: "var(--line)" }}>
+      <div
+        className="mt-1.5 h-[4px] overflow-hidden rounded-full"
+        style={{ background: "var(--line)" }}
+      >
         <div
           className="h-full rounded-full transition-[width] duration-500"
-          style={{ width: `${pct}%`, background: "linear-gradient(90deg, var(--accent), var(--good))" }}
+          style={{
+            width: `${pct}%`,
+            background: "linear-gradient(90deg, var(--accent), var(--good))",
+          }}
         />
       </div>
     </div>

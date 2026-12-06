@@ -1,7 +1,10 @@
 "use client";
 
 import { useId, useMemo, useRef, useState } from "react";
-import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
+import type {
+  KeyboardEvent as ReactKeyboardEvent,
+  PointerEvent as ReactPointerEvent,
+} from "react";
 import { Choice, LabButton, LabFrame, Readout, Slider } from "./LabKit";
 import { LABS } from "@/lib/labs";
 import { clamp, fmt } from "@/lib/stats";
@@ -28,7 +31,10 @@ interface Surf {
 
 /* Minimum of the tilted bowl: solve 2x + 0.6y = 2, 0.6x + 4y = −2. */
 const TILT_DET = 2 * 4 - 0.6 * 0.6;
-const TILT_MIN: [number, number] = [(2 * 4 - 0.6 * -2) / TILT_DET, (2 * -2 - 0.6 * 2) / TILT_DET];
+const TILT_MIN: [number, number] = [
+  (2 * 4 - 0.6 * -2) / TILT_DET,
+  (2 * -2 - 0.6 * 2) / TILT_DET,
+];
 
 const SURFS: Record<SurfId, Surf> = {
   bowl: {
@@ -105,9 +111,11 @@ const halo = {
 function niceTicks(lo: number, hi: number, target: number): number[] {
   const raw = (hi - lo) / target;
   const mag = Math.pow(10, Math.floor(Math.log10(raw)));
-  const step = [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? 10 * mag;
+  const step =
+    [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? 10 * mag;
   const out: number[] = [];
-  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(Number(v.toFixed(6)));
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step)
+    out.push(Number(v.toFixed(6)));
   return out;
 }
 
@@ -117,7 +125,10 @@ function buildMap(surf: Surf) {
   let fmax = -Infinity;
   for (let i = 0; i <= 60; i++)
     for (let j = 0; j <= 60; j++) {
-      fmax = Math.max(fmax, surf.f(-DOM + (i / 60) * 2 * DOM, -DOM + (j / 60) * 2 * DOM));
+      fmax = Math.max(
+        fmax,
+        surf.f(-DOM + (i / 60) * 2 * DOM, -DOM + (j / 60) * 2 * DOM),
+      );
     }
 
   const cell = (2 * DOM) / HEAT_N;
@@ -127,7 +138,11 @@ function buildMap(surf: Surf) {
       const x = -DOM + (i + 0.5) * cell;
       const y = -DOM + (j + 0.5) * cell;
       const t = clamp((surf.f(x, y) - fmin) / (fmax - fmin), 0, 1);
-      heat.push({ x: cx(-DOM + i * cell), y: cy(-DOM + (j + 1) * cell), o: 0.04 + 0.4 * Math.sqrt(t) });
+      heat.push({
+        x: cx(-DOM + i * cell),
+        y: cy(-DOM + (j + 1) * cell),
+        o: 0.04 + 0.4 * Math.sqrt(t),
+      });
     }
 
   /* Marching squares. Levels are spaced by the square root so a quadratic's
@@ -140,11 +155,19 @@ function buildMap(surf: Surf) {
     for (let j = 0; j <= n; j++) v[i].push(surf.f(g(i), g(j)));
   }
   const levels: number[] = [];
-  for (let k = 1; k <= LEVELS; k++) levels.push(fmin + (fmax - fmin) * (k / (LEVELS + 1)) ** 2);
+  for (let k = 1; k <= LEVELS; k++)
+    levels.push(fmin + (fmax - fmin) * (k / (LEVELS + 1)) ** 2);
 
   const paths = levels.map((L) => {
     let d = "";
-    const interp = (x1: number, y1: number, v1: number, x2: number, y2: number, v2: number) => {
+    const interp = (
+      x1: number,
+      y1: number,
+      v1: number,
+      x2: number,
+      y2: number,
+      v2: number,
+    ) => {
       const t = (L - v1) / (v2 - v1);
       return [cx(x1 + t * (x2 - x1)), cy(y1 + t * (y2 - y1))];
     };
@@ -214,7 +237,12 @@ function SlicePanel({
       className="overflow-hidden rounded-[var(--radius-sm)] border"
       style={{ borderColor: "var(--line)", background: "var(--ink-2)" }}
     >
-      <svg viewBox={`0 0 ${SW} ${SH}`} className="block h-auto w-full" role="img" aria-label={caption}>
+      <svg
+        viewBox={`0 0 ${SW} ${SH}`}
+        className="block h-auto w-full"
+        role="img"
+        aria-label={caption}
+      >
         <defs>
           <clipPath id={clipId}>
             <rect x={SL} y={ST} width={SPW} height={SPH} />
@@ -223,13 +251,25 @@ function SlicePanel({
         <text x={8} y={15} fontSize="11.5" fontFamily="monospace" fill={color}>
           {caption}
         </text>
-        <text x={8} y={29} fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+        <text
+          x={8}
+          y={29}
+          fontSize="11"
+          fontFamily="monospace"
+          fill="var(--muted-2)"
+        >
           {sub}
         </text>
 
         {[-3, -2, -1, 0, 1, 2, 3].map((t) => (
           <g key={t}>
-            <line x1={px(t)} x2={px(t)} y1={ST} y2={ST + SPH} stroke="var(--line)" />
+            <line
+              x1={px(t)}
+              x2={px(t)}
+              y1={ST}
+              y2={ST + SPH}
+              stroke="var(--line)"
+            />
             <text
               x={px(t)}
               y={SH - 8}
@@ -244,7 +284,13 @@ function SlicePanel({
         ))}
         {yTicks.map((z) => (
           <g key={z}>
-            <line x1={SL} x2={SL + SPW} y1={py(z)} y2={py(z)} stroke="var(--line)" />
+            <line
+              x1={SL}
+              x2={SL + SPW}
+              y1={py(z)}
+              y2={py(z)}
+              stroke="var(--line)"
+            />
             <text
               x={SL - 4}
               y={py(z) + 4}
@@ -280,7 +326,14 @@ function SlicePanel({
                 stroke={color}
                 strokeWidth="2.25"
               />
-              <circle cx={px(t0)} cy={py(z0)} r="5.5" fill={color} stroke="var(--ink-2)" strokeWidth="1.5" />
+              <circle
+                cx={px(t0)}
+                cy={py(z0)}
+                r="5.5"
+                fill={color}
+                stroke="var(--ink-2)"
+                strokeWidth="1.5"
+              />
               <text
                 x={px(t0) + 8}
                 y={py(z0) + 16}
@@ -327,7 +380,14 @@ export default function PartialDerivatives() {
           />
         ))}
         {map.paths.map((d, i) => (
-          <path key={i} d={d} fill="none" stroke="var(--accent)" strokeOpacity="0.6" strokeWidth="1" />
+          <path
+            key={i}
+            d={d}
+            fill="none"
+            stroke="var(--accent)"
+            strokeOpacity="0.6"
+            strokeWidth="1"
+          />
         ))}
       </g>
     ),
@@ -339,13 +399,17 @@ export default function PartialDerivatives() {
   const gx = surf.fx(x0, y0);
   const gy = surf.fy(x0, y0);
   const gnorm = Math.hypot(gx, gy);
-  const finite = Number.isFinite(x0) && Number.isFinite(y0) && Number.isFinite(fval);
+  const finite =
+    Number.isFinite(x0) && Number.isFinite(y0) && Number.isFinite(fval);
   const onMap = finite && Math.abs(x0) <= DOM && Math.abs(y0) <= DOM;
   const steps = Math.max(0, path.length - 1);
 
   /* ---------- pointer / keyboard ---------- */
   const moveTo = (x: number, y: number) => {
-    setP([Math.round(clamp(x, -DOM, DOM) * 100) / 100, Math.round(clamp(y, -DOM, DOM) * 100) / 100]);
+    setP([
+      Math.round(clamp(x, -DOM, DOM) * 100) / 100,
+      Math.round(clamp(y, -DOM, DOM) * 100) / 100,
+    ]);
     setPath([]);
   };
 
@@ -381,7 +445,10 @@ export default function PartialDerivatives() {
     for (let i = 0; i < n; i++) {
       if (!Number.isFinite(cur[0]) || !Number.isFinite(cur[1])) break;
       if (Math.abs(cur[0]) > BLOWN || Math.abs(cur[1]) > BLOWN) break;
-      cur = [cur[0] - lr * surf.fx(cur[0], cur[1]), cur[1] - lr * surf.fy(cur[0], cur[1])];
+      cur = [
+        cur[0] - lr * surf.fx(cur[0], cur[1]),
+        cur[1] - lr * surf.fy(cur[0], cur[1]),
+      ];
       pts.push(cur);
     }
     setPath(pts);
@@ -408,10 +475,16 @@ export default function PartialDerivatives() {
     return out;
   };
   const kBase = gnorm > 1e-9 ? Math.min(0.3, 1.6 / gnorm) : 0;
-  const k = Math.max(0.35 * kBase, Math.min(kBase, fitK(gx, gy), fitK(-gx, -gy)));
+  const k = Math.max(
+    0.35 * kBase,
+    Math.min(kBase, fitK(gx, gy), fitK(-gx, -gy)),
+  );
   const Px = cx(x0);
   const Py = cy(y0);
-  const tip = (dx: number, dy: number) => ({ x: cx(x0 + k * dx), y: cy(y0 + k * dy) });
+  const tip = (dx: number, dy: number) => ({
+    x: cx(x0 + k * dx),
+    y: cy(y0 + k * dy),
+  });
   const gTip = tip(gx, gy);
   const nTip = tip(-gx, -gy);
   const xTip = tip(gx, 0);
@@ -419,11 +492,20 @@ export default function PartialDerivatives() {
   const showArrows = onMap && gnorm * k * (S / (2 * DOM)) > 10;
   const unit = gnorm > 0 ? { x: gx / gnorm, y: gy / gnorm } : { x: 0, y: 0 };
   /** Place an arrow label just past its tip, kept inside the map. */
-  const labelAt = (tx: number, ty: number, ux: number, uy: number, width: number) => {
+  const labelAt = (
+    tx: number,
+    ty: number,
+    ux: number,
+    uy: number,
+    width: number,
+  ) => {
     const anchor: "start" | "end" = ux >= 0 ? "start" : "end";
     const x = tx + ux * 10;
     return {
-      x: anchor === "start" ? Math.min(x, CL + S - width - 2) : Math.max(x, CL + width + 2),
+      x:
+        anchor === "start"
+          ? Math.min(x, CL + S - width - 2)
+          : Math.max(x, CL + width + 2),
       y: clamp(ty - uy * 10 + 4, CT + 12, CT + S - 4),
       textAnchor: anchor,
     };
@@ -461,7 +543,13 @@ export default function PartialDerivatives() {
   const sliceLo = map.fmin - 0.05 * (map.fmax - map.fmin);
   const sliceHi = map.fmax + 0.05 * (map.fmax - map.fmin);
 
-  const pathPts = path.filter(([a, b]) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a) < 50 && Math.abs(b) < 50);
+  const pathPts = path.filter(
+    ([a, b]) =>
+      Number.isFinite(a) &&
+      Number.isFinite(b) &&
+      Math.abs(a) < 50 &&
+      Math.abs(b) < 50,
+  );
 
   return (
     <LabFrame
@@ -507,22 +595,56 @@ export default function PartialDerivatives() {
                 {marker(ids.ay, "var(--violet)", 8)}
               </defs>
 
-              <text x={8} y={17} fontSize="12.5" fontFamily="monospace" fill="var(--text)">
+              <text
+                x={8}
+                y={17}
+                fontSize="12.5"
+                fontFamily="monospace"
+                fill="var(--text)"
+              >
                 {surf.fText}
               </text>
-              <text x={8} y={35} fontSize="11.5" fontFamily="monospace" fill="var(--accent-2)">
+              <text
+                x={8}
+                y={35}
+                fontSize="11.5"
+                fontFamily="monospace"
+                fill="var(--accent-2)"
+              >
                 {surf.gradText}
               </text>
 
               <g clipPath={`url(#${ids.clip})`}>
                 {background}
-                <line x1={CL} x2={CL + S} y1={cy(0)} y2={cy(0)} stroke="var(--line-strong)" />
-                <line x1={cx(0)} x2={cx(0)} y1={CT} y2={CT + S} stroke="var(--line-strong)" />
+                <line
+                  x1={CL}
+                  x2={CL + S}
+                  y1={cy(0)}
+                  y2={cy(0)}
+                  stroke="var(--line-strong)"
+                />
+                <line
+                  x1={cx(0)}
+                  x2={cx(0)}
+                  y1={CT}
+                  y2={CT + S}
+                  stroke="var(--line-strong)"
+                />
 
                 {/* minimum */}
                 <g stroke="var(--text)" strokeWidth="1.5" opacity="0.7">
-                  <line x1={cx(surf.min[0]) - 5} x2={cx(surf.min[0]) + 5} y1={cy(surf.min[1]) - 5} y2={cy(surf.min[1]) + 5} />
-                  <line x1={cx(surf.min[0]) - 5} x2={cx(surf.min[0]) + 5} y1={cy(surf.min[1]) + 5} y2={cy(surf.min[1]) - 5} />
+                  <line
+                    x1={cx(surf.min[0]) - 5}
+                    x2={cx(surf.min[0]) + 5}
+                    y1={cy(surf.min[1]) - 5}
+                    y2={cy(surf.min[1]) + 5}
+                  />
+                  <line
+                    x1={cx(surf.min[0]) - 5}
+                    x2={cx(surf.min[0]) + 5}
+                    y1={cy(surf.min[1]) + 5}
+                    y2={cy(surf.min[1]) - 5}
+                  />
                 </g>
                 <text
                   x={cx(surf.min[0]) + 7}
@@ -556,7 +678,14 @@ export default function PartialDerivatives() {
                       strokeWidth="1.25"
                       strokeDasharray="5 4"
                     />
-                    <text x={CL + 4} y={Py - 5 < CT + 12 ? Py + 14 : Py - 5} fontSize="11" fontFamily="monospace" fill="var(--accent-2)" style={halo}>
+                    <text
+                      x={CL + 4}
+                      y={Py - 5 < CT + 12 ? Py + 14 : Py - 5}
+                      fontSize="11"
+                      fontFamily="monospace"
+                      fill="var(--accent-2)"
+                      style={halo}
+                    >
                       x slice (y = {fmt(y0, 2)})
                     </text>
                     <text
@@ -576,7 +705,11 @@ export default function PartialDerivatives() {
                 {/* descent path */}
                 {pathPts.length > 1 ? (
                   <polyline
-                    points={pathPts.map(([a, b]) => `${cx(a).toFixed(1)},${cy(b).toFixed(1)}`).join(" ")}
+                    points={pathPts
+                      .map(
+                        ([a, b]) => `${cx(a).toFixed(1)},${cy(b).toFixed(1)}`,
+                      )
+                      .join(" ")}
                     fill="none"
                     stroke="var(--warn)"
                     strokeWidth="1.5"
@@ -584,18 +717,70 @@ export default function PartialDerivatives() {
                   />
                 ) : null}
                 {pathPts.slice(0, -1).map(([a, b], i) => (
-                  <circle key={i} cx={cx(a)} cy={cy(b)} r="3" fill="var(--warn)" />
+                  <circle
+                    key={i}
+                    cx={cx(a)}
+                    cy={cy(b)}
+                    r="3"
+                    fill="var(--warn)"
+                  />
                 ))}
 
                 {/* gradient arrows */}
                 {showArrows ? (
                   <>
-                    <line x1={xTip.x} y1={xTip.y} x2={gTip.x} y2={gTip.y} stroke="var(--muted-2)" strokeDasharray="2 3" />
-                    <line x1={yTip.x} y1={yTip.y} x2={gTip.x} y2={gTip.y} stroke="var(--muted-2)" strokeDasharray="2 3" />
-                    <line x1={Px} y1={Py} x2={xTip.x} y2={xTip.y} stroke="var(--accent-2)" strokeWidth="1.5" markerEnd={`url(#${ids.ax})`} />
-                    <line x1={Px} y1={Py} x2={yTip.x} y2={yTip.y} stroke="var(--violet)" strokeWidth="1.5" markerEnd={`url(#${ids.ay})`} />
-                    <line x1={Px} y1={Py} x2={gTip.x} y2={gTip.y} stroke="var(--danger)" strokeWidth="2.75" markerEnd={`url(#${ids.up})`} />
-                    <line x1={Px} y1={Py} x2={nTip.x} y2={nTip.y} stroke="var(--good)" strokeWidth="2.75" markerEnd={`url(#${ids.down})`} />
+                    <line
+                      x1={xTip.x}
+                      y1={xTip.y}
+                      x2={gTip.x}
+                      y2={gTip.y}
+                      stroke="var(--muted-2)"
+                      strokeDasharray="2 3"
+                    />
+                    <line
+                      x1={yTip.x}
+                      y1={yTip.y}
+                      x2={gTip.x}
+                      y2={gTip.y}
+                      stroke="var(--muted-2)"
+                      strokeDasharray="2 3"
+                    />
+                    <line
+                      x1={Px}
+                      y1={Py}
+                      x2={xTip.x}
+                      y2={xTip.y}
+                      stroke="var(--accent-2)"
+                      strokeWidth="1.5"
+                      markerEnd={`url(#${ids.ax})`}
+                    />
+                    <line
+                      x1={Px}
+                      y1={Py}
+                      x2={yTip.x}
+                      y2={yTip.y}
+                      stroke="var(--violet)"
+                      strokeWidth="1.5"
+                      markerEnd={`url(#${ids.ay})`}
+                    />
+                    <line
+                      x1={Px}
+                      y1={Py}
+                      x2={gTip.x}
+                      y2={gTip.y}
+                      stroke="var(--danger)"
+                      strokeWidth="2.75"
+                      markerEnd={`url(#${ids.up})`}
+                    />
+                    <line
+                      x1={Px}
+                      y1={Py}
+                      x2={nTip.x}
+                      y2={nTip.y}
+                      stroke="var(--good)"
+                      strokeWidth="2.75"
+                      markerEnd={`url(#${ids.down})`}
+                    />
 
                     {/* component labels sit at the middle of each leg, outside the parallelogram */}
                     {xCompPx > 34 ? (
@@ -669,19 +854,40 @@ export default function PartialDerivatives() {
               </g>
 
               {onMap && !showArrows ? (
-                <text x={CL + S - 4} y={CT + S - 8} textAnchor="end" fontSize="11" fontFamily="monospace" fill="var(--good)" style={halo}>
+                <text
+                  x={CL + S - 4}
+                  y={CT + S - 8}
+                  textAnchor="end"
+                  fontSize="11"
+                  fontFamily="monospace"
+                  fill="var(--good)"
+                  style={halo}
+                >
                   ∇f ≈ 0 — you are at the bottom
                 </text>
               ) : null}
               {!onMap ? (
-                <text x={CL + S / 2} y={CT + S / 2} textAnchor="middle" fontSize="13" fontFamily="monospace" fill="var(--danger)" style={halo}>
+                <text
+                  x={CL + S / 2}
+                  y={CT + S / 2}
+                  textAnchor="middle"
+                  fontSize="13"
+                  fontFamily="monospace"
+                  fill="var(--danger)"
+                  style={halo}
+                >
                   P left the map — η is too big
                 </text>
               ) : null}
 
               {/* axes labels */}
               {[-3, -2, -1, 0, 1, 2, 3].map((t) => (
-                <g key={t} fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+                <g
+                  key={t}
+                  fontSize="11"
+                  fontFamily="monospace"
+                  fill="var(--muted-2)"
+                >
                   <text x={cx(t)} y={CT + S + 16} textAnchor="middle">
                     {t}
                   </text>
@@ -713,14 +919,28 @@ export default function PartialDerivatives() {
                   ] as const
                 ).map(([lx, col, txt, sw]) => (
                   <g key={txt}>
-                    <line x1={lx} x2={lx + 16} y1={CH - 12} y2={CH - 12} stroke={col} strokeWidth={sw} />
+                    <line
+                      x1={lx}
+                      x2={lx + 16}
+                      y1={CH - 12}
+                      y2={CH - 12}
+                      stroke={col}
+                      strokeWidth={sw}
+                    />
                     <text x={lx + 21} y={CH - 8} fill={col}>
                       {txt}
                     </text>
                   </g>
                 ))}
               </g>
-              <text x={CL - 5} y={CT - 9} textAnchor="end" fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+              <text
+                x={CL - 5}
+                y={CT - 9}
+                textAnchor="end"
+                fontSize="11"
+                fontFamily="monospace"
+                fill="var(--muted-2)"
+              >
                 y ↑
               </text>
             </svg>
@@ -776,13 +996,24 @@ export default function PartialDerivatives() {
             hint="Long valley: above 0.125 it zig-zags across y; above 0.25 it blows up."
           />
           <div className="flex flex-wrap gap-2">
-            <LabButton onClick={() => runSteps(1)} disabled={!finite || Math.abs(x0) > BLOWN || Math.abs(y0) > BLOWN}>
+            <LabButton
+              onClick={() => runSteps(1)}
+              disabled={!finite || Math.abs(x0) > BLOWN || Math.abs(y0) > BLOWN}
+            >
               One step downhill
             </LabButton>
-            <LabButton tone="plain" onClick={() => runSteps(20)} disabled={!finite || Math.abs(x0) > BLOWN || Math.abs(y0) > BLOWN}>
+            <LabButton
+              tone="plain"
+              onClick={() => runSteps(20)}
+              disabled={!finite || Math.abs(x0) > BLOWN || Math.abs(y0) > BLOWN}
+            >
               Run 20 steps
             </LabButton>
-            <LabButton tone="plain" onClick={() => setPath([])} disabled={path.length === 0}>
+            <LabButton
+              tone="plain"
+              onClick={() => setPath([])}
+              disabled={path.length === 0}
+            >
               Clear path
             </LabButton>
           </div>
@@ -796,7 +1027,11 @@ export default function PartialDerivatives() {
             { label: "f(x₀, y₀)", value: fmt(fval, 3), tone: "warn" },
             { label: "∂f/∂x", value: fmt(gx, 3) },
             { label: "∂f/∂y", value: fmt(gy, 3) },
-            { label: "|∇f| (steepness)", value: fmt(gnorm, 3), tone: onMap ? (gnorm < 1e-3 ? "good" : "accent") : "danger" },
+            {
+              label: "|∇f| (steepness)",
+              value: fmt(gnorm, 3),
+              tone: onMap ? (gnorm < 1e-3 ? "good" : "accent") : "danger",
+            },
             { label: "Steps taken", value: `${steps}` },
           ]}
         />

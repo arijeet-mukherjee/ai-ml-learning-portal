@@ -52,21 +52,43 @@ export default function ModuleHero({
       }}
       aria-hidden
     >
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="h-full w-full">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        preserveAspectRatio="xMidYMid slice"
+        className="h-full w-full"
+      >
         <defs>
           <linearGradient id={`fade-${motif}`} x1="0" x2="1">
             <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="var(--accent-2)" stopOpacity="0.25" />
+            <stop
+              offset="100%"
+              stopColor="var(--accent-2)"
+              stopOpacity="0.25"
+            />
           </linearGradient>
         </defs>
 
         {motif === "grid" ? (
           <g stroke="var(--line-strong)">
             {Array.from({ length: 13 }, (_, i) => (
-              <line key={`v${i}`} x1={i * 100} x2={i * 100} y1={0} y2={H} style={anim(7, i * 0.08)} />
+              <line
+                key={`v${i}`}
+                x1={i * 100}
+                x2={i * 100}
+                y1={0}
+                y2={H}
+                style={anim(7, i * 0.08)}
+              />
             ))}
             {Array.from({ length: 5 }, (_, i) => (
-              <line key={`h${i}`} x1={0} x2={W} y1={i * 60} y2={i * 60} opacity="0.5" />
+              <line
+                key={`h${i}`}
+                x1={0}
+                x2={W}
+                y1={i * 60}
+                y2={i * 60}
+                opacity="0.5"
+              />
             ))}
             {Array.from({ length: 9 }, (_, i) => (
               <rect
@@ -128,7 +150,15 @@ export default function ModuleHero({
               );
             })}
             {dots.slice(0, 28).map((d, i) => (
-              <circle key={i} cx={d.x} cy={H / 2 + (d.x / W - 0.5) * 110 + (d.y - H / 2) * 0.25} r="3.4" fill="var(--accent-2)" opacity="0.7" style={anim(5 + d.d, i * 0.1)} />
+              <circle
+                key={i}
+                cx={d.x}
+                cy={H / 2 + (d.x / W - 0.5) * 110 + (d.y - H / 2) * 0.25}
+                r="3.4"
+                fill="var(--accent-2)"
+                opacity="0.7"
+                style={anim(5 + d.d, i * 0.1)}
+              />
             ))}
           </g>
         ) : null}
@@ -184,16 +214,43 @@ export default function ModuleHero({
 
         {motif === "margin" ? (
           <g>
-            <line x1="0" y1="200" x2={W} y2="40" stroke="var(--accent)" strokeWidth="2.5" />
-            <line x1="0" y1="150" x2={W} y2="-10" stroke="var(--good)" strokeWidth="1.5" strokeDasharray="10 8" />
-            <line x1="0" y1="250" x2={W} y2="90" stroke="var(--good)" strokeWidth="1.5" strokeDasharray="10 8" />
+            <line
+              x1="0"
+              y1="200"
+              x2={W}
+              y2="40"
+              stroke="var(--accent)"
+              strokeWidth="2.5"
+            />
+            <line
+              x1="0"
+              y1="150"
+              x2={W}
+              y2="-10"
+              stroke="var(--good)"
+              strokeWidth="1.5"
+              strokeDasharray="10 8"
+            />
+            <line
+              x1="0"
+              y1="250"
+              x2={W}
+              y2="90"
+              stroke="var(--good)"
+              strokeWidth="1.5"
+              strokeDasharray="10 8"
+            />
             {dots.map((d, i) => (
               <circle
                 key={i}
                 cx={d.x}
                 cy={d.y}
                 r="4.5"
-                fill={d.y < 200 - (d.x / W) * 160 ? "var(--danger)" : "var(--accent-2)"}
+                fill={
+                  d.y < 200 - (d.x / W) * 160
+                    ? "var(--danger)"
+                    : "var(--accent-2)"
+                }
                 opacity="0.75"
                 style={anim(5 + d.d, i * 0.07)}
               />
@@ -211,7 +268,15 @@ export default function ModuleHero({
               [900, 100, 750, 190],
               [900, 100, 1050, 190],
             ].map(([x1, y1, x2, y2], i) => (
-              <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth="1.5" style={anim(6, i * 0.15)} />
+              <line
+                key={i}
+                x1={x1}
+                y1={y1}
+                x2={x2}
+                y2={y2}
+                strokeWidth="1.5"
+                style={anim(6, i * 0.15)}
+              />
             ))}
             {[
               [600, 20],
@@ -236,33 +301,83 @@ export default function ModuleHero({
           </g>
         ) : null}
 
+        {motif === "conv" ? (
+          <g>
+            {Array.from({ length: 160 }, (_, i) => {
+              const c = i % 20;
+              const r = Math.floor(i / 20);
+              const v = rnd();
+              return (
+                <rect
+                  key={`px${i}`}
+                  x={c * 60}
+                  y={r * 30}
+                  width="56"
+                  height="26"
+                  rx="3"
+                  fill="var(--accent)"
+                  opacity={v * 0.3}
+                  style={anim(5 + v * 4, (i % 13) * 0.08)}
+                />
+              );
+            })}
+            {/* the kernel window, stepping across */}
+            {[0, 1, 2, 3].map((i) => (
+              <rect
+                key={`k${i}`}
+                x={120 + i * 240}
+                y={60 + (i % 2) * 60}
+                width="176"
+                height="86"
+                rx="6"
+                fill="none"
+                stroke="var(--warn)"
+                strokeWidth="2.5"
+                style={anim(4 + i * 0.5, i * 0.3)}
+              />
+            ))}
+          </g>
+        ) : null}
+
         {motif === "network" ? (
           <g>
             {(() => {
               const layers = [3, 5, 5, 2];
               const xs = [180, 460, 740, 1020];
               const nodes = layers.map((n, li) =>
-                Array.from({ length: n }, (_, k) => ({ x: xs[li], y: 120 + (k - (n - 1) / 2) * 42 })),
+                Array.from({ length: n }, (_, k) => ({
+                  x: xs[li],
+                  y: 120 + (k - (n - 1) / 2) * 42,
+                })),
               );
               return (
                 <>
-                  {nodes.slice(0, -1).flatMap((col, li) =>
-                    col.flatMap((a, ai) =>
-                      nodes[li + 1].map((b, bi) => (
-                        <line
-                          key={`${li}-${ai}-${bi}`}
-                          x1={a.x}
-                          y1={a.y}
-                          x2={b.x}
-                          y2={b.y}
-                          stroke={(ai + bi + li) % 3 === 0 ? "var(--accent-2)" : "var(--line-strong)"}
-                          strokeWidth={(ai + bi) % 2 === 0 ? 1.6 : 0.9}
-                          opacity={0.75}
-                          style={anim(5 + ((ai + bi) % 4) * 0.6, (ai + bi + li) * 0.12)}
-                        />
-                      )),
-                    ),
-                  )}
+                  {nodes
+                    .slice(0, -1)
+                    .flatMap((col, li) =>
+                      col.flatMap((a, ai) =>
+                        nodes[li + 1].map((b, bi) => (
+                          <line
+                            key={`${li}-${ai}-${bi}`}
+                            x1={a.x}
+                            y1={a.y}
+                            x2={b.x}
+                            y2={b.y}
+                            stroke={
+                              (ai + bi + li) % 3 === 0
+                                ? "var(--accent-2)"
+                                : "var(--line-strong)"
+                            }
+                            strokeWidth={(ai + bi) % 2 === 0 ? 1.6 : 0.9}
+                            opacity={0.75}
+                            style={anim(
+                              5 + ((ai + bi) % 4) * 0.6,
+                              (ai + bi + li) * 0.12,
+                            )}
+                          />
+                        )),
+                      ),
+                    )}
                   {nodes.flatMap((col, li) =>
                     col.map((n, k) => (
                       <circle
@@ -270,7 +385,11 @@ export default function ModuleHero({
                         cx={n.x}
                         cy={n.y}
                         r={li === 0 || li === layers.length - 1 ? 12 : 10}
-                        fill={li === layers.length - 1 ? "var(--accent-soft)" : "var(--panel-2)"}
+                        fill={
+                          li === layers.length - 1
+                            ? "var(--accent-soft)"
+                            : "var(--panel-2)"
+                        }
                         stroke="var(--accent)"
                         strokeWidth="1.8"
                         style={anim(4 + k * 0.35, li * 0.2 + k * 0.08)}
@@ -309,7 +428,14 @@ export default function ModuleHero({
                     strokeWidth="1.8"
                     style={anim(5 + i * 0.3, i * 0.14)}
                   />
-                  <text x={x} y={y + 4} textAnchor="middle" fontSize="13" fontFamily="monospace" fill="var(--accent)">
+                  <text
+                    x={x}
+                    y={y + 4}
+                    textAnchor="middle"
+                    fontSize="13"
+                    fontFamily="monospace"
+                    fill="var(--accent)"
+                  >
                     {i}
                   </text>
                 </g>

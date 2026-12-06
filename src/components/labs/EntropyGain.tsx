@@ -16,9 +16,24 @@ import { entropyBits, entropyNats, fmt, gini } from "@/lib/stats";
 type Base = "nats" | "bits";
 
 const PRESETS = {
-  camera: { parent: [63, 37], left: [43, 11], right: [20, 26], label: "Company (C1 vs C2)" },
-  price300: { parent: [63, 37], left: [45, 25], right: [18, 12], label: "Price < 300" },
-  price500: { parent: [63, 37], left: [55, 35], right: [8, 2], label: "Price < 500" },
+  camera: {
+    parent: [63, 37],
+    left: [43, 11],
+    right: [20, 26],
+    label: "Company (C1 vs C2)",
+  },
+  price300: {
+    parent: [63, 37],
+    left: [45, 25],
+    right: [18, 12],
+    label: "Price < 300",
+  },
+  price500: {
+    parent: [63, 37],
+    left: [55, 35],
+    right: [8, 2],
+    label: "Price < 500",
+  },
 } as const;
 
 type PresetKey = keyof typeof PRESETS;
@@ -70,7 +85,10 @@ export default function EntropyGain() {
             className="rounded-[var(--radius-sm)] border p-3"
             style={{ borderColor: "var(--line)", background: "var(--ink-2)" }}
           >
-            <div className="mb-2 font-mono text-[11px]" style={{ color: "var(--muted-2)" }}>
+            <div
+              className="mb-2 font-mono text-[11px]"
+              style={{ color: "var(--muted-2)" }}
+            >
               one bag — {stay} stay / {churn} churn
             </div>
             <svg
@@ -92,14 +110,20 @@ export default function EntropyGain() {
             <div className="mt-2 grid grid-cols-2 gap-2 text-[12.5px]">
               <div>
                 <div style={{ color: "var(--muted-2)" }}>Entropy</div>
-                <div className="font-mono text-[15px]" style={{ color: "var(--accent-2)" }}>
+                <div
+                  className="font-mono text-[15px]"
+                  style={{ color: "var(--accent-2)" }}
+                >
                   {fmt(bag.h, 3)}
                   <span className="text-[11px]">{unit}</span>
                 </div>
               </div>
               <div>
                 <div style={{ color: "var(--muted-2)" }}>Gini</div>
-                <div className="font-mono text-[15px]" style={{ color: "var(--warn)" }}>
+                <div
+                  className="font-mono text-[15px]"
+                  style={{ color: "var(--warn)" }}
+                >
                   {fmt(bag.g, 3)}
                 </div>
               </div>
@@ -111,20 +135,62 @@ export default function EntropyGain() {
             className="rounded-[var(--radius-sm)] border p-3"
             style={{ borderColor: "var(--line)", background: "var(--ink-2)" }}
           >
-            <div className="mb-2 font-mono text-[11px]" style={{ color: "var(--muted-2)" }}>
+            <div
+              className="mb-2 font-mono text-[11px]"
+              style={{ color: "var(--muted-2)" }}
+            >
               scoring a split — {split.label}
             </div>
-            <svg viewBox="0 0 300 150" className="block h-auto w-full" role="img" aria-label={`Split tree with information gain ${fmt(split.ig, 3)}`}>
-              <rect x="105" y="8" width="90" height="34" rx="7" fill="var(--panel-2)" stroke="var(--accent)" />
-              <text x="150" y="23" textAnchor="middle" fontSize="11" fontFamily="monospace" fill="var(--text)">
+            <svg
+              viewBox="0 0 300 150"
+              className="block h-auto w-full"
+              role="img"
+              aria-label={`Split tree with information gain ${fmt(split.ig, 3)}`}
+            >
+              <rect
+                x="105"
+                y="8"
+                width="90"
+                height="34"
+                rx="7"
+                fill="var(--panel-2)"
+                stroke="var(--accent)"
+              />
+              <text
+                x="150"
+                y="23"
+                textAnchor="middle"
+                fontSize="11"
+                fontFamily="monospace"
+                fill="var(--text)"
+              >
                 {split.parent[0]} / {split.parent[1]}
               </text>
-              <text x="150" y="36" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="var(--muted-2)">
+              <text
+                x="150"
+                y="36"
+                textAnchor="middle"
+                fontSize="10"
+                fontFamily="monospace"
+                fill="var(--muted-2)"
+              >
                 H = {fmt(split.hParent, 2)}
               </text>
 
-              <line x1="150" y1="42" x2="62" y2="92" stroke="var(--line-strong)" />
-              <line x1="150" y1="42" x2="238" y2="92" stroke="var(--line-strong)" />
+              <line
+                x1="150"
+                y1="42"
+                x2="62"
+                y2="92"
+                stroke="var(--line-strong)"
+              />
+              <line
+                x1="150"
+                y1="42"
+                x2="238"
+                y2="92"
+                stroke="var(--line-strong)"
+              />
 
               {(
                 [
@@ -133,17 +199,46 @@ export default function EntropyGain() {
                 ] as [number, readonly number[], number, number][]
               ).map(([x, counts, n, h], i) => (
                 <g key={i}>
-                  <rect x={x - 45} y="92" width="90" height="34" rx="7" fill="var(--panel-2)" stroke="var(--accent-2)" />
-                  <text x={x} y="107" textAnchor="middle" fontSize="11" fontFamily="monospace" fill="var(--text)">
+                  <rect
+                    x={x - 45}
+                    y="92"
+                    width="90"
+                    height="34"
+                    rx="7"
+                    fill="var(--panel-2)"
+                    stroke="var(--accent-2)"
+                  />
+                  <text
+                    x={x}
+                    y="107"
+                    textAnchor="middle"
+                    fontSize="11"
+                    fontFamily="monospace"
+                    fill="var(--text)"
+                  >
                     {counts[0]} / {counts[1]}
                   </text>
-                  <text x={x} y="120" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="var(--muted-2)">
+                  <text
+                    x={x}
+                    y="120"
+                    textAnchor="middle"
+                    fontSize="10"
+                    fontFamily="monospace"
+                    fill="var(--muted-2)"
+                  >
                     H = {fmt(h, 2)} · {fmt((100 * n) / split.nParent, 0)}%
                   </text>
                 </g>
               ))}
 
-              <text x="150" y="146" textAnchor="middle" fontSize="11.5" fontFamily="monospace" fill="var(--good)">
+              <text
+                x="150"
+                y="146"
+                textAnchor="middle"
+                fontSize="11.5"
+                fontFamily="monospace"
+                fill="var(--good)"
+              >
                 IG = {fmt(split.ig, 3)}
                 {unit}
               </text>
@@ -153,16 +248,50 @@ export default function EntropyGain() {
       }
       controls={
         <>
-          <Slider label="Stay marbles (blue)" value={stay} min={0} max={20} step={1} onChange={setStay} display={`${stay}`} />
-          <Slider label="Churn marbles (red)" value={churn} min={0} max={20} step={1} onChange={setChurn} display={`${churn}`} />
+          <Slider
+            label="Stay marbles (blue)"
+            value={stay}
+            min={0}
+            max={20}
+            step={1}
+            onChange={setStay}
+            display={`${stay}`}
+          />
+          <Slider
+            label="Churn marbles (red)"
+            value={churn}
+            min={0}
+            max={20}
+            step={1}
+            onChange={setChurn}
+            display={`${churn}`}
+          />
           <div className="flex flex-wrap gap-2">
-            <LabButton tone="plain" onClick={() => { setStay(5); setChurn(5); }}>
+            <LabButton
+              tone="plain"
+              onClick={() => {
+                setStay(5);
+                setChurn(5);
+              }}
+            >
               50/50
             </LabButton>
-            <LabButton tone="plain" onClick={() => { setStay(10); setChurn(0); }}>
+            <LabButton
+              tone="plain"
+              onClick={() => {
+                setStay(10);
+                setChurn(0);
+              }}
+            >
               Pure
             </LabButton>
-            <LabButton tone="plain" onClick={() => { setStay(9); setChurn(1); }}>
+            <LabButton
+              tone="plain"
+              onClick={() => {
+                setStay(9);
+                setChurn(1);
+              }}
+            >
               90/10
             </LabButton>
           </div>
@@ -189,11 +318,22 @@ export default function EntropyGain() {
       readout={
         <Readout
           items={[
-            { label: `Bag entropy${unit}`, value: fmt(bag.h, 3), tone: "accent" },
+            {
+              label: `Bag entropy${unit}`,
+              value: fmt(bag.h, 3),
+              tone: "accent",
+            },
             { label: "Bag Gini", value: fmt(bag.g, 3), tone: "warn" },
             { label: "Parent H", value: fmt(split.hParent, 3) },
-            { label: "Weighted children H", value: fmt(split.hParent - split.ig, 3) },
-            { label: "Information gain", value: fmt(split.ig, 3), tone: "good" },
+            {
+              label: "Weighted children H",
+              value: fmt(split.hParent - split.ig, 3),
+            },
+            {
+              label: "Information gain",
+              value: fmt(split.ig, 3),
+              tone: "good",
+            },
             {
               label: "Verdict",
               value:

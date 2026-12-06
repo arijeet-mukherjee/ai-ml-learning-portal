@@ -111,7 +111,11 @@ export default function BayesPeople() {
                 ["tn", `Correctly cleared — ${counts.tn}`],
               ] as [Kind, string][]
             ).map(([kind, label]) => (
-              <span key={kind} className="flex items-center gap-1.5" style={{ color: "var(--muted)" }}>
+              <span
+                key={kind}
+                className="flex items-center gap-1.5"
+                style={{ color: "var(--muted)" }}
+              >
                 <span
                   className="inline-block h-2.5 w-2.5 rounded-full"
                   style={{ background: FILL[kind] }}
@@ -160,8 +164,16 @@ export default function BayesPeople() {
       readout={
         <Readout
           items={[
-            { label: "Flagged in total", value: `${counts.flagged}`, tone: "warn" },
-            { label: "…of whom truly at risk", value: `${counts.tp}`, tone: "danger" },
+            {
+              label: "Flagged in total",
+              value: `${counts.flagged}`,
+              tone: "warn",
+            },
+            {
+              label: "…of whom truly at risk",
+              value: `${counts.tp}`,
+              tone: "danger",
+            },
             {
               label: "Posterior P(at risk | flagged)",
               value: `${fmt(posterior * 100, 1)}%`,
@@ -173,7 +185,9 @@ export default function BayesPeople() {
             },
             {
               label: "Belief multiplied by",
-              value: prevalence ? `${fmt((posterior * 100) / prevalence, 1)}×` : "—",
+              value: prevalence
+                ? `${fmt((posterior * 100) / prevalence, 1)}×`
+                : "—",
               tone: "good",
             },
             { label: "Missed cases", value: `${counts.fn}`, tone: "warn" },

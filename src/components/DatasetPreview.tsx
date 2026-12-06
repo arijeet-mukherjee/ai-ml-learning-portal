@@ -40,7 +40,10 @@ export default function DatasetPreview({ dataset }: { dataset: DatasetId }) {
       >
         <Database size={15} aria-hidden style={{ color: "var(--accent-2)" }} />
         <h4 className="text-[16px] font-semibold">{meta.title}</h4>
-        <span className="font-mono text-[12px]" style={{ color: "var(--muted-2)" }}>
+        <span
+          className="font-mono text-[12px]"
+          style={{ color: "var(--muted-2)" }}
+        >
           {meta.rows} rows · {meta.file}
         </span>
         {meta.synthetic ? (
@@ -78,7 +81,10 @@ export default function DatasetPreview({ dataset }: { dataset: DatasetId }) {
                         key={c}
                         scope="col"
                         className="border-b px-2.5 py-1.5 text-left font-mono font-medium whitespace-nowrap"
-                        style={{ borderColor: "var(--line)", color: "var(--muted)" }}
+                        style={{
+                          borderColor: "var(--line)",
+                          color: "var(--muted)",
+                        }}
                       >
                         {c}
                       </th>
@@ -86,7 +92,10 @@ export default function DatasetPreview({ dataset }: { dataset: DatasetId }) {
                     {table.columns.length > cols.length ? (
                       <th
                         className="border-b px-2.5 py-1.5 text-left font-mono font-normal"
-                        style={{ borderColor: "var(--line)", color: "var(--muted-2)" }}
+                        style={{
+                          borderColor: "var(--line)",
+                          color: "var(--muted-2)",
+                        }}
                       >
                         +{table.columns.length - cols.length} more
                       </th>
@@ -104,7 +113,8 @@ export default function DatasetPreview({ dataset }: { dataset: DatasetId }) {
                             className="border-t px-2.5 py-1.5 font-mono whitespace-nowrap"
                             style={{
                               borderColor: "var(--line)",
-                              color: v === null ? "var(--danger)" : "var(--text)",
+                              color:
+                                v === null ? "var(--danger)" : "var(--text)",
                             }}
                           >
                             {v === null ? "NaN" : String(v)}
@@ -112,7 +122,10 @@ export default function DatasetPreview({ dataset }: { dataset: DatasetId }) {
                         );
                       })}
                       {table.columns.length > cols.length ? (
-                        <td className="border-t px-2.5" style={{ borderColor: "var(--line)" }} />
+                        <td
+                          className="border-t px-2.5"
+                          style={{ borderColor: "var(--line)" }}
+                        />
                       ) : null}
                     </tr>
                   ))}
@@ -120,7 +133,10 @@ export default function DatasetPreview({ dataset }: { dataset: DatasetId }) {
               </table>
             </div>
             {gaps.length ? (
-              <p className="mt-2 text-[13px]" style={{ color: "var(--muted-2)" }}>
+              <p
+                className="mt-2 text-[13px]"
+                style={{ color: "var(--muted-2)" }}
+              >
                 Missing values in{" "}
                 {gaps.map((c) => (
                   <code key={c} className="mr-1">
@@ -133,7 +149,10 @@ export default function DatasetPreview({ dataset }: { dataset: DatasetId }) {
           </>
         ) : null}
 
-        <h5 className="mt-4 mb-1.5 text-[13px] font-semibold uppercase tracking-[0.1em]" style={{ color: "var(--muted-2)" }}>
+        <h5
+          className="mt-4 mb-1.5 text-[13px] font-semibold uppercase tracking-[0.1em]"
+          style={{ color: "var(--muted-2)" }}
+        >
           Practice tasks
         </h5>
         <ul className="list-disc space-y-1 pl-5 text-[14.5px] marker:text-[var(--accent)]">
@@ -147,7 +166,10 @@ export default function DatasetPreview({ dataset }: { dataset: DatasetId }) {
             href={asset(`/data/${meta.file}`)}
             download
             className="rounded-md border px-3 py-1.5 text-[13px] font-medium"
-            style={{ borderColor: "var(--accent)", background: "var(--accent-soft)" }}
+            style={{
+              borderColor: "var(--accent)",
+              background: "var(--accent-soft)",
+            }}
           >
             Download CSV
           </a>

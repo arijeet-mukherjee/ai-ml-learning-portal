@@ -38,7 +38,13 @@ export default function AxisExplorer() {
 
   const result = useMemo(() => {
     if (axis === "none") return [apply(op, M.flat())];
-    if (axis === "0") return M[0].map((_, c) => apply(op, M.map((r) => r[c])));
+    if (axis === "0")
+      return M[0].map((_, c) =>
+        apply(
+          op,
+          M.map((r) => r[c]),
+        ),
+      );
     return M.map((row) => apply(op, row));
   }, [op, axis]);
 
@@ -65,7 +71,13 @@ export default function AxisExplorer() {
           viewBox={`0 0 ${gridW + pad * 2 + 130} ${gridH + pad * 2 + 46}`}
           label={`A 3 by 4 matrix with np.${op} applied along axis ${axis}`}
         >
-          <text x={pad} y={pad + 2} fontSize="11" fill="var(--muted-2)" fontFamily="monospace">
+          <text
+            x={pad}
+            y={pad + 2}
+            fontSize="11"
+            fill="var(--muted-2)"
+            fontFamily="monospace"
+          >
             {`m = np.arange(1, 13).reshape(3, 4)`}
           </text>
 
@@ -128,7 +140,8 @@ export default function AxisExplorer() {
           {/* The answers */}
           {result.map((v, i) => {
             const x = axis === "1" ? pad + gridW + 26 : pad + i * cell;
-            const y = axis === "1" ? pad + 14 + i * cell : pad + 14 + gridH + 24;
+            const y =
+              axis === "1" ? pad + 14 + i * cell : pad + 14 + gridH + 24;
             return (
               <g
                 key={i}
@@ -202,7 +215,12 @@ export default function AxisExplorer() {
             },
             {
               label: "Axis removed",
-              value: axis === "none" ? "both" : axis === "0" ? "rows (3)" : "columns (4)",
+              value:
+                axis === "none"
+                  ? "both"
+                  : axis === "0"
+                    ? "rows (3)"
+                    : "columns (4)",
             },
           ]}
         />

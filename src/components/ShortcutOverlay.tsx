@@ -27,12 +27,17 @@ export default function ShortcutOverlay({
     >
       <div
         className="absolute inset-0"
-        style={{ background: "color-mix(in srgb, var(--ink) 75%, transparent)" }}
+        style={{
+          background: "color-mix(in srgb, var(--ink) 75%, transparent)",
+        }}
         onClick={onClose}
       />
       <div
         className="relative w-full max-w-[420px] rounded-[var(--radius)] border p-5 shadow-[var(--shadow-2)]"
-        style={{ borderColor: "var(--line-strong)", background: "var(--panel)" }}
+        style={{
+          borderColor: "var(--line-strong)",
+          background: "var(--panel)",
+        }}
       >
         <h2 className="mb-3 text-[17px] font-semibold">Keyboard shortcuts</h2>
         <dl className="space-y-2">
@@ -41,7 +46,10 @@ export default function ShortcutOverlay({
               <dt>
                 <kbd
                   className="rounded px-2 py-1 font-mono text-[12px]"
-                  style={{ background: "var(--panel-2)", color: "var(--accent)" }}
+                  style={{
+                    background: "var(--panel-2)",
+                    color: "var(--accent)",
+                  }}
                 >
                   {k}
                 </kbd>

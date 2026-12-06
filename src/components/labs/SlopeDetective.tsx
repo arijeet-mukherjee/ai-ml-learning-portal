@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Choice, LabButton, LabFrame, Readout, Slider } from "./LabKit";
@@ -77,7 +84,8 @@ const FNS: Record<FnId, Fn> = {
     f: (x) => Math.max(0, x),
     df: (x) => (x > 0 ? 1 : x < 0 ? 0 : null),
     rule: "ReLU′(x) = 1 if x > 0, 0 if x < 0 (kink at 0)",
-    ruleShort: (x) => (x > 0 ? "1 (x > 0)" : x < 0 ? "0 (x < 0)" : "none (kink)"),
+    ruleShort: (x) =>
+      x > 0 ? "1 (x > 0)" : x < 0 ? "0 (x < 0)" : "none (kink)",
     xr: [-3, 3],
     yr: [-0.8, 3.2],
     xStep: 1,
@@ -127,7 +135,8 @@ const ZPW = ZW - ZL - ZR;
 const ZPH = ZH - ZT - ZB;
 
 /** Show tiny numbers with two significant figures instead of rounding them to 0. */
-const fmtV = (v: number) => (v !== 0 && Math.abs(v) < 0.01 ? v.toPrecision(2) : fmt(v, 4));
+const fmtV = (v: number) =>
+  v !== 0 && Math.abs(v) < 0.01 ? v.toPrecision(2) : fmt(v, 4);
 const fmtH = (h: number) => h.toPrecision(3);
 
 const halo = {
@@ -151,7 +160,10 @@ function samplePath(
   for (const e of extra) if (e > lo && e < hi) xs.push(e);
   xs.sort((a, b) => a - b);
   return xs
-    .map((x, i) => `${i === 0 ? "M" : "L"}${sx(x).toFixed(2)},${sy(f(x)).toFixed(2)}`)
+    .map(
+      (x, i) =>
+        `${i === 0 ? "M" : "L"}${sx(x).toFixed(2)},${sy(f(x)).toFixed(2)}`,
+    )
     .join(" ");
 }
 
@@ -170,8 +182,14 @@ export default function SlopeDetective() {
   const [xmin, xmax] = fn.xr;
   const [ymin, ymax] = fn.yr;
 
-  const sx = useCallback((x: number) => ML + ((x - xmin) / (xmax - xmin)) * PW, [xmin, xmax]);
-  const sy = useCallback((y: number) => MT + ((ymax - y) / (ymax - ymin)) * PH, [ymin, ymax]);
+  const sx = useCallback(
+    (x: number) => ML + ((x - xmin) / (xmax - xmin)) * PW,
+    [xmin, xmax],
+  );
+  const sy = useCallback(
+    (y: number) => MT + ((ymax - y) / (ymax - ymin)) * PH,
+    [ymin, ymax],
+  );
 
   /* The numbers the whole lab is about. */
   const xB = x0 + h;
@@ -231,7 +249,9 @@ export default function SlopeDetective() {
     const rect = svg.getBoundingClientRect();
     const px = ((e.clientX - rect.left) / rect.width) * W;
     const x = xmin + ((px - ML) / PW) * (xmax - xmin);
-    setX0(Math.round(clamp(Math.round(x / 0.05) * 0.05, xmin, xmax) * 100) / 100);
+    setX0(
+      Math.round(clamp(Math.round(x / 0.05) * 0.05, xmin, xmax) * 100) / 100,
+    );
   };
 
   /* ---------- main plot pieces ---------- */
@@ -241,7 +261,12 @@ export default function SlopeDetective() {
   );
 
   const xTicks: number[] = [];
-  for (let v = Math.ceil(xmin / fn.xStep) * fn.xStep; v <= xmax + 1e-9; v += fn.xStep) xTicks.push(v);
+  for (
+    let v = Math.ceil(xmin / fn.xStep) * fn.xStep;
+    v <= xmax + 1e-9;
+    v += fn.xStep
+  )
+    xTicks.push(v);
 
   const lineAcross = (slope: number) => ({
     x1: sx(xmin),
@@ -263,7 +288,8 @@ export default function SlopeDetective() {
   const ky = PH / (ymax - ymin);
   const aspect = ky / kx; // keep slopes looking the same as on the main plot
   const fitX = (0.6 * ZPW) / h;
-  const fitY = Math.abs(dy) > 0 ? (0.6 * ZPH) / (Math.abs(dy) * aspect) : Infinity;
+  const fitY =
+    Math.abs(dy) > 0 ? (0.6 * ZPH) / (Math.abs(dy) * aspect) : Infinity;
   const Kx = Math.max(kx, Math.min(fitX, fitY));
   const Ky = Kx * aspect;
   const zoom = Kx / kx;
@@ -273,7 +299,15 @@ export default function SlopeDetective() {
   const zy = (y: number) => ZT + ZPH / 2 - (y - cy) * Ky;
   const wLo = cx - ZPW / (2 * Kx);
   const wHi = cx + ZPW / (2 * Kx);
-  const zCurve = samplePath(fn.f, wLo, wHi, 200, zx, zy, fnId === "relu" ? [0] : []);
+  const zCurve = samplePath(
+    fn.f,
+    wLo,
+    wHi,
+    200,
+    zx,
+    zy,
+    fnId === "relu" ? [0] : [],
+  );
   const kinkInView = fnId === "relu" && wLo < 0 && wHi > 0;
   const zoomStr = zoom < 10 ? zoom.toFixed(1) : `${Math.round(zoom)}`;
 
@@ -298,7 +332,11 @@ export default function SlopeDetective() {
     }
     return {
       x: clamp(zC.x - 12, ZL + dyW + 2, ZL + ZPW - 2),
-      y: clamp(bAbove ? Math.min(zB.y, zC.y) - 12 : Math.max(zB.y, zC.y) + 20, ZT + 12, ZT + ZPH - 4),
+      y: clamp(
+        bAbove ? Math.min(zB.y, zC.y) - 12 : Math.max(zB.y, zC.y) + 20,
+        ZT + 12,
+        ZT + ZPH - 4,
+      ),
       textAnchor: "end" as const,
     };
   })();
@@ -359,12 +397,25 @@ export default function SlopeDetective() {
                 </clipPath>
               </defs>
 
-              <text x={ML} y={17} fontSize="12.5" fontFamily="monospace" fill="var(--text)">
+              <text
+                x={ML}
+                y={17}
+                fontSize="12.5"
+                fontFamily="monospace"
+                fill="var(--text)"
+              >
                 {fn.rule}
               </text>
               {/* legend */}
               <g fontSize="11" fontFamily="monospace">
-                <line x1={ML} x2={ML + 18} y1={31} y2={31} stroke="var(--warn)" strokeWidth="2.5" />
+                <line
+                  x1={ML}
+                  x2={ML + 18}
+                  y1={31}
+                  y2={31}
+                  stroke="var(--warn)"
+                  strokeWidth="2.5"
+                />
                 <text x={ML + 23} y={35} fill="var(--warn)">
                   secant A→B
                 </text>
@@ -385,7 +436,13 @@ export default function SlopeDetective() {
               {/* grid + axes */}
               {xTicks.map((v) => (
                 <g key={`x${v}`}>
-                  <line x1={sx(v)} x2={sx(v)} y1={MT} y2={MT + PH} stroke="var(--line)" />
+                  <line
+                    x1={sx(v)}
+                    x2={sx(v)}
+                    y1={MT}
+                    y2={MT + PH}
+                    stroke="var(--line)"
+                  />
                   <text
                     x={sx(v)}
                     y={H - 8}
@@ -400,7 +457,13 @@ export default function SlopeDetective() {
               ))}
               {fn.yTicks.map((v) => (
                 <g key={`y${v}`}>
-                  <line x1={ML} x2={ML + PW} y1={sy(v)} y2={sy(v)} stroke="var(--line)" />
+                  <line
+                    x1={ML}
+                    x2={ML + PW}
+                    y1={sy(v)}
+                    y2={sy(v)}
+                    stroke="var(--line)"
+                  />
                   <text
                     x={ML - 5}
                     y={sy(v) + 4}
@@ -413,11 +476,28 @@ export default function SlopeDetective() {
                   </text>
                 </g>
               ))}
-              <line x1={ML} x2={ML + PW} y1={sy(0)} y2={sy(0)} stroke="var(--line-strong)" />
-              <line x1={sx(0)} x2={sx(0)} y1={MT} y2={MT + PH} stroke="var(--line-strong)" />
+              <line
+                x1={ML}
+                x2={ML + PW}
+                y1={sy(0)}
+                y2={sy(0)}
+                stroke="var(--line-strong)"
+              />
+              <line
+                x1={sx(0)}
+                x2={sx(0)}
+                y1={MT}
+                y2={MT + PH}
+                stroke="var(--line-strong)"
+              />
 
               <g clipPath={`url(#${clipMain})`}>
-                <path d={curve} fill="none" stroke="var(--accent)" strokeWidth="2.25" />
+                <path
+                  d={curve}
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="2.25"
+                />
 
                 {/* rise / run triangle */}
                 <path
@@ -425,8 +505,22 @@ export default function SlopeDetective() {
                   fill="var(--violet-soft)"
                   stroke="none"
                 />
-                <line x1={Ax} x2={Bx} y1={Ay} y2={Ay} stroke="var(--violet)" strokeWidth="1.75" />
-                <line x1={Bx} x2={Bx} y1={Ay} y2={By} stroke="var(--violet)" strokeWidth="1.75" />
+                <line
+                  x1={Ax}
+                  x2={Bx}
+                  y1={Ay}
+                  y2={Ay}
+                  stroke="var(--violet)"
+                  strokeWidth="1.75"
+                />
+                <line
+                  x1={Bx}
+                  x2={Bx}
+                  y1={Ay}
+                  y2={By}
+                  stroke="var(--violet)"
+                  strokeWidth="1.75"
+                />
                 {Math.abs(runPx) > 14 && Math.abs(risePx) > 14 ? (
                   <path
                     d={rightAngle(Bx, Ay, By, 6)}
@@ -437,7 +531,11 @@ export default function SlopeDetective() {
                 ) : null}
 
                 {/* secant and tangent, extended across the plot */}
-                <line {...lineAcross(secant)} stroke="var(--warn)" strokeWidth="2" />
+                <line
+                  {...lineAcross(secant)}
+                  stroke="var(--warn)"
+                  strokeWidth="2"
+                />
                 {deriv !== null ? (
                   <line
                     {...lineAcross(deriv)}
@@ -473,8 +571,22 @@ export default function SlopeDetective() {
                   </text>
                 ) : null}
 
-                <circle cx={Bx} cy={By} r="5" fill="var(--warn)" stroke="var(--ink-2)" strokeWidth="1.5" />
-                <circle cx={Ax} cy={Ay} r="6" fill="var(--accent-2)" stroke="var(--ink-2)" strokeWidth="1.5" />
+                <circle
+                  cx={Bx}
+                  cy={By}
+                  r="5"
+                  fill="var(--warn)"
+                  stroke="var(--ink-2)"
+                  strokeWidth="1.5"
+                />
+                <circle
+                  cx={Ax}
+                  cy={Ay}
+                  r="6"
+                  fill="var(--accent-2)"
+                  stroke="var(--ink-2)"
+                  strokeWidth="1.5"
+                />
                 <text
                   x={Ax - 9}
                   y={Ay - 9}
@@ -556,11 +668,25 @@ export default function SlopeDetective() {
                   <rect x={ZL} y={ZT} width={ZPW} height={ZPH} />
                 </clipPath>
               </defs>
-              <text x={ZL} y={17} fontSize="12.5" fontFamily="monospace" fill="var(--text)">
+              <text
+                x={ZL}
+                y={17}
+                fontSize="12.5"
+                fontFamily="monospace"
+                fill="var(--text)"
+              >
                 zoom ×{zoomStr} around A
               </text>
-              <text x={ZL} y={34} fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
-                {kinkInView ? "a kink never straightens out" : "closer in, the curve looks straight"}
+              <text
+                x={ZL}
+                y={34}
+                fontSize="11"
+                fontFamily="monospace"
+                fill="var(--muted-2)"
+              >
+                {kinkInView
+                  ? "a kink never straightens out"
+                  : "closer in, the curve looks straight"}
               </text>
               <rect
                 x={ZL}
@@ -572,14 +698,33 @@ export default function SlopeDetective() {
               />
 
               <g clipPath={`url(#${clipZoom})`}>
-                <path d={zCurve} fill="none" stroke="var(--accent)" strokeWidth="2.5" />
+                <path
+                  d={zCurve}
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="2.5"
+                />
                 <path
                   d={`M${zA.x},${zA.y} L${zC.x},${zC.y} L${zB.x},${zB.y} Z`}
                   fill="var(--violet-soft)"
                   stroke="none"
                 />
-                <line x1={zA.x} x2={zC.x} y1={zA.y} y2={zC.y} stroke="var(--violet)" strokeWidth="1.75" />
-                <line x1={zC.x} x2={zB.x} y1={zC.y} y2={zB.y} stroke="var(--violet)" strokeWidth="1.75" />
+                <line
+                  x1={zA.x}
+                  x2={zC.x}
+                  y1={zA.y}
+                  y2={zC.y}
+                  stroke="var(--violet)"
+                  strokeWidth="1.75"
+                />
+                <line
+                  x1={zC.x}
+                  x2={zB.x}
+                  y1={zC.y}
+                  y2={zB.y}
+                  stroke="var(--violet)"
+                  strokeWidth="1.75"
+                />
                 {Math.abs(zB.y - zC.y) > 14 ? (
                   <path
                     d={rightAngle(zC.x, zC.y, zB.y, 7)}
@@ -630,8 +775,22 @@ export default function SlopeDetective() {
                   {dyText}
                 </text>
 
-                <circle cx={zB.x} cy={zB.y} r="5" fill="var(--warn)" stroke="var(--ink-2)" strokeWidth="1.5" />
-                <circle cx={zA.x} cy={zA.y} r="6" fill="var(--accent-2)" stroke="var(--ink-2)" strokeWidth="1.5" />
+                <circle
+                  cx={zB.x}
+                  cy={zB.y}
+                  r="5"
+                  fill="var(--warn)"
+                  stroke="var(--ink-2)"
+                  strokeWidth="1.5"
+                />
+                <circle
+                  cx={zA.x}
+                  cy={zA.y}
+                  r="6"
+                  fill="var(--accent-2)"
+                  stroke="var(--ink-2)"
+                  strokeWidth="1.5"
+                />
                 <text
                   x={zA.x - 9}
                   y={zA.y - 9}
@@ -655,10 +814,22 @@ export default function SlopeDetective() {
                 </text>
               </g>
 
-              <text x={ZL} y={ZH - 26} fontSize="11.5" fontFamily="monospace" fill="var(--warn)">
-                secant slope  {fmtV(secant)}
+              <text
+                x={ZL}
+                y={ZH - 26}
+                fontSize="11.5"
+                fontFamily="monospace"
+                fill="var(--warn)"
+              >
+                secant slope {fmtV(secant)}
               </text>
-              <text x={ZL} y={ZH - 9} fontSize="11.5" fontFamily="monospace" fill="var(--good)">
+              <text
+                x={ZL}
+                y={ZH - 9}
+                fontSize="11.5"
+                fontFamily="monospace"
+                fill="var(--good)"
+              >
                 tangent slope {deriv === null ? "undefined" : fmtV(deriv)}
               </text>
             </svg>
@@ -700,7 +871,9 @@ export default function SlopeDetective() {
             hint="Slide left to shrink h from 2 down to 0.001."
           />
           <div className="flex flex-wrap gap-2">
-            <LabButton onClick={animate}>{animating ? "Stop" : "Animate h → 0"}</LabButton>
+            <LabButton onClick={animate}>
+              {animating ? "Stop" : "Animate h → 0"}
+            </LabButton>
             <LabButton
               tone="plain"
               onClick={() => {

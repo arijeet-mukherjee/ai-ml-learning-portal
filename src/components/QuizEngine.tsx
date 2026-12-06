@@ -35,9 +35,15 @@ export default function QuizEngine() {
     if (answers[index] !== undefined) return;
     const next = { ...answers, [index]: option };
     setAnswers(next);
-    const forModule = QUIZ.map((q, i) => ({ ...q, index: i })).filter((q) => q.m === moduleId);
+    const forModule = QUIZ.map((q, i) => ({ ...q, index: i })).filter(
+      (q) => q.m === moduleId,
+    );
     const done = forModule.filter((q) => next[q.index] !== undefined);
-    recordQuiz(moduleId, done.filter((q) => next[q.index] === q.a).length, done.length);
+    recordQuiz(
+      moduleId,
+      done.filter((q) => next[q.index] === q.a).length,
+      done.length,
+    );
   };
 
   return (
@@ -61,11 +67,17 @@ export default function QuizEngine() {
         <span className="text-[14px]" style={{ color: "var(--muted)" }}>
           {answered.length} of {questions.length} answered
         </span>
-        <span className="font-mono text-[16px]" style={{ color: "var(--good)" }}>
+        <span
+          className="font-mono text-[16px]"
+          style={{ color: "var(--good)" }}
+        >
           {correct.length} correct
         </span>
         {answered.length ? (
-          <span className="font-mono text-[14px]" style={{ color: "var(--muted-2)" }}>
+          <span
+            className="font-mono text-[14px]"
+            style={{ color: "var(--muted-2)" }}
+          >
             {Math.round((correct.length / answered.length) * 100)}%
           </span>
         ) : null}
@@ -91,7 +103,10 @@ export default function QuizEngine() {
               style={{ borderColor: "var(--line)", background: "var(--panel)" }}
             >
               <div className="flex items-baseline gap-2">
-                <span className="font-mono text-[11.5px]" style={{ color: "var(--accent-2)" }}>
+                <span
+                  className="font-mono text-[11.5px]"
+                  style={{ color: "var(--accent-2)" }}
+                >
                   M{mod?.number ?? "?"}
                 </span>
                 <h3 className="text-[16px] font-medium">{q.q}</h3>
@@ -128,9 +143,17 @@ export default function QuizEngine() {
                     >
                       <span className="w-4 shrink-0">
                         {show && isRight ? (
-                          <Check size={14} style={{ color: "var(--good)" }} aria-hidden />
+                          <Check
+                            size={14}
+                            style={{ color: "var(--good)" }}
+                            aria-hidden
+                          />
                         ) : show && isPicked ? (
-                          <X size={14} style={{ color: "var(--danger)" }} aria-hidden />
+                          <X
+                            size={14}
+                            style={{ color: "var(--danger)" }}
+                            aria-hidden
+                          />
                         ) : null}
                       </span>
                       <span>{opt}</span>

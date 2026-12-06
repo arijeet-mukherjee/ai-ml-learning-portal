@@ -28,7 +28,9 @@ interface FPt {
   c: Cls;
 }
 
-type FNode = { leaf: true; p: number } | { leaf: false; f: 0 | 1; t: number; l: FNode; r: FNode };
+type FNode =
+  | { leaf: true; p: number }
+  | { leaf: false; f: 0 | 1; t: number; l: FNode; r: FNode };
 
 const DATA_SEED = 20241018;
 const FOREST_SEED = 7331;
@@ -37,7 +39,13 @@ const N_TEST = 150;
 const NOISE = 0.28;
 const MAX_T = 60;
 
-const DEFAULTS = { trees: 25, depth: 10, boot: "on" as OnOff, feats: "on" as OnOff, seed: 0 };
+const DEFAULTS = {
+  trees: 25,
+  depth: 10,
+  boot: "on" as OnOff,
+  feats: "on" as OnOff,
+  seed: 0,
+};
 
 // Plot domain and heatmap grid (aspect matches the domain so cells are square).
 const X0 = -1.7;
@@ -68,7 +76,11 @@ function buildData(): { train: FPt[]; test: FPt[] } {
 const val = (p: FPt, f: 0 | 1) => (f === 0 ? p.x : p.y);
 
 /** Best Gini split of the rows `idx` (a multiset) on one feature, or null. */
-function bestOnFeature(X: FPt[], idx: number[], f: 0 | 1): { t: number; gain: number } | null {
+function bestOnFeature(
+  X: FPt[],
+  idx: number[],
+  f: 0 | 1,
+): { t: number; gain: number } | null {
   const sorted = [...idx].sort((a, b) => val(X[a], f) - val(X[b], f));
   const n = sorted.length;
   let tot1 = 0;
@@ -92,12 +104,19 @@ function bestOnFeature(X: FPt[], idx: number[], f: 0 | 1): { t: number; gain: nu
   return best && best.gain > 1e-12 ? best : null;
 }
 
-function fitTree(X: FPt[], idx: number[], maxDepth: number, featRand: boolean, rand: () => number): FNode {
+function fitTree(
+  X: FPt[],
+  idx: number[],
+  maxDepth: number,
+  featRand: boolean,
+  rand: () => number,
+): FNode {
   const rec = (rows: number[], depth: number): FNode => {
     let ones = 0;
     for (const i of rows) ones += X[i].c;
     const p = ones / rows.length;
-    if (depth >= maxDepth || ones === 0 || ones === rows.length) return { leaf: true, p };
+    if (depth >= maxDepth || ones === 0 || ones === rows.length)
+      return { leaf: true, p };
     let split: { f: 0 | 1; t: number; gain: number } | null = null;
     if (featRand) {
       const first: 0 | 1 = rand() < 0.5 ? 0 : 1;
@@ -118,7 +137,13 @@ function fitTree(X: FPt[], idx: number[], maxDepth: number, featRand: boolean, r
     const s = split;
     const L = rows.filter((i) => val(X[i], s.f) < s.t);
     const R = rows.filter((i) => val(X[i], s.f) >= s.t);
-    return { leaf: false, f: s.f, t: s.t, l: rec(L, depth + 1), r: rec(R, depth + 1) };
+    return {
+      leaf: false,
+      f: s.f,
+      t: s.t,
+      l: rec(L, depth + 1),
+      r: rec(R, depth + 1),
+    };
   };
   return rec(idx, 0);
 }
@@ -144,7 +169,14 @@ function gridY(j: number) {
   return Y1 - ((j + 0.5) / GH) * (Y1 - Y0);
 }
 
-function growForest(train: FPt[], test: FPt[], depth: number, boot: boolean, featRand: boolean, seed: number): TreeFit[] {
+function growForest(
+  train: FPt[],
+  test: FPt[],
+  depth: number,
+  boot: boolean,
+  featRand: boolean,
+  seed: number,
+): TreeFit[] {
   const n = train.length;
   const fits: TreeFit[] = [];
   for (let k = 0; k < MAX_T; k++) {
@@ -158,7 +190,9 @@ function growForest(train: FPt[], test: FPt[], depth: number, boot: boolean, fea
     }
     const tree = fitTree(train, idx, depth, featRand, rand);
     const grid = new Float32Array(GW * GH);
-    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) grid[j * GW + i] = predict(tree, gridX(i), gridY(j));
+    for (let j = 0; j < GH; j++)
+      for (let i = 0; i < GW; i++)
+        grid[j * GW + i] = predict(tree, gridX(i), gridY(j));
     fits.push({
       inBag,
       unique: inBag.reduce((a, b) => a + b, 0),
@@ -178,7 +212,10 @@ function accuracy(probs: ArrayLike<number>, pts: FPt[]): number {
   return ok / pts.length;
 }
 
-function average(fits: TreeFit[], key: "train" | "test" | "grid"): Float32Array {
+function average(
+  fits: TreeFit[],
+  key: "train" | "test" | "grid",
+): Float32Array {
   const out = new Float32Array(fits[0][key].length);
   for (const f of fits) {
     const a = f[key];
@@ -189,7 +226,10 @@ function average(fits: TreeFit[], key: "train" | "test" | "grid"): Float32Array 
 }
 
 /** Each training row is judged only by the trees that never saw it. */
-function oobAccuracy(fits: TreeFit[], train: FPt[]): { acc: number; covered: number } {
+function oobAccuracy(
+  fits: TreeFit[],
+  train: FPt[],
+): { acc: number; covered: number } {
   let ok = 0;
   let covered = 0;
   for (let i = 0; i < train.length; i++) {
@@ -211,22 +251,35 @@ function oobAccuracy(fits: TreeFit[], train: FPt[]): { acc: number; covered: num
 
 type RGB = [number, number, number];
 
-function readColor(ctx: CanvasRenderingContext2D, css: string, fallback: RGB): RGB {
+function readColor(
+  ctx: CanvasRenderingContext2D,
+  css: string,
+  fallback: RGB,
+): RGB {
   ctx.fillStyle = "#000000";
   ctx.fillStyle = css || "#000000";
   const s = String(ctx.fillStyle);
   if (s.startsWith("#") && s.length === 7) {
-    return [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16)];
+    return [
+      parseInt(s.slice(1, 3), 16),
+      parseInt(s.slice(3, 5), 16),
+      parseInt(s.slice(5, 7), 16),
+    ];
   }
   const m = s.match(/[\d.]+/g);
-  return m && m.length >= 3 ? [Number(m[0]), Number(m[1]), Number(m[2])] : fallback;
+  return m && m.length >= 3
+    ? [Number(m[0]), Number(m[1]), Number(m[2])]
+    : fallback;
 }
 
 function useThemeTick(): number {
   const [tick, setTick] = useState(0);
   useEffect(() => {
     const mo = new MutationObserver(() => setTick((t) => t + 1));
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "class"],
+    });
     return () => mo.disconnect();
   }, []);
   return tick;
@@ -283,12 +336,13 @@ function HeatCanvas({
           const p = probs[k];
           const conf = Math.abs(2 * p - 1);
           const a = 0.16 + 0.42 * conf;
-          let r = bg[0] + ((c0[0] + (c1[0] - c0[0]) * p) - bg[0]) * a;
-          let g = bg[1] + ((c0[1] + (c1[1] - c0[1]) * p) - bg[1]) * a;
-          let b = bg[2] + ((c0[2] + (c1[2] - c0[2]) * p) - bg[2]) * a;
+          let r = bg[0] + (c0[0] + (c1[0] - c0[0]) * p - bg[0]) * a;
+          let g = bg[1] + (c0[1] + (c1[1] - c0[1]) * p - bg[1]) * a;
+          let b = bg[2] + (c0[2] + (c1[2] - c0[2]) * p - bg[2]) * a;
           const lab = label(p);
           const edge =
-            (i + 1 < GW && label(probs[k + 1]) !== lab) || (j + 1 < GH && label(probs[k + GW]) !== lab);
+            (i + 1 < GW && label(probs[k + 1]) !== lab) ||
+            (j + 1 < GH && label(probs[k + GW]) !== lab);
           if (edge) {
             r += (txt[0] - r) * 0.55;
             g += (txt[1] - g) * 0.55;
@@ -368,8 +422,11 @@ export default function ForestVote() {
     const fTest = average(used, "test");
     const grid = average(used, "grid");
     const oob = oobAccuracy(used, train);
-    const uniq = used.reduce((a, f) => a + f.unique, 0) / used.length / train.length;
-    const allSame = used.every((f) => f.grid.every((v, i) => v === one.grid[i]));
+    const uniq =
+      used.reduce((a, f) => a + f.unique, 0) / used.length / train.length;
+    const allSame = used.every((f) =>
+      f.grid.every((v, i) => v === one.grid[i]),
+    );
     return {
       grid,
       treeTrain: accuracy(one.train, train),
@@ -414,13 +471,24 @@ export default function ForestVote() {
       }}
       stage={
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px]" style={{ color: "var(--muted)" }}>
+          <div
+            className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px]"
+            style={{ color: "var(--muted)" }}
+          >
             <span className="flex items-center gap-1.5">
-              <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: "var(--accent-2)" }} aria-hidden />
+              <span
+                className="inline-block h-2.5 w-2.5 rounded-full"
+                style={{ background: "var(--accent-2)" }}
+                aria-hidden
+              />
               class A
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: "var(--danger)" }} aria-hidden />
+              <span
+                className="inline-block h-2.5 w-2.5 rounded-full"
+                style={{ background: "var(--danger)" }}
+                aria-hidden
+              />
               class B
             </span>
             <span>● filled = training row</span>
@@ -428,7 +496,11 @@ export default function ForestVote() {
           </div>
           <div className="grid gap-3 md:grid-cols-2">
             <div className={panel} style={panelStyle}>
-              {caption("Tree #1 alone", `test ${pct(stats.treeTest)}`, "var(--warn)")}
+              {caption(
+                "Tree #1 alone",
+                `test ${pct(stats.treeTest)}`,
+                "var(--warn)",
+              )}
               <HeatCanvas
                 probs={fits[0].grid}
                 train={train}
@@ -438,7 +510,11 @@ export default function ForestVote() {
               />
             </div>
             <div className={panel} style={panelStyle}>
-              {caption(`Forest vote of ${trees} tree${trees === 1 ? "" : "s"}`, `test ${pct(stats.forestTest)}`, "var(--good)")}
+              {caption(
+                `Forest vote of ${trees} tree${trees === 1 ? "" : "s"}`,
+                `test ${pct(stats.forestTest)}`,
+                "var(--good)",
+              )}
               <HeatCanvas
                 probs={stats.grid}
                 train={train}
@@ -451,21 +527,40 @@ export default function ForestVote() {
           {stats.allSame && trees > 1 ? (
             <p
               className="rounded-[var(--radius-sm)] border px-3 py-2 text-[13px]"
-              style={{ borderColor: "var(--warn)", background: "var(--warn-soft)", color: "var(--text)" }}
+              style={{
+                borderColor: "var(--warn)",
+                background: "var(--warn-soft)",
+                color: "var(--text)",
+              }}
             >
-              All {trees} trees are identical — same rows, same features, same greedy choices — so the forest is just
-              Tree #1 again. Turn a randomness switch back on.
+              All {trees} trees are identical — same rows, same features, same
+              greedy choices — so the forest is just Tree #1 again. Turn a
+              randomness switch back on.
             </p>
           ) : null}
           <div>
-            <div className="mb-1.5 font-mono text-[11.5px]" style={{ color: "var(--muted-2)" }}>
-              the first {thumbs.length} tree{thumbs.length === 1 ? "" : "s"} of the vote — each one wrong in its own way
+            <div
+              className="mb-1.5 font-mono text-[11.5px]"
+              style={{ color: "var(--muted-2)" }}
+            >
+              the first {thumbs.length} tree{thumbs.length === 1 ? "" : "s"} of
+              the vote — each one wrong in its own way
             </div>
             <div className="grid grid-cols-4 gap-2 md:grid-cols-8">
               {thumbs.map((f, k) => (
                 <div key={k} className={panel} style={panelStyle}>
-                  <HeatCanvas probs={f.grid} train={train} test={test} theme={theme} points={false} label={`Tree ${k + 1} decision regions`} />
-                  <div className="px-1.5 py-0.5 font-mono text-[11px]" style={{ color: "var(--muted-2)" }}>
+                  <HeatCanvas
+                    probs={f.grid}
+                    train={train}
+                    test={test}
+                    theme={theme}
+                    points={false}
+                    label={`Tree ${k + 1} decision regions`}
+                  />
+                  <div
+                    className="px-1.5 py-0.5 font-mono text-[11px]"
+                    style={{ color: "var(--muted-2)" }}
+                  >
                     #{k + 1} · {fmt((100 * f.unique) / train.length, 0)}% rows
                   </div>
                 </div>
@@ -513,14 +608,20 @@ export default function ForestVote() {
               { value: "off", label: "off — search both features" },
             ]}
           />
-          <LabButton onClick={() => setSeed((s) => s + 1)}>Re-sample the trees</LabButton>
+          <LabButton onClick={() => setSeed((s) => s + 1)}>
+            Re-sample the trees
+          </LabButton>
         </>
       }
       readout={
         <Readout
           items={[
             { label: "Tree #1 · train acc", value: pct(stats.treeTrain) },
-            { label: "Tree #1 · test acc", value: pct(stats.treeTest), tone: "warn" },
+            {
+              label: "Tree #1 · test acc",
+              value: pct(stats.treeTest),
+              tone: "warn",
+            },
             { label: "Forest · train acc", value: pct(stats.forestTrain) },
             {
               label: "Forest · test acc",
@@ -529,7 +630,10 @@ export default function ForestVote() {
             },
             {
               label: "Out-of-bag accuracy",
-              value: boot === "on" ? `${pct(stats.oob.acc)} (${stats.oob.covered} rows)` : "— needs bootstrap",
+              value:
+                boot === "on"
+                  ? `${pct(stats.oob.acc)} (${stats.oob.covered} rows)`
+                  : "— needs bootstrap",
               tone: "accent",
             },
             { label: "Unique rows per sample", value: pct(stats.uniq) },

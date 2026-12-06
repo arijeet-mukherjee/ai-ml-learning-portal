@@ -34,7 +34,10 @@ const KIND_COLOR: Record<SectionKind, string> = {
 
 export default function ChapterView({ chapter }: { chapter: Chapter }) {
   const mod = getModuleOf(chapter.slug);
-  const { prev, next } = useMemo(() => getNeighbours(chapter.slug), [chapter.slug]);
+  const { prev, next } = useMemo(
+    () => getNeighbours(chapter.slug),
+    [chapter.slug],
+  );
   const { progress } = useProgress();
   const done = progress.chapters[chapter.slug]?.completed ?? false;
 
@@ -128,7 +131,10 @@ export default function ChapterView({ chapter }: { chapter: Chapter }) {
           {done ? "Marked as done" : "Mark this chapter done"}
         </button>
 
-        <nav className="mt-8 grid gap-3 sm:grid-cols-2" aria-label="Chapter navigation">
+        <nav
+          className="mt-8 grid gap-3 sm:grid-cols-2"
+          aria-label="Chapter navigation"
+        >
           {prev ? (
             <Link
               href={`/learn/${prev.slug}`}

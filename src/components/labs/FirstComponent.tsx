@@ -70,8 +70,20 @@ export default function FirstComponent() {
           label={`Five data points with a projection line at ${deg} degrees; projected variance ${fmt(variance, 2)}`}
         >
           {/* axes through the mean */}
-          <line x1={PAD} x2={W - PAD} y1={sy(MEAN_Y - MEAN_Y)} y2={sy(0)} stroke="var(--line)" />
-          <line x1={sx(0)} x2={sx(0)} y1={PAD} y2={H - PAD} stroke="var(--line)" />
+          <line
+            x1={PAD}
+            x2={W - PAD}
+            y1={sy(MEAN_Y - MEAN_Y)}
+            y2={sy(0)}
+            stroke="var(--line)"
+          />
+          <line
+            x1={sx(0)}
+            x2={sx(0)}
+            y1={PAD}
+            y2={H - PAD}
+            stroke="var(--line)"
+          />
 
           {/* candidate direction */}
           <line
@@ -122,10 +134,22 @@ export default function FirstComponent() {
           })}
 
           <circle cx={sx(0)} cy={sy(0)} r="3" fill="var(--warn)" />
-          <text x={sx(0) + 7} y={sy(0) + 14} fontSize="10.5" fontFamily="monospace" fill="var(--warn)">
+          <text
+            x={sx(0) + 7}
+            y={sy(0) + 14}
+            fontSize="10.5"
+            fontFamily="monospace"
+            fill="var(--warn)"
+          >
             mean (6, 8)
           </text>
-          <text x={PAD} y={PAD - 12} fontSize="11" fontFamily="monospace" fill="var(--muted-2)">
+          <text
+            x={PAD}
+            y={PAD - 12}
+            fontSize="11"
+            fontFamily="monospace"
+            fill="var(--muted-2)"
+          >
             {`direction [${fmt(u[0], 2)}, ${fmt(u[1], 2)}] · variance ${fmt(variance, 2)}`}
           </text>
         </Stage>
@@ -153,7 +177,11 @@ export default function FirstComponent() {
       readout={
         <Readout
           items={[
-            { label: "Projected variance", value: fmt(variance, 2), tone: "good" },
+            {
+              label: "Projected variance",
+              value: fmt(variance, 2),
+              tone: "good",
+            },
             {
               label: "Share of total (20)",
               value: `${fmt((variance / totalVariance) * 100, 1)}%`,
@@ -161,10 +189,14 @@ export default function FirstComponent() {
             },
             { label: "λ₁ at 45°", value: "18.00" },
             { label: "λ₂ at 135°", value: "2.00" },
-            { label: "Projections", value: proj.map((t) => fmt(t, 1)).join(", ") },
+            {
+              label: "Projections",
+              value: proj.map((t) => fmt(t, 1)).join(", "),
+            },
             {
               label: "At PC1?",
-              value: Math.abs(variance - 18) < 0.01 ? "yes — maximum" : "not yet",
+              value:
+                Math.abs(variance - 18) < 0.01 ? "yes — maximum" : "not yet",
               tone: Math.abs(variance - 18) < 0.01 ? "good" : "warn",
             },
           ]}

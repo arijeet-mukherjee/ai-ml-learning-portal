@@ -137,7 +137,9 @@ export default function PerceptronVsSvm() {
       : 0;
     const err = (m: Model) =>
       m
-        ? points.filter((p) => p.label * (m.w[0] * p.x + m.w[1] * p.y + m.b) <= 0).length
+        ? points.filter(
+            (p) => p.label * (m.w[0] * p.x + m.w[1] * p.y + m.b) <= 0,
+          ).length
         : null;
     return {
       normW,
@@ -176,8 +178,20 @@ export default function PerceptronVsSvm() {
           >
             {Array.from({ length: 11 }, (_, i) => i).map((n) => (
               <g key={n}>
-                <line x1={sx(n)} x2={sx(n)} y1={PAD} y2={H - PAD} stroke="var(--line)" />
-                <line x1={PAD} x2={W - PAD} y1={sy(n)} y2={sy(n)} stroke="var(--line)" />
+                <line
+                  x1={sx(n)}
+                  x2={sx(n)}
+                  y1={PAD}
+                  y2={H - PAD}
+                  stroke="var(--line)"
+                />
+                <line
+                  x1={PAD}
+                  x2={W - PAD}
+                  y1={sy(n)}
+                  y2={sy(n)}
+                  stroke="var(--line)"
+                />
               </g>
             ))}
 
@@ -200,7 +214,9 @@ export default function PerceptronVsSvm() {
             {svm
               ? (() => {
                   const l = lineFor(svm, 0);
-                  return l ? <line {...l} stroke="var(--good)" strokeWidth="2.5" /> : null;
+                  return l ? (
+                    <line {...l} stroke="var(--good)" strokeWidth="2.5" />
+                  ) : null;
                 })()
               : null}
 
@@ -209,14 +225,20 @@ export default function PerceptronVsSvm() {
               ? (() => {
                   const l = lineFor(perceptron, 0);
                   return l ? (
-                    <line {...l} stroke="var(--warn)" strokeWidth="2.5" strokeDasharray="8 5" />
+                    <line
+                      {...l}
+                      stroke="var(--warn)"
+                      strokeWidth="2.5"
+                      strokeDasharray="8 5"
+                    />
                   ) : null;
                 })()
               : null}
 
             {points.map((p, i) => {
               const isSupport =
-                svm && p.label * (svm.w[0] * p.x + svm.w[1] * p.y + svm.b) <= 1.02;
+                svm &&
+                p.label * (svm.w[0] * p.x + svm.w[1] * p.y + svm.b) <= 1.02;
               return (
                 <circle
                   key={i}
@@ -254,7 +276,10 @@ export default function PerceptronVsSvm() {
             hint="Refit after changing C. Large C → narrow street; small C → wide."
           />
           <fieldset>
-            <legend className="mb-1.5 text-[13.5px]" style={{ color: "var(--muted)" }}>
+            <legend
+              className="mb-1.5 text-[13.5px]"
+              style={{ color: "var(--muted)" }}
+            >
               Click the plot to add a point as
             </legend>
             <div className="flex gap-1.5">
@@ -263,8 +288,10 @@ export default function PerceptronVsSvm() {
                   key={lbl}
                   className="cursor-pointer rounded-full border px-3 py-1 text-[13px]"
                   style={{
-                    borderColor: addLabel === lbl ? "var(--accent)" : "var(--line-strong)",
-                    background: addLabel === lbl ? "var(--accent-soft)" : "transparent",
+                    borderColor:
+                      addLabel === lbl ? "var(--accent)" : "var(--line-strong)",
+                    background:
+                      addLabel === lbl ? "var(--accent-soft)" : "transparent",
                     color: lbl === 1 ? "var(--danger)" : "var(--accent-2)",
                   }}
                 >
@@ -286,10 +313,16 @@ export default function PerceptronVsSvm() {
         <Readout
           items={[
             { label: "Points", value: `${points.length}` },
-            { label: "Perceptron passes", value: perceptronPasses ? `${perceptronPasses}` : "—" },
+            {
+              label: "Perceptron passes",
+              value: perceptronPasses ? `${perceptronPasses}` : "—",
+            },
             {
               label: "Perceptron mistakes",
-              value: stats.perceptronErrors === null ? "—" : `${stats.perceptronErrors}`,
+              value:
+                stats.perceptronErrors === null
+                  ? "—"
+                  : `${stats.perceptronErrors}`,
               tone: "warn",
             },
             { label: "‖W‖", value: svm ? fmt(stats.normW, 3) : "—" },

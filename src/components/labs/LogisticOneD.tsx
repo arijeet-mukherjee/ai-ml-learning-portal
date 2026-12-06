@@ -48,15 +48,17 @@ export default function LogisticOneD() {
     return (
       data.reduce((acc, pt) => {
         const p = sigmoid(w * pt.x + b);
-        return acc - (pt.y * Math.log(p + eps) + (1 - pt.y) * Math.log(1 - p + eps));
+        return (
+          acc - (pt.y * Math.log(p + eps) + (1 - pt.y) * Math.log(1 - p + eps))
+        );
       }, 0) / data.length
     );
   }, [data, w, b]);
 
   const accuracy = useMemo(
     () =>
-      data.filter((pt) => (sigmoid(w * pt.x + b) >= 0.5 ? 1 : 0) === pt.y).length /
-      data.length,
+      data.filter((pt) => (sigmoid(w * pt.x + b) >= 0.5 ? 1 : 0) === pt.y)
+        .length / data.length,
     [data, w, b],
   );
 
@@ -87,7 +89,9 @@ export default function LogisticOneD() {
     const pts: string[] = [];
     for (let i = 0; i <= 240; i++) {
       const x = -4.5 + (9 * i) / 240;
-      pts.push(`${i === 0 ? "M" : "L"}${sx(x).toFixed(2)},${sy(sigmoid(w * x + b)).toFixed(2)}`);
+      pts.push(
+        `${i === 0 ? "M" : "L"}${sx(x).toFixed(2)},${sy(sigmoid(w * x + b)).toFixed(2)}`,
+      );
     }
     return pts.join(" ");
   }, [w, b]);
@@ -119,7 +123,14 @@ export default function LogisticOneD() {
                 stroke={p === 0.5 ? "var(--warn)" : "var(--line)"}
                 strokeDasharray={p === 0.5 ? "4 4" : undefined}
               />
-              <text x={PAD - 6} y={sy(p) + 4} textAnchor="end" fontSize="10" fontFamily="monospace" fill="var(--muted-2)">
+              <text
+                x={PAD - 6}
+                y={sy(p) + 4}
+                textAnchor="end"
+                fontSize="10"
+                fontFamily="monospace"
+                fill="var(--muted-2)"
+              >
                 {p}
               </text>
             </g>
@@ -148,7 +159,12 @@ export default function LogisticOneD() {
             </>
           ) : null}
 
-          <path d={curve} fill="none" stroke="var(--accent)" strokeWidth="2.5" />
+          <path
+            d={curve}
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="2.5"
+          />
 
           {data.map((pt, i) => {
             const p = sigmoid(w * pt.x + b);
@@ -170,8 +186,32 @@ export default function LogisticOneD() {
       }
       controls={
         <>
-          <Slider label="Weight w" value={w} min={-6} max={6} step={0.1} onChange={(v) => { setW(v); setEpochs(0); }} display={fmt(w, 1)} hint="Steepness of the S." />
-          <Slider label="Bias b" value={b} min={-6} max={6} step={0.1} onChange={(v) => { setB(v); setEpochs(0); }} display={fmt(b, 1)} hint="Slides the boundary left or right." />
+          <Slider
+            label="Weight w"
+            value={w}
+            min={-6}
+            max={6}
+            step={0.1}
+            onChange={(v) => {
+              setW(v);
+              setEpochs(0);
+            }}
+            display={fmt(w, 1)}
+            hint="Steepness of the S."
+          />
+          <Slider
+            label="Bias b"
+            value={b}
+            min={-6}
+            max={6}
+            step={0.1}
+            onChange={(v) => {
+              setB(v);
+              setEpochs(0);
+            }}
+            display={fmt(b, 1)}
+            hint="Slides the boundary left or right."
+          />
           <div className="flex flex-wrap gap-2">
             <LabButton onClick={() => fitStep(1)}>One GD step</LabButton>
             <LabButton tone="plain" onClick={() => fitStep(200)}>
@@ -184,8 +224,15 @@ export default function LogisticOneD() {
         <Readout
           items={[
             { label: "Log-loss", value: fmt(logLoss, 4), tone: "warn" },
-            { label: "Accuracy", value: `${fmt(accuracy * 100, 1)}%`, tone: "good" },
-            { label: "Boundary x", value: boundary === null ? "—" : fmt(boundary, 3) },
+            {
+              label: "Accuracy",
+              value: `${fmt(accuracy * 100, 1)}%`,
+              tone: "good",
+            },
+            {
+              label: "Boundary x",
+              value: boundary === null ? "—" : fmt(boundary, 3),
+            },
             { label: "GD steps", value: `${epochs}` },
             { label: "P(y=1 | x=0)", value: fmt(sigmoid(b), 3) },
             { label: "log-odds at x=1", value: fmt(w + b, 3) },

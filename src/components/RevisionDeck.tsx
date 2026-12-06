@@ -49,10 +49,16 @@ export default function RevisionDeck() {
           style={{ borderColor: "var(--line)", background: "var(--panel)" }}
         >
           <div className="flex items-baseline justify-between">
-            <span className="font-mono text-[11.5px]" style={{ color: "var(--accent-2)" }}>
+            <span
+              className="font-mono text-[11.5px]"
+              style={{ color: "var(--accent-2)" }}
+            >
               M{mod?.number ?? "?"}
             </span>
-            <span className="font-mono text-[11.5px]" style={{ color: "var(--muted-2)" }}>
+            <span
+              className="font-mono text-[11.5px]"
+              style={{ color: "var(--muted-2)" }}
+            >
               {i + 1} / {deck.length}
             </span>
           </div>
@@ -67,7 +73,10 @@ export default function RevisionDeck() {
               {card.h ? (
                 <p
                   className="mt-3 rounded-md border-l-[3px] px-3 py-2 text-[15px]"
-                  style={{ borderColor: "var(--accent)", background: "var(--accent-soft)" }}
+                  style={{
+                    borderColor: "var(--accent)",
+                    background: "var(--accent-soft)",
+                  }}
                 >
                   <span
                     className="mr-2 font-mono text-[10.5px] uppercase tracking-[0.16em]"
@@ -84,7 +93,10 @@ export default function RevisionDeck() {
               type="button"
               onClick={() => setShown(true)}
               className="mt-4 flex items-center gap-2 rounded-md border px-3 py-2 text-[14px] font-medium"
-              style={{ borderColor: "var(--accent)", background: "var(--accent-soft)" }}
+              style={{
+                borderColor: "var(--accent)",
+                background: "var(--accent-soft)",
+              }}
             >
               <Eye size={15} aria-hidden /> Show the answer
             </button>
@@ -96,7 +108,10 @@ export default function RevisionDeck() {
               onClick={() => move(-1)}
               aria-label="Previous card"
               className="flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-[13px]"
-              style={{ borderColor: "var(--line-strong)", color: "var(--muted)" }}
+              style={{
+                borderColor: "var(--line-strong)",
+                color: "var(--muted)",
+              }}
             >
               <ArrowLeft size={13} aria-hidden /> Back
             </button>
@@ -105,7 +120,10 @@ export default function RevisionDeck() {
               onClick={() => move(1)}
               aria-label="Next card"
               className="flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-[13px]"
-              style={{ borderColor: "var(--line-strong)", color: "var(--muted)" }}
+              style={{
+                borderColor: "var(--line-strong)",
+                color: "var(--muted)",
+              }}
             >
               Next <ArrowRight size={13} aria-hidden />
             </button>
